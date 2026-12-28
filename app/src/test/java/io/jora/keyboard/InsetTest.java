@@ -136,8 +136,13 @@ public class InsetTest implements InputType {
     }
     @Test public void parentPaddingAndCutout(){
         field(TYPE_CLASS_TEXT,true);
-        FrameLayout parent=new FrameLayout(board.getContext());
+        // getLocationInWindow returns (0, 0) for every detached view, even one with a margin.
+        // Use a real attached decor so the IME can subtract the parent's contribution.
+        org.robolectric.android.controller.ActivityController<android.app.Activity> host=
+                Robolectric.buildActivity(android.app.Activity.class).setup();
+        FrameLayout parent=(FrameLayout)host.get().getWindow().getDecorView();
         parent.addView(frame,new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM));
+        assertTrue(frame.isAttachedToWindow());
         WindowInsets.Builder builder=new WindowInsets.Builder();
         if(android.os.Build.VERSION.SDK_INT>=30){
             builder.setInsets(WindowInsets.Type.navigationBars(),Insets.of(0,0,0,96));
@@ -156,6 +161,8 @@ public class InsetTest implements InputType {
             assertEquals(720-25,frame.getLeft()+board.getRight());
             assertEquals(1600-96,frame.getTop()+board.getBottom());
         }
+        parent.removeView(frame);
+        host.pause().stop().destroy();
     }
     @Test public void referenceSize(){
         KeyMetrics uk=new KeyMetrics(1.6f,false,false,true,false,100,1280);
