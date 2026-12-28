@@ -2,7 +2,7 @@
 
 A two-language Android keyboard with a standalone companion app.
 
-**[Download Jora 1.1 for Android](https://github.com/SyntaxGhost404/keyboard/releases/download/jora-v1.1/Jora-1.1.apk)** · [Release and SHA-256](https://github.com/SyntaxGhost404/keyboard/releases/tag/jora-v1.1) · Android 8.0 or later
+**[Download Jora 1.1 for Android](https://github.com/SyntaxGhost404/keyboard/raw/refs/heads/main/downloads/Jora-1.1.apk)** · [Release and SHA-256](https://github.com/SyntaxGhost404/keyboard/releases/tag/jora-v1.1) · Android 8.0 or later
 
 The Jora APK contains both language packs, the keyboard, an optional Android spell checker and the settings app. The separate Gboard APK at the root of this repository is a reference file.
 

@@ -1,1 +1,2 @@
 *.apk filter=lfs diff=lfs merge=lfs -text
+downloads/Jora-*.apk -filter -diff -merge -text
