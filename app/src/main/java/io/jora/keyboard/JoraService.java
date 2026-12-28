@@ -36,6 +36,7 @@ public final class JoraService extends InputMethodService implements Board.Host 
     private Clips clips;
     private Voice voice;
     private Board board;
+    private ImeFrame frame;
     private Field field;
     private boolean live,locked,upper,manualShift,composingOK=true;
     private int position=-1,selectionEnd=-1;
@@ -100,7 +101,8 @@ public final class JoraService extends InputMethodService implements Board.Host 
     @Override public View onCreateInputView(){
         board=new Board(this,cfg,clips,this);
         if(emoji!=null)board.setEmoji(emoji);
-        return board;
+        frame=new ImeFrame(this,board,Board.palette(cfg)[0]);
+        return frame;
     }
     @Override public boolean onEvaluateFullscreenMode(){return false;}
     @Override public void onStartInput(EditorInfo info,boolean restarting){
@@ -126,9 +128,22 @@ public final class JoraService extends InputMethodService implements Board.Host 
         if(getWindow()==null||getWindow().getWindow()==null)return;
         Window w=getWindow().getWindow();
         w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        w.setNavigationBarColor(Board.palette(cfg)[0]);
-        int flags=w.getDecorView().getSystemUiVisibility(),light=View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-        w.getDecorView().setSystemUiVisibility(cfg.dark()?flags&~light:flags|light);
+        int background=Board.palette(cfg)[0];
+        if(frame!=null){
+            frame.setBackgroundColor(background);
+            frame.requestApplyInsets();
+        }
+        w.setNavigationBarColor(background);
+        if(Build.VERSION.SDK_INT>=29)w.setNavigationBarContrastEnforced(false);
+        if(Build.VERSION.SDK_INT>=30){
+            w.setDecorFitsSystemWindows(false);
+            WindowInsetsController controller=w.getInsetsController();
+            int light=WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            if(controller!=null)controller.setSystemBarsAppearance(cfg.dark()?0:light,light);
+        }else{
+            int flags=w.getDecorView().getSystemUiVisibility(),light=View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            w.getDecorView().setSystemUiVisibility(cfg.dark()?flags&~light:flags|light);
+        }
     }
     private void invalidateSession(){
         generation++;session++;inlineTicket++;live=false;
@@ -228,7 +243,7 @@ public final class JoraService extends InputMethodService implements Board.Host 
         if(field.forceAscii){board.toast("This field requires English");return;}
         seal();generation++;cfg.set("bn",bn);board.bn=bn;
         locked=upper=manualShift=false;smartTail="";change=null;lastNext=Collections.emptyList();
-        board.backToLetters();update();
+        board.setChoices(Collections.emptyList(),false);clearContext();board.backToLetters();update();
     }
 
 
@@ -250,7 +265,8 @@ public final class JoraService extends InputMethodService implements Board.Host 
                 if(ticket!=contextRevision||!live||board==null)return;
                 nextReady=true;lastNext=next;
                 if(raw.isEmpty()&&!pendingGlide)predictEmpty();
-                else if(!raw.isEmpty()&&!pendingGlide&&glided.isEmpty())predictWord(generation);
+                // A prefix already sent to the word worker owns its result. The next keypress
+                // can use this new context without a second rerank of the same prefix.
             });
         });
     }
@@ -280,14 +296,22 @@ public final class JoraService extends InputMethodService implements Board.Host 
         if(raw.isEmpty()){
             if(!before.trim().isEmpty()&&!Writing.looksTechnical(before)){
                 if(cfg.yes("grammar"))main.postDelayed(grammarStart,225);
-                if(!history.isEmpty()||!Writing.sentence(before).isEmpty())requestContext(history,board.bn);
-                predictEmpty();
+                if(cfg.yes("next")&&packs!=null){
+                    board.beginPrediction("");
+                    requestContext(history,board.bn);
+                    if(nextReady)predictEmpty();
+                }else showChoices();
             }else showChoices();
             return;
         }
         if(!Writing.looksTechnical(before))requestContext(history,board.bn);
-        if(cfg.yes("words")||cfg.yes("spell"))normal=Collections.singletonList(new Board.Choice(raw,"raw"));
-        showChoices();predictWord(id);
+        boolean show=cfg.yes("words")||cfg.yes("spell");
+        if(show&&packs!=null)board.beginPrediction(raw);
+        else{
+            if(show)normal=Collections.singletonList(new Board.Choice(raw,"raw"));
+            showChoices();
+        }
+        predictWord(id);
     }
     private boolean slotForRestore(){
         return change!=null&&(change.kind.equals("scrub")||change.kind.equals("grammar"));
@@ -366,7 +390,7 @@ public final class JoraService extends InputMethodService implements Board.Host 
             String text=rewrite.edit.replacement;
             list.add(0,new Board.Choice("✓ "+(text.isEmpty()?"Remove":text),"proof",""));
         }
-        board.setChoices(list,cfg.yes("spell")&&result!=null&&result.misspelled);
+        board.finishPrediction(list,cfg.yes("spell")&&result!=null&&result.misspelled);
     }
     private final Runnable grammarStart=()->{
         if(!live||field==null||!field.compose||!raw.isEmpty()||!cfg.yes("grammar")||packs==null)return;
@@ -617,7 +641,7 @@ public final class JoraService extends InputMethodService implements Board.Host 
         final boolean bd=board.bn,cap=upper,allCaps=locked;
         List<String> context=lastNext;
         int id=++generation;pendingGlide=true;
-        board.setChoices(Collections.emptyList(),false);
+        board.beginPrediction("");
         words.execute(()->{
             if(id!=generation)return;
             List<String> hits=Glide.decode(path,packs.engine(bd),context,()->generation!=id||destroyed);

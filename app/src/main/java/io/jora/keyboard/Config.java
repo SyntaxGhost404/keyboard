@@ -17,8 +17,8 @@ final class Config {
     static final String[] MODE={"Normal","Suggest only","Private"};
     static final Set<String> ON=new HashSet<>(Arrays.asList(
             "strip","words","next","auto","caps","undo","period","spell","grammar","checkNeural",
-            "correctionHints","gesture","trail","cursor","scrub","vibrate","preview","borders","emoji","emojiKey",
-            "dependents","smartSpace","normalise","autoSymbols","languageKey","longSymbols","replies"));
+            "correctionHints","gesture","trail","cursor","scrub","vibrate","preview","borders","emoji",
+            "dependents","smartSpace","normalise","autoSymbols","languageKey","replies"));
     Config(Context c){
         app=c.getApplicationContext();
         prefs=app.getSharedPreferences("options",0);
@@ -31,7 +31,7 @@ final class Config {
     void set(String name,String s){prefs.edit().putString(name,s).apply();}
     boolean bn(){return yes("bn");}
     boolean dark(){
-        int theme=number("theme",0);
+        int theme=number("theme",2);
         return theme==2||theme==5 || (theme==0&&(app.getResources().getConfiguration().uiMode&
                 Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES);
     }

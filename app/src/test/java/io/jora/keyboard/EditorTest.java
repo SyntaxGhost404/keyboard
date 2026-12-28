@@ -48,7 +48,7 @@ public final class EditorTest {
         cfg=new Config(RuntimeEnvironment.getApplication());
         cfg.prefs.edit().clear().putBoolean("next",false).putBoolean("checkNeural",false).putBoolean("vibrate",false).apply();
         controller=Robolectric.buildService(JoraService.class).create();ime=controller.get();
-        keys=(Board)ime.onCreateInputView();
+        keys=(Board)((ImeFrame)ime.onCreateInputView()).getChildAt(0);
         input=new EditText(ime);connection=new Connection(input);
         ReflectionHelpers.setField(ime,"mStartedInputConnection",connection);
         ReflectionHelpers.setField(ime,"mInputConnection",connection);
@@ -139,21 +139,74 @@ public final class EditorTest {
     }
     @Test public void physicalKeysAndDeletion()throws Exception{
         field("",PROSE);
-        yes(keys.getHeight()==536);
+        yes(keys.getHeight()==510);
         tap(325,146);tap(182,146);tap(397,254);text("Teh");tap(400,468);text("The ");
         tap(664,360);text("Teh");key("del");text("Te");
         field("Thank you ",PROSE);send("scrub","1");text("Thank ");key("restore");text("Thank you ");
         field("a👨‍👩‍👧‍👦",PROSE);key("del");text("a");
         field("abc",PROSE);send("cursor","-1");type("x");text("abxc");
-        field("",PROSE);key("lang");layout();yes(keys.getHeight()==632);
-        tap(109,135);tap(324,401);tap(181,135);text("আমি");
+        field("",PROSE);key("lang");layout();yes(keys.getHeight()==568);
+        tap(109,135);tap(324,350);tap(181,135);text("আমি");
         field("",PROSE);
         tap(38,222);tap(109,135);text("কা");
         key("del");text("ক");key("del");text("");
         cfg.set("number",true);keys.resize();layout();
-        yes(keys.getHeight()>632);
+        yes(keys.getHeight()>568);
         field("",PROSE);keys.open("gif");layout();yes(keys.panel().equals("gif"));
         keys.open("stickers");layout();yes(keys.panel().equals("stickers"));
+    }
+    @SuppressWarnings("unchecked")
+    private List<Board.Choice> showing(){return ReflectionHelpers.getField(keys,"choices");}
+    @Test public void stableSuggestionsWithSlowWorkers()throws Exception{
+        field("",PROSE);
+        type("te");await("words");text("te");
+        yes(showing().size()>=3);
+        String old=showing().get(1).label;
+        CountDownLatch gate=new CountDownLatch(1);
+        ExecutorService executor=ReflectionHelpers.getField(ime,"words");
+        executor.execute(()->{try{gate.await(20,TimeUnit.SECONDS);}catch(InterruptedException ignored){}});
+        try{
+            type("h");
+            yes(showing().size()==3);yes(showing().get(0).label.equals("teh"));
+            yes(showing().get(1).label.equals(old));
+            tap(357,45);text("teh");
+            key("del");type("mp");yes(showing().size()==3);
+        }finally{gate.countDown();}
+        await("words");text("temp");yes(showing().get(0).label.equals("temp"));
+        field("",PASSWORD);yes(showing().isEmpty());yes(connection.reads==0);
+        cfg.set("next",true);field("",PROSE);key("lang");layout();type("আমি");
+        await("words");yes(!showing().isEmpty());
+        CountDownLatch contextGate=new CountDownLatch(1);
+        ExecutorService context=ReflectionHelpers.getField(ime,"contextWorker");
+        context.execute(()->{try{contextGate.await(20,TimeUnit.SECONDS);}catch(InterruptedException ignored){}});
+        try{
+            key("space");yes(!showing().isEmpty());tap(180,45);text("আমি ");
+            type("ব");yes(showing().get(0).label.equals("ব"));
+        }finally{contextGate.countDown();}
+        await("contextWorker");await("words");
+        text("আমি ব");yes(showing().get(0).label.equals("ব"));
+        keys.beginPrediction("");
+        keys.finishPrediction(Collections.emptyList(),false);
+        shadowOf(Looper.getMainLooper()).idleFor(60,TimeUnit.MILLISECONDS);
+        yes(!showing().isEmpty());
+        keys.beginPrediction("বা");
+        shadowOf(Looper.getMainLooper()).idleFor(80,TimeUnit.MILLISECONDS);
+        yes(showing().get(0).label.equals("বা"));
+        keys.clearSession();yes(showing().isEmpty());
+    }
+    @Test public void editingInsideKeyboard()throws Exception{
+        field("Keep this.",PROSE);keys.open("clipAdd");layout();
+        tap(40,145);tap(110,145);tap(662,345);
+        text("Keep this.");tap(658,442);text("Keep this.");
+        yes(keys.panel().equals("clip"));
+        Clips clips=ReflectionHelpers.getField(ime,"clips");
+        yes(clips.recent().stream().anyMatch(e->e.pinned&&e.text.equals("q")));
+        keys.closePanel();clips.clear();
+        keys.open("translate");layout();tap(39,145);text("Keep this.");
+        yes(keys.goBack());text("Keep this.");
+        field("",PROSE);key("lang");layout();
+        tap(496,506);text("\u200c");
+        key("del");text("");
     }
     @Test public void personalWords(){
         Personal data=new Personal(cfg);

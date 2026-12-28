@@ -32,14 +32,14 @@ final class Board extends FrameLayout {
     private static final String[] ALTS={"@","#","£","_","&","-","+","(",")","/","*","\"","'",":",";","!","?"};
     private static final int[][] COLOURS={
         // backdrop, keys, modifier, action, ink, secondary, active ink, accent, pressed
-        {0xffe7ecf4,0xfffcfdff,0xffd2dceb,0xffacc7f7,0xff1e2126,0xff464b55,0xff102f5b,0xff255da2,0xffbbccec},
-        {0xff191c20,0xff35393e,0xff404754,0xff304d75,0xfff1f2f6,0xffc8cfda,0xffd6e5ff,0xffaac7ff,0xff535f75},
+        {0xfff0f4f9,0xffffffff,0xffdfe3e7,0xffc2e7ff,0xff1f1f1f,0xff444746,0xff001d35,0xff0b57d0,0xffc9dbf4},
+        {0xff202124,0xff37383b,0xff454746,0xffa8c7fa,0xffe3e3e3,0xffc4c7c5,0xff062e6f,0xffa8c7fa,0xff55575b},
         {0xfff0e9da,0xfffffcf4,0xffe4d8bf,0xfff5b967,0xff312d26,0xff60554a,0xff412300,0xff895300,0xffdcc6a3},
         {0xffd6ede9,0xfff8fffc,0xffbcdcd6,0xff8ad2c6,0xff122321,0xff385350,0xff003b35,0xff00665c,0xff9dccbe},
-        {0xff000000,0xff1d1e23,0xff282c34,0xff274777,0xffeeeeef,0xffc6ccd6,0xffddeaff,0xffa5c9ff,0xff384660}
+        {0xff000000,0xff2b2c2f,0xff3c4043,0xffa8c7fa,0xffe8eaed,0xffc4c7c5,0xff062e6f,0xffa8c7fa,0xff47494e}
     };
     static int[] palette(Config cfg){
-        return paletteAt(cfg,cfg.number("theme",0));
+        return paletteAt(cfg,cfg.number("theme",2));
     }
     static int[] paletteAt(Config cfg,int t){
         boolean dark=(cfg.app.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
@@ -51,7 +51,7 @@ final class Board extends FrameLayout {
         final RectF bounds;
         int kind;
         float size;
-        boolean glide,selected;
+        boolean glide,selected,quiet;
         String[] alts;
         Key(String name,String data,String text,int style,float x,float y,float w,float h){
             action=name;value=data;label=text;kind=style;bounds=new RectF(x,y,x+w,y+h);
@@ -71,6 +71,7 @@ final class Board extends FrameLayout {
     private final TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG|Paint.SUBPIXEL_TEXT_FLAG);
     private final Typeface medium=Typeface.create("sans-serif-medium",Typeface.NORMAL);
     private final Ink ink=new Ink();
+    private final KeyArt art;
     private final ArrayList<Key> keys=new ArrayList<>();
     private final Map<String,String[]> holds=new HashMap<>();
     private final RectF temp=new RectF();
@@ -83,17 +84,27 @@ final class Board extends FrameLayout {
     private int[] colour;
     private int layer,hand;
     private String panel="";
-    private String search="",message="",voiceState="",activeClip="";
+    private String search="",message="",voiceState="";
     private int page,group,swipeWords;
     private List<Choice> choices=Collections.emptyList();
+    private int firstTool=-1;
+    private boolean pending,paintedUpper,paintedLock,paintedMarks,paintedBn;
+    private String pendingLiteral="";
+    private final Runnable settleEmpty=()->{
+        pending=false;pendingLiteral="";
+        choices=Collections.emptyList();misspelled=false;
+        if(panel.equals("candidates"))open("");else updateStrip();
+    };
     private List<String> replies=Collections.emptyList();
-    private List<Clips.Entry> clipList=Collections.emptyList();
+    private ClipPanel clipboard;
+    private final LocalTranslation translation;
+    private String translated="";
+    private boolean translating;
     private List<Emoji.Entry> faces=Collections.emptyList();
     private Emoji emoji;
-    private float left,width,row,top,alphabet,usable,inset,numHeight,kw,gap;
+    private float left,width,row,baseRow,top,barHeight,alphabet,usable,inset,numHeight,kw,gap;
     private boolean showDigits,strip,hasMore,showTools,searchShift;
-    private int nrows;
-    private int keyboardHeight;
+    private boolean compactRows;
     int input;
     boolean decimal,signed,forcedAscii,email,url,privateMode,secret,noData,glideable=true,selection;
     boolean bn,upper,locked,misspelled;
@@ -103,7 +114,7 @@ final class Board extends FrameLayout {
     private static final String[] NAMES={"Emoji","Clipboard","Text editing","Theme","GIFs","Stickers","Number row","Resize","One-handed","Private","Replies","Settings"};
 
     Board(Context c,Config options,Clips clips,Host listener){
-        super(c);cfg=options;this.clips=clips;host=listener;previewOnly=listener==null;
+        super(c);art=new KeyArt(c);translation=new LocalTranslation(c);cfg=options;this.clips=clips;host=listener;previewOnly=listener==null;
         dp=c.getResources().getDisplayMetrics().density;
         audio=c.getSystemService(AudioManager.class);a11y=c.getSystemService(AccessibilityManager.class);
         setWillNotDraw(false);setClipChildren(false);setFocusable(false);
@@ -129,19 +140,67 @@ final class Board extends FrameLayout {
         if(emoji!=null&&("emoji".equals(panel)||"find".equals(panel)))
             faces=emoji.list(group,search,noData);
     }
-    void clipsChanged(){
-        if("clip".equals(panel)){clipList=clips.recent();page=0;refresh();}
+    void clipsChanged(){if(clipboard!=null&&!noData)clipboard.reload();}
+    void clipFeedback(boolean hold){feedback(null,hold);}
+    void pasteClip(String text){if(!noData&&clipboard!=null)send("pasteText",text);}
+    private void closeClipboard(){
+        if(clipboard!=null){removeView(clipboard);clipboard=null;}
+    }
+    /**
+     * Draw the current literal immediately. Keep the two prediction cells painted while the
+     * worker is running. Stale words are inert, including fingers already on the strip.
+     */
+    void beginPrediction(String literal){
+        handler.removeCallbacks(settleEmpty);
+        pending=true;pendingLiteral=literal;
+        if(!literal.isEmpty()){
+            ArrayList<Choice> buffer=new ArrayList<>(3);
+            buffer.add(new Choice(literal,"raw"));
+            for(int i=1;i<Math.min(3,choices.size());i++)buffer.add(choices.get(i));
+            choices=buffer;misspelled=false;
+        }
+        updateStrip();
+    }
+    void finishPrediction(List<Choice> list,boolean typo){
+        if(list.isEmpty()&&pending&&!choices.isEmpty()&&panel.isEmpty()){
+            // Crossing a word boundary often produces an empty result followed by a new word
+            // before the next gesture ends. Let the new word cancel the return to the toolbar.
+            handler.removeCallbacks(settleEmpty);
+            handler.postDelayed(settleEmpty,95);
+        }else setChoices(list,typo);
     }
     void setChoices(List<Choice> list,boolean typo){
+        handler.removeCallbacks(settleEmpty);
+        pending=false;pendingLiteral="";
         choices=list;misspelled=typo;
-        if(("candidates".equals(panel)&&list.isEmpty()))panel="";
-        refresh();
+        if(panel.equals("candidates")&&list.isEmpty()){open("");return;}
+        updateStrip();
+    }
+    private boolean permitted(Key key){
+        if(key.kind!=CHIP&&!(key.kind==OPTION&&panel.equals("candidates")))return true;
+        if(pending)return key.action.equals("raw")&&key.value.equals(pendingLiteral);
+        for(Choice item:choices)if(item.code.equals(key.action)&&item.value.equals(key.value))return true;
+        return false;
+    }
+    private void updateStrip(){
+        if(!panel.isEmpty()&&!panel.equals("candidates"))return;
+        if(!panel.isEmpty()||firstTool<0||paintedUpper!=capitals()||paintedLock!=locked||
+                paintedBn!=bengali()||paintedMarks!=(bengali()&&Writing.consonantEnd(prefix))){
+            refresh();return;
+        }
+        if(!strip)return;
+        // Only the header changes in the common case. Keep every letter, alternate and hit box.
+        keys.subList(firstTool,keys.size()).clear();
+        toolbar(inline.getVisibility()==VISIBLE);
+        invalidate(0,0,getWidth(),(int)Math.ceil(top));
     }
     void clearSession(){
         stopTouch();
-        choices=Collections.emptyList();replies=Collections.emptyList();clipList=Collections.emptyList();
+        cancelTranslation();
+        pending=false;pendingLiteral="";firstTool=-1;
+        choices=Collections.emptyList();replies=Collections.emptyList();closeClipboard();
         faces=Collections.emptyList();inlineRow.removeAllViews();
-        panel=search=message=voiceState=activeClip=prefix="";group=page=layer=0;
+        panel=search=message=voiceState=prefix="";group=page=layer=0;
         showTools=searchShift=misspelled=selection=false;
         handler.removeCallbacksAndMessages(null);resize();
     }
@@ -161,7 +220,10 @@ final class Board extends FrameLayout {
     private final Runnable clearToast=()->{message="";refresh();};
     void closePanel(){open("");}
     boolean goBack(){
-        if(panel.equals("voice"))send("stopVoice","");
+        if(clipboard!=null&&clipboard.back())return true;
+        if(panel.equals("translation"))open("translate");
+        else if(panel.equals("clipAdd"))open("clip");
+        else if(panel.equals("voice"))send("stopVoice","");
         else if(!panel.isEmpty())open(panel.equals("find")?"emoji":"");
         else if(layer!=ABC){layer=ABC;refresh();}
         else return false;
@@ -169,21 +231,31 @@ final class Board extends FrameLayout {
     }
     String panel(){return panel;}
     void open(String mode){
-        if(!mode.equals("emoji")&&!mode.equals("find"))search="";
-        panel=mode;page=0;activeClip="";showTools=false;message="";
+        if(noData&&(mode.equals("clip")||mode.equals("clipAdd")||mode.equals("translate")||mode.equals("reply")))return;
+        if(!mode.equals("translation")){
+            cancelTranslation();
+            if(!mode.equals("translate")||!panel.equals("translation")){
+                if(!mode.equals("emoji")&&!mode.equals("find"))search="";
+            }
+        }
+        closeClipboard();
+        panel=mode;page=0;showTools=false;message="";
         if(!mode.equals("reply"))replies=Collections.emptyList();
-        if(!mode.equals("clip"))clipList=Collections.emptyList();
-        if(mode.equals("clip")&&!noData)clipList=clips.recent();
+        if(mode.equals("clip")){
+            clipboard=new ClipPanel(this,cfg,clips,art);
+            addView(clipboard,new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT));
+        }
         if(mode.equals("reply")&&!noData)replies=Replies.forText(clips.read(false),bn);
-        if(mode.equals("find")){searchShift=false;layer=ABC;}
+        if(localInput()){searchShift=false;layer=ABC;}
         getFaces();refresh();resize();
         if(a11y!=null&&a11y.isEnabled())sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
     }
     void backToLetters(){layer=ABC;resize();}
     void afterSeparator(){if(layer!=ABC&&cfg.yes("autoSymbols"))backToLetters();}
-    private boolean editing(){return panel.isEmpty()||panel.equals("find");}
-    private boolean digits(){return input!=TEXT_INPUT&&!panel.equals("find");}
-    private boolean capitals(){return panel.equals("find")?searchShift:upper;}
+    private boolean localInput(){return panel.equals("find")||panel.equals("clipAdd")||panel.equals("translate");}
+    private boolean editing(){return panel.isEmpty()||localInput();}
+    private boolean digits(){return input!=TEXT_INPUT&&!localInput();}
+    private boolean capitals(){return localInput()?searchShift:upper;}
     private boolean bengali(){return bn&&!forcedAscii;}
     private int px(float v){return Math.round(v*dp);}
     @Override protected void onMeasure(int wSpec,int hSpec){
@@ -191,26 +263,24 @@ final class Board extends FrameLayout {
         if(w<=0)w=getResources().getDisplayMetrics().widthPixels;
         int screen=getResources().getDisplayMetrics().heightPixels;
         boolean landscape=getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
-        float scale=Math.max(.72f,Math.min(1.35f,cfg.number("height",100)*.01f));
         boolean bd=bengali()&&!digits();
-        strip=(cfg.yes("strip")&&!secret&&!digits()||!panel.isEmpty())&&!previewOnly;
+        strip=(cfg.yes("strip")&&(!secret||inlineRow.getChildCount()>0)&&!digits()||!panel.isEmpty())&&!previewOnly;
         if(previewOnly)strip=true;
         showDigits=(cfg.yes("number")||secret)&&!digits();
-        top=strip?px(landscape?38:46):px(3);
-        nrows=bd?6:4;
-        row=px(landscape?(bd?33:39):(bd?44:54))*scale;
-        inset=px(landscape?3:6);
-        numHeight=showDigits?row*.78f:0;
-        float desired=top+row*nrows+inset+numHeight;
-        float cap=screen*(landscape?.67f:.54f);
-        if(previewOnly)cap=desired;
-        int h=resolveSize(Math.round(Math.min(desired,cap)),hSpec);
-        h=Math.max(h,1);keyboardHeight=h;
-        row=(h-top-inset)/(nrows+(showDigits?.78f:0));numHeight=showDigits?.78f*row:0;
+        compactRows=bd;
+        int limit=previewOnly?Integer.MAX_VALUE:Math.round(screen*(landscape?.68f:.56f));
+        if(MeasureSpec.getMode(hSpec)!=MeasureSpec.UNSPECIFIED)limit=Math.min(limit,MeasureSpec.getSize(hSpec));
+        KeyMetrics m=new KeyMetrics(dp,bd,landscape,strip,showDigits,cfg.number("height",100),limit);
+        int h=resolveSize(m.height,hSpec);
+        top=m.header;barHeight=m.bar;inset=m.inset;row=m.row;baseRow=m.bottom;numHeight=m.number;
         build(w,h);
         LayoutParams lp=(LayoutParams)inline.getLayoutParams();
-        lp.leftMargin=(int)left+px(48);lp.topMargin=0;lp.width=(int)Math.max(1,width-px(52));lp.height=(int)top;
+        lp.leftMargin=(int)left+px(48);lp.topMargin=0;lp.width=(int)Math.max(1,width-px(52));lp.height=(int)barHeight;
         inline.measure(MeasureSpec.makeMeasureSpec(lp.width,MeasureSpec.EXACTLY),MeasureSpec.makeMeasureSpec(lp.height,MeasureSpec.EXACTLY));
+        if(clipboard!=null){
+            clipboard.measure(MeasureSpec.makeMeasureSpec(w,MeasureSpec.EXACTLY),
+                    MeasureSpec.makeMeasureSpec(h,MeasureSpec.EXACTLY));
+        }
         setMeasuredDimension(w,h);
     }
     private Key add(String command,String data,String text,int style,float x,float y,float w,float h){
@@ -223,7 +293,7 @@ final class Board extends FrameLayout {
         return add("","",label,kind,x,y,w,h);
     }
     private void build(int w,int h){
-        keys.clear();
+        keys.clear();firstTool=-1;
         if(row<=0)return;
         hand=previewOnly?0:cfg.number("hand",0);
         float side=(hand==1||hand==2)?Math.min(w*.22f,dp*112):0;
@@ -233,7 +303,7 @@ final class Board extends FrameLayout {
         usable=h-inset-top;
         alphabet=top+numHeight;
         hasMore=false;
-        if(side>0){
+        if(side>0&&clipboard==null){
             float sideX=hand==1?w-side:0;
             icon("wide","keyboard","Full width",TOOL,sideX,h*.25f,side,h*.16f);
             icon("flip",hand==1?"right":"left","Move keyboard",TOOL,sideX,h*.42f,side,h*.16f);
@@ -243,45 +313,51 @@ final class Board extends FrameLayout {
         int visibility=withInline?VISIBLE:GONE;
         if(inline.getVisibility()!=visibility)inline.setVisibility(visibility);
         if(editing()){
-            if(strip){
-                if(panel.equals("find"))findBar();
-                else toolbar(withInline);
-            }
             if(digits())numberKeys();
             else letters();
+            paintedUpper=capitals();paintedLock=locked;paintedBn=bengali();
+            paintedMarks=bengali()&&Writing.consonantEnd(prefix);
+            firstTool=keys.size();
+            if(strip){
+                if(panel.equals("find"))findBar();
+                else if(localInput())draftBar();
+                else toolbar(withInline);
+            }
         }else panels();
     }
     private void toolbar(boolean withInline){
-        float unit=Math.min(dp*47,width/6.8f);
-        icon("tools",privateMode?"private":"tools",privateMode?"Private keyboard tools":"Tools",ROUND,left,0,unit,top);
-        if(withInline)return;
+        float h=barHeight,unit=Math.min(dp*46,width/6.5f);
         float x=left+unit,w=width-unit;
-        if(!message.isEmpty()){text(message,HEAD,x,0,w,top).size(14);return;}
+        float side=unit/2-dp*2,span=width-side*2;
+        icon("tools",privateMode?"private":"tools",privateMode?"Private keyboard tools":"Tools",TOOL,left-dp*2,0,unit,h);
+        if(withInline)return;
+        if(!message.isEmpty()){text(message,HEAD,x,0,w,h).size(14);return;}
         if(!choices.isEmpty()&&!showTools){
-            int n=Math.min(3,choices.size());
-            float end=Math.min(dp*34,width*.097f),space=(w-end)/n;
-            for(int i=0;i<n;i++){
+            float end=unit-dp*2;
+            float cell=(w-end)/3;
+            for(int i=0;i<Math.min(3,choices.size());i++){
                 Choice item=choices.get(i);
-                add(item.code,item.value,item.label,CHIP,x+i*space,0,space,top)
-                        .selected(item.code.equals("correct")||item.code.equals("proof")||item.code.equals("restore"));
+                int column=choices.size()==1&&!item.code.equals("raw")?1:i;
+                boolean proof=item.code.equals("proof")||item.code.equals("restore");
+                add(item.code,item.value,item.label,CHIP,x+column*cell,0,cell,h)
+                        .selected(item.code.equals("correct")||proof);
             }
-            if(choices.size()>3)icon("candidates","expand","All suggestions",TOOL,left+width-end,0,end,top);
-            else if(!noData)icon("mic","mic","Voice typing",TOOL,left+width-end,0,end,top);
-            else icon("bar","more","Toolbar",TOOL,left+width-end,0,end,top);
+            if(!noData)icon("mic","mic","Voice typing",ROUND,left+width-side-unit/2,0,unit,h);
+            else icon("bar","more","Toolbar",TOOL,left+width-side-unit/2,0,unit,h);
             return;
         }
-        String[] ids=noData?new String[]{"emoji","edit","theme","settings","undo","bar"}:
-                new String[]{"emoji","clip","settings","theme","undo","mic"};
-        for(int i=0;i<ids.length;i++){
-            String id=ids[i];
-            if(showTools&&i==ids.length-1)id="bar";
-            icon(id,id.equals("bar")?"keyboard":id,describe(id),id.equals("mic")?ROUND:TOOL,x+i*w/ids.length,0,w/ids.length,top);
+        String[] ids=noData?new String[]{"emoji","edit","settings","undo"}:new String[]{"translate","clip","settings","mic"};
+        for(int i=1;i<=4;i++){
+            String id=showTools&&i==4?"bar":ids[i-1];
+            float centre=left+side+span*i/4;
+            icon(id,id.equals("bar")?"keyboard":id,describe(id),id.equals("mic")?ROUND:TOOL,centre-unit/2,0,unit,h);
         }
     }
     private static String describe(String id){
         for(int i=0;i<CARDS.length;i++)if(id.equals(CARDS[i]))return NAMES[i];
         switch(id){
             case "mic":return "Voice typing";
+            case "translate":return "Translate";
             case "bar":return "Toggle toolbar";
             case "lang":return "Switch language";
             default:return Writing.title(id);
@@ -297,7 +373,7 @@ final class Board extends FrameLayout {
     }
     private void letters(){
         boolean bd=bengali();
-        String tail=panel.equals("find")?search:prefix;
+        String tail=localInput()?search:prefix;
         if(showDigits&&layer==ABC){
             for(int i=0;i<10;i++){
                 String v=Keys.digit(i+1,bd);
@@ -317,17 +393,19 @@ final class Board extends FrameLayout {
                     Key k=key("type",v,Keys.visual(v),LETTER,start+j,y,1,row);
                     k.glide=true;
                     String symbol="";
-                    if(r==0&&!showDigits)symbol=Keys.digit(j+1,bd);
+                    if(!bd&&r==0&&!showDigits)symbol=Keys.digit(j+1,false);
                     else if(!bd&&r>0&&cfg.yes("longSymbols"))symbol=ALTS[(r==1?0:9)+j];
                     if(bd&&"্".equals(base))symbol="ং";
-                    if(bd&&"র".equals(base))symbol="র্";
-                    if(bd&&"য".equals(base))symbol="্য";
+                    k.quiet=bd&&base.equals(v)&&Writing.VOWELS.contains(base);
                     if(!symbol.isEmpty())k.hint(Keys.visual(symbol));
                     LinkedHashSet<String> alternatives=new LinkedHashSet<>();
                     if(!base.equals(v)&&bd)alternatives.add(base);
                     if(!symbol.isEmpty())alternatives.add(symbol);
                     if(bd&&base.equals("অ"))alternatives.add("অ্যা");
-                    if(bd&&base.equals("র"))alternatives.add("্র");
+                    if(bd&&base.equals("র")){alternatives.add("র্");alternatives.add("্র");}
+                    if(bd&&base.equals("য"))alternatives.add("্য");
+                    if(bd&&r==0)alternatives.add(Keys.digit(j+1,true));
+                    if(!bd&&r>0)alternatives.add(ALTS[(r==1?0:9)+j]);
                     String[] items=holds.get(base);
                     if(items!=null)for(String s:items)alternatives.add(capitals()&&!bd?s.toUpperCase(Writing.UK):s);
                     alternatives.remove(v);alternatives.remove("");
@@ -335,12 +413,12 @@ final class Board extends FrameLayout {
                 }
             }
             float base=alphabet+row*(rows.length-1);
-            if(!bd)special("shift",locked?"lock":capitals()?"upper":"shift",locked?"Caps lock":"Shift",0,base,1.5f)
+            if(!bd)special("shift",locked&&!localInput()?"lock":capitals()?"upper":"shift",locked&&!localInput()?"Caps lock":"Shift",0,base,1.5f)
                     .selected(capitals());
             special("del","del","Backspace",bd?9:8.5f,base,bd?1:1.5f);
         }else{
             String[] lines=bd?(layer==SYM?Keys.BD_SYMBOL:Keys.BD_MORE):(layer==SYM?Keys.SYMBOL:Keys.MORE);
-            float height=(usable-row)/3;
+            float height=(usable-baseRow)/3;
             for(int r=0;r<lines.length;r++){
                 String[] line=lines[r].split(" ");
                 float start=(10-line.length)*.5f;
@@ -363,36 +441,47 @@ final class Board extends FrameLayout {
             key("extra","",layer==SYM?"=\\<":"?123",FUNC,0,top+height*2,1.5f,height).size(15);
             key("del","","",FUNC,8.5f,top+height*2,1.5f,height).icon("del").say("Backspace");
         }
-        float y=top+usable-row;
+        float y=top+usable-baseRow;
         String sym=layer==ABC?(bd?"?১২৩":"?123"):(bd?"কখগ":"ABC");
-        key("symbols","",sym,FUNC,0,y,1.46f,row).size(15).say(layer==ABC?"Symbols":"Letters");
+        key("symbols","",sym,FUNC,0,y,1.5f,baseRow).size(15.5f).say(layer==ABC?"Symbols":"Letters");
         String comma=layer==ABC?(email?"@":url?"/":","):",";
-        key("type",comma,comma,LETTER,1.46f,y,.96f,row).alts("⋮",",","@","/",";",":","!","?").hint("⚙");
-        float next=2.42f;
+        Key commaKey=key("type",comma,comma,LETTER,1.5f,y,1,baseRow);
+        boolean dedicated=cfg.yes("emojiKey")&&!secret&&!localInput();
+        if(!secret&&layer==ABC&&!dedicated&&!localInput()&&!email&&!url){
+            commaKey.hint("smile").alts("☺",",","⋮","@","/",";",":","!","?").say("Comma, hold for emoji");
+        }else if(localInput())commaKey.alts(",","@","/",";",":","!","?");
+        else commaKey.alts("⋮",",","@","/",";",":","!","?");
+        float next=2.5f;
         if(cfg.yes("languageKey")&&!forcedAscii){
-            special("lang","globe","Switch language",next,y,.96f);next+=.96f;
+            key("lang","","",LETTER,next,y,1,baseRow).icon("globe").say("Switch language");next++;
         }
         if(layer!=ABC){
-            key("type","/","/",LETTER,next,y,.94f,row).alts("\\","|","@");next+=.94f;
-        }else if(cfg.yes("emojiKey")&&!secret&&!panel.equals("find")){
-            special("emoji","smile","Emoji",next,y,.96f);next+=.96f;
+            key("type","/","/",LETTER,next,y,1,baseRow).alts("\\","|","@");next++;
+        }else if(dedicated){
+            key("emoji","","",LETTER,next,y,1,baseRow).icon("smile").say("Emoji");next++;
         }
-        float end=7.54f;
-        if(layer!=ABC){end-=.9f;key("type","_","_",LETTER,end,y,.9f,row).alts("-","+","=");}
-        String spaceLabel=bd?"বাংলা":(end-next<3.2f?"English":"English (UK)");
+        float end=7.5f;
+        if(bd&&layer==ABC){
+            end-=1;
+            key("joiner","","",LETTER,end,y,1,baseRow).icon("joiner")
+                .say("Zero-width non-joiner, hold for joiner").alts("ZWJ","ZWNJ");
+        }else if(layer!=ABC){end-=1;key("type","_","_",LETTER,end,y,1,baseRow).alts("-","+","=");}
+        String spaceLabel=bd?"বাংলা":"English";
         if(gap>dp*30){
             float half=(end-next)*kw/2;
-            add("space","","",SPACE,keyX(next),y,half,row).icon("space").say("Space");
-            add("space","",bd?"বাংলা":"EN",SPACE,keyX(next)+half+gap,y,half,row).say("Space");
-        }else key("space","",spaceLabel,SPACE,next,y,end-next,row).say("Space");
+            add("space","","",SPACE,keyX(next),y,half,baseRow).icon("space").say("Space");
+            add("space","",bd?"বাংলা":"EN",SPACE,keyX(next)+half+gap,y,half,baseRow).say("Space");
+        }else key("space","",spaceLabel,SPACE,next,y,end-next,baseRow).say("Space");
         String dot=bd&&!email&&!url&&layer==ABC?"।":".";
-        Key punct=key("type",dot,dot,LETTER,7.54f,y,1,row);
+        Key punct=key("type",dot,dot,LETTER,7.5f,y,1,baseRow);
         if(email||url)punct.alts(".com",".co.uk",".bd",".net",".org",".com.bd");
         else punct.alts("?", "!",",","।",".",":",";","…","@","'","\"","(",")","-","/","&");
-        Key ret=key("enter","","",ENTER,8.54f,y,1.46f,row).say("Enter");
+        Key ret=key("enter","","",ENTER,8.5f,y,1.5f,baseRow).say("Enter");
         if(panel.equals("find"))ret.icon("search").say("Show results");
+        else if(panel.equals("clipAdd"))ret.icon("check").say("Save clip");
+        else if(panel.equals("translate"))ret.icon("translate").say("Translate on device");
         else if(!actionLabel.isEmpty()) {
-            keys.remove(ret);key("enter","",actionLabel,ENTER,8.54f,y,1.46f,row).size(14);
+            keys.remove(ret);key("enter","",actionLabel,ENTER,8.5f,y,1.5f,baseRow).size(14);
         }else ret.icon(action).say(describe(action));
     }
     private void numberKeys(){
@@ -425,8 +514,7 @@ final class Board extends FrameLayout {
         float side=Math.min(dp*48,width*.15f);
         icon("abc","back","Back to keyboard",TOOL,left,0,side,top);
         text(title,HEAD,left+side,0,width-2*side,top).size(16);
-        if(panel.equals("clip"))icon("history",cfg.yes("history")?"check":"plus","Toggle history",ROUND,left+width-side,0,side,top).selected(cfg.yes("history"));
-        else if(panel.equals("voice"))icon("stopVoice","close","Stop listening",TOOL,left+width-side,0,side,top);
+        if(panel.equals("voice"))icon("stopVoice","close","Stop listening",TOOL,left+width-side,0,side,top);
         else if(!panel.equals("tools"))icon("tools","tools","Tools",TOOL,left+width-side,0,side,top);
     }
     private Key tile(String code,String data,String name,String icon,int index,int cols,int rows){
@@ -478,9 +566,27 @@ final class Board extends FrameLayout {
             case "theme":
                 head("Keyboard theme");
                 for(int i=0;i<Config.THEMES.length;i++)tile("chooseTheme",""+i,Config.THEMES[i],"theme",i,3,2)
-                        .selected(cfg.number("theme",0)==i);
+                        .selected(cfg.number("theme",2)==i);
                 break;
-            case "clip":clipboardPanel();break;
+            case "clip":break; // A native scrolling child replaces the canvas here.
+            case "translation":{
+                boolean ok=!translated.isEmpty();
+                float cell=Math.min(top,width/6);
+                icon("draftBack","back","Edit translation",TOOL,left,0,cell,top);
+                text(bengali()?"বাংলা → English":"English → বাংলা",HEAD,left+cell,0,width-cell*2,top).size(16);
+                icon("abc","close","Close",TOOL,left+width-cell,0,cell,top);
+                float button=Math.min(dp*46,usable*.3f);
+                float note=usable-button;
+                if(!ok){
+                    text("No on-device translation available",HEAD,left,top+note*.04f,width,note*.34f).size(16);
+                    text("Open this text in Google Translate?",SUB,left,top+note*.4f,width,note*.24f);
+                    text(search,PLAIN,left+8*dp,top+note*.65f,width-16*dp,note*.25f).size(14);
+                }
+                add("draftBack","","Edit",OPTION,left+dp*6,top+note,width*.28f,button);
+                add(ok?"insertTranslation":"googleTranslate","",ok?"Insert translation":"Open Google Translate",
+                        ACTIVE,left+width*.28f+dp*7,top+note,width*.72f-dp*13,button).size(15);
+                break;
+            }
             case "reply":
                 head("Replies to copied text");
                 if(replies.isEmpty()){
@@ -519,30 +625,44 @@ final class Board extends FrameLayout {
         float h=usable/count;
         add(code,data,title,selected?ACTIVE:OPTION,left+dp*6,top+i*h,width-12*dp,h);
     }
-    private void clipboardPanel(){
-        head("Clipboard");
-        float cell=width/6,h=usable/4;
-        add("paste","","Paste current clip",ACTIVE,left,top,width*.66f,h);
-        add("history","",cfg.yes("history")?"History on":"History off",OPTION,left+width*.66f,top,width*.34f,h);
-        if(!cfg.yes("history")){
-            text("Save recent clips on this device?",HEAD,left,top+h*1.25f,width,h*.8f).size(16);
-            text("Unpinned text expires after an hour.",SUB,left,top+h*1.91f,width,h*.7f);
-            add("history","","Turn on history",OPTION,left+width*.17f,top+h*2.9f,width*.66f,h);
-        }else if(clipList.isEmpty()){
-            text("Your copied text will appear here",HEAD,left,top+h*1.8f,width,h).size(15);
-        }else{
-            float slot=Math.min(38*dp,cell*.8f);
-            int start=page*3,end=Math.min(start+3,clipList.size());
-            hasMore=end<clipList.size();
-            for(int i=start;i<end;i++){
-                Clips.Entry e=clipList.get(i);
-                float y=top+(i-start+1)*h;
-                add("useClip",e.key,e.text.replaceAll("\\s+"," "),OPTION,left,y,width-3*slot,h);
-                add("pin",e.key,"",TOOL,left+width-3*slot,y,slot,h).icon("pin").selected(e.pinned).say(e.pinned?"Unpin":"Pin");
-                add("deleteClip",e.key,"",TOOL,left+width-2*slot,y,slot,h).icon("delete").say("Delete clip");
-            }
-            if(page>0)icon("prev","collapse","Newer clips",TOOL,left+width-slot,top+h,slot,h);
-            if(hasMore)icon("more","expand","Older clips",TOOL,left+width-slot,top+3*h,slot,h);
+    private void draftBar(){
+        boolean translate=panel.equals("translate");
+        float slot=Math.min(width/6,dp*42),w=width-slot*3;
+        icon("draftBack","back","Cancel",TOOL,left,0,slot,barHeight);
+        String hint=translate?(bengali()?"বাংলা → English":"English → বাংলা"):"Add a pinned clip";
+        String value=translating?"Translating…":search.isEmpty()?hint:search.replace('\n',' ');
+        if(value.length()>28)value="…"+value.substring(value.offsetByCodePoints(value.length(),-Math.min(22,value.codePointCount(0,value.length()))));
+        text(value,search.isEmpty()?SUB:HEAD,left+slot,0,w,barHeight).size(15);
+        if(search.isEmpty())icon("draftPaste","paste","Paste into draft",TOOL,left+slot+w,0,slot,barHeight);
+        else icon("clearSearch","close","Clear draft",TOOL,left+slot+w,0,slot,barHeight);
+        icon("enter",translate?"translate":"check",translate?"Translate on device":"Save clip",ROUND,
+                left+slot*2+w,0,slot,barHeight).selected(!search.trim().isEmpty());
+    }
+    private void finishDraft(){
+        if(search.trim().isEmpty())return;
+        if(panel.equals("clipAdd")){clips.save(search);open("clip");}
+        else if(panel.equals("translate")&&!translating){
+            translating=true;refresh();
+            translation.request(search,bengali(),value->{
+                if(noData||!panel.equals("translate"))return;
+                translating=false;translated=value==null?"":value;open("translation");
+            });
+        }
+    }
+    private void cancelTranslation(){
+        translation.cancel();translated="";translating=false;
+    }
+    private void externalTranslation(){
+        if(noData||search.trim().isEmpty())return;
+        android.net.Uri uri=new android.net.Uri.Builder().scheme("https").authority("translate.google.com")
+            .appendQueryParameter("sl",bengali()?"bn":"en").appendQueryParameter("tl",bengali()?"en":"bn")
+            .appendQueryParameter("text",search).appendQueryParameter("op","translate").build();
+        try{
+            getContext().startActivity(new Intent(Intent.ACTION_VIEW,uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            open("");
+        }catch(ActivityNotFoundException|SecurityException e){
+            open("translate");
+            Toast.makeText(getContext(),"No app can open Google Translate",Toast.LENGTH_SHORT).show();
         }
     }
     private void mediaTabs(){
@@ -593,6 +713,7 @@ final class Board extends FrameLayout {
 
 
     private final RectF shape=new RectF();
+    private final Rect glyphBounds=new Rect();
     private final Path trail=new Path();
     private final Paint tracePaint=new Paint(Paint.ANTI_ALIAS_FLAG);
     private void round(Canvas c,RectF box,float radius,int color){
@@ -608,36 +729,59 @@ final class Board extends FrameLayout {
         float mid=-(paint.ascent()+paint.descent())*.5f;
         c.drawText(display,0,display.length(),x,y+mid,paint);
     }
+    private static int muted(int color,int base,float ratio){
+        return Color.rgb(Math.round(Color.red(color)*ratio+Color.red(base)*(1-ratio)),
+                Math.round(Color.green(color)*ratio+Color.green(base)*(1-ratio)),
+                Math.round(Color.blue(color)*ratio+Color.blue(base)*(1-ratio)));
+    }
+    private void drawIcon(Canvas c,String name,float x,float y,float size,int tint){
+        art.draw(c,name,x,y,size,tint);
+    }
     private void keyFace(Canvas c,Key k,boolean pressed,boolean borders){
         RectF r=k.bounds;float cx=r.centerX(),cy=r.centerY(),w=r.width(),h=r.height();
-        float hMargin=Math.min(dp*2.2f,w*.075f),v=Math.min(dp*3.1f,h*.065f);
+        boolean compact=compactRows&&layer==ABC&&editing();
+        float hMargin=Math.min(dp*2.5f,w*.093f);
+        float v=Math.min(dp*(compact?3f:4.875f),h*(compact?.084f:.097f));
         int tint=colour[4],bg=0,kind=k.kind;
-        float radius=Math.min(5.5f*dp,h*.18f);
-        float size=dp*22,ico=dp*23;
+        float radius=Math.min(6f*dp,h*.19f);
+        float size=dp*24,ico=dp*24;
         boolean bold=false;
         shape.set(r);shape.inset(hMargin,v);
         switch(kind){
-            case LETTER:
-                bg=borders?colour[1]:0;
-                size=Math.min(h*.55f,dp*(bengali()?20f:22.5f));
-                if(k.value.equals(",")||k.value.equals(".")||k.value.equals("।"))size=dp*23;
+            case LETTER:{
+                boolean bottom=r.bottom>=top+usable-.6f&&!digits();
+                boolean period=k.value.equals(".")||k.value.equals("।");
+                bg=borders?(period&&bottom?colour[2]:colour[1]):0;
+                if(k.quiet)tint=muted(colour[4],colour[1],.55f);
+                if(k.icon.equals("globe")||k.icon.equals("smile"))ico=dp*23.5f;
+                if(!bottom&&compact)size=Math.min(h*.72f,dp*26);
+                else size=Math.min(h*.59f,dp*24);
+                if(bottom&&k.value.equals("।"))size=dp*20;
+                if(k.icon.equals("joiner"))ico=dp*24;
                 break;
+            }
             case FUNC:
-                bg=colour[2];tint=colour[4];radius=h/2;
-                if(k.selected){bg=colour[3];tint=colour[6];}break;
+                bg=colour[2];tint=colour[4];
+                if(k.action.equals("symbols")||k.action.equals("find"))radius=h/2;
+                if(k.action.equals("del")&&compact)ico=dp*28;
+                if(k.action.equals("shift")&&k.icon.equals("lock"))tint=colour[7];
+                if(k.action.equals("del")&&!compact)ico=dp*30;
+                if(k.action.equals("shift"))ico=dp*23;
+                break;
             case ENTER:
-                bg=colour[3];tint=colour[6];radius=h/2;ico=dp*24;break;
+                bg=colour[3];tint=colour[6];radius=h/2;ico=dp*30;break;
             case SPACE:case DIGIT:
-                bg=(borders||kind==SPACE)?colour[1]:0;tint=colour[kind==SPACE?5:4];
-                size=dp*(kind==SPACE?14:18);break;
+                bg=(borders||kind==SPACE)?colour[1]:0;
+                size=dp*(kind==SPACE?(bengali()?14.5f:12.5f):18);break;
             case TOOL:case SMALL:case ROUND:{
-                tint=k.selected?colour[7]:colour[5];ico=dp*(kind==SMALL?18:21);
+                tint=k.selected?colour[7]:colour[4];ico=dp*(kind==SMALL?18:23);
                 float half=Math.min(dp*(kind==SMALL?15:17),Math.min(w,h)*.43f);
                 if(k.size>0)ico=k.size*dp;
                 shape.set(cx-half,cy-half,cx+half,cy+half);
-                if(kind==ROUND||k.selected)bg=k.selected?colour[3]:colour[2];
-                if(k.icon.equals("tools")){bg=colour[5];tint=colour[0];ico=dp*18;}
+                if(kind==ROUND||k.selected)bg=k.selected?colour[3]:colour[1];
+                if(k.icon.equals("tools"))ico=dp*28;
                 if(k.icon.equals("private")){bg=colour[7];tint=colour[0];ico=dp*20;}
+                if(k.selected)tint=colour[6];
                 radius=half;
                 if(kind==SMALL)size=dp*17;
                 break;
@@ -667,10 +811,6 @@ final class Board extends FrameLayout {
         }
         if(pressed)bg=colour[8];
         if(bg!=0){
-            if((kind==LETTER||kind==SPACE||kind==DIGIT)&&!pressed){
-                temp.set(shape);temp.offset(0,dp*.85f);
-                round(c,temp,radius,0x25000000);
-            }
             round(c,shape,radius,bg);
         }
         if(!k.icon.isEmpty()){
@@ -681,20 +821,38 @@ final class Board extends FrameLayout {
                 paint.setColor(pal[5]);c.drawCircle(cx,iy,ico*.68f,paint);
                 paint.setColor(pal[3]);c.drawCircle(cx,iy,ico*.52f,paint);
                 if(k.selected)ink.draw(c,"done",cx,iy,ico*.76f,pal[6]);
-            }else ink.draw(c,k.icon,cx,iy,Math.min(ico,Math.min(w,h)*.74f),tint);
+            }else drawIcon(c,k.icon,cx,iy,Math.min(ico,Math.min(w,h)*.8f),tint);
         }
         if(!k.hint.isEmpty()){
-            float hintSize=Math.min(dp*10.4f,h*.235f);
-            float hx=shape.right-Math.max(dp*7,hintSize*.53f*k.hint.length()+dp*2);
-            label(c,k.hint,hx,shape.top+hintSize*.75f,w*.72f,hintSize,colour[5],false);
+            float hintSize=Math.min(dp*10.5f,h*.24f);
+            if(k.hint.equals("smile")){
+                drawIcon(c,"smile",cx,cy-h*.16f,dp*13,colour[4]);
+            }else if(k.value.equals("্")){
+                label(c,k.hint,shape.right-dp*6,shape.top+dp*6,dp*13,dp*10,colour[4],false);
+            }else{
+                float hx=shape.right-Math.max(dp*4.8f,hintSize*.35f*k.hint.length()+dp);
+                label(c,k.hint,hx,shape.top+hintSize*.67f,w*.72f,hintSize,colour[4],false);
+            }
         }
         if(k.size>0)size=dp*k.size;
         if(!k.label.isEmpty()){
             float y=kind==CARD?cy+h*.195f:cy;
-            if(kind==LETTER&&!k.hint.isEmpty())y+=dp*1.6f;
+            if(k.hint.equals("smile")){y+=dp*1.5f;size=dp*20;}
+            if(kind==LETTER&&!k.hint.equals("smile")&&k.glide&&Writing.bangla(k.value))y+=dp*.25f;
             float margin=(kind==CHIP||kind==OPTION||kind==HEAD||kind==SUB||kind==CARD)?10*dp:4*dp;
             size=Math.min(size,Math.max(8*dp,h*.72f));
-            label(c,k.label,cx,y,w-margin,size,tint,bold);
+            float max=w-margin;
+            if(kind==LETTER&&k.glide&&Writing.bangla(k.value)){
+                paint.setColor(tint);paint.setTextAlign(Paint.Align.CENTER);
+                paint.setTypeface(Typeface.DEFAULT);paint.setTextSize(size);
+                float width=paint.measureText(k.label);
+                float inner=shape.width()-dp*2.5f;
+                if(width>inner)paint.setTextScaleX(Math.max(.72f,inner/width));
+                // Centre the actual Bengali ink (including dependent marks), not Latin font metrics.
+                paint.getTextBounds(k.label,0,k.label.length(),glyphBounds);
+                float baseline=y-glyphBounds.exactCenterY();
+                c.drawText(k.label,cx,baseline,paint);paint.setTextScaleX(1);
+            }else label(c,k.label,cx,y,max,size,tint,bold);
             if(kind==CHIP&&k.action.equals("raw")&&misspelled){
                 float half=Math.min(w*.39f,paint.measureText(k.label)*.5f);
                 paint.setColor(cfg.dark()?0xffffa9a2:0xffb54342);
@@ -709,6 +867,18 @@ final class Board extends FrameLayout {
             boolean pressed=pointer>=0&&downKey!=null&&k.action.equals(downKey.action)&&k.value.equals(downKey.value)
                     &&k.bounds.contains(downKey.bounds.centerX(),downKey.bounds.centerY())&&!gliding&&!sliding;
             keyFace(c,k,pressed,borders);
+        }
+        if(panel.equals("translation")&&!translated.isEmpty()){
+            TextPaint body=new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            body.setColor(colour[4]);body.setTextSize(dp*18);
+            float height=usable-Math.min(dp*46,usable*.3f)-dp*12;
+            int lines=Math.max(1,(int)(height/(body.getFontSpacing()+dp*1.5f)));
+            android.text.StaticLayout layout=android.text.StaticLayout.Builder
+                .obtain(translated,0,translated.length(),body,Math.max(1,(int)(width-32*dp)))
+                .setEllipsize(TextUtils.TruncateAt.END).setMaxLines(lines)
+                .setIncludePad(false).setLineSpacing(dp,1).build();
+            c.save();c.translate(left+dp*16,top+Math.max(0,(height-layout.getHeight())/2));
+            layout.draw(c);c.restore();
         }
         if(gliding&&cfg.yes("trail")){
             tracePaint.setStrokeCap(Paint.Cap.ROUND);tracePaint.setStrokeJoin(Paint.Join.ROUND);
@@ -789,7 +959,7 @@ final class Board extends FrameLayout {
             }
         }
         if(!hold&&cfg.yes("sound")&&audio!=null){
-            int effect=k.action.equals("del")?AudioManager.FX_KEYPRESS_DELETE:k.action.equals("enter")?
+            int effect=k==null?AudioManager.FX_KEYPRESS_STANDARD:k.action.equals("del")?AudioManager.FX_KEYPRESS_DELETE:k.action.equals("enter")?
                     AudioManager.FX_KEYPRESS_RETURN:k.action.equals("space")?AudioManager.FX_KEYPRESS_SPACEBAR:AudioManager.FX_KEYPRESS_STANDARD;
             if(audio.getRingerMode()==AudioManager.RINGER_MODE_NORMAL)
                 audio.playSoundEffect(effect,cfg.number("volume",35)/100f);
@@ -801,7 +971,7 @@ final class Board extends FrameLayout {
         if(x<left&&left<=dp*3)x=left;
         if(x>=left+width&&getWidth()-left-width<dp*3)x=left+width-1;
         for(int i=keys.size()-1;i>=0;i--){
-            Key k=keys.get(i);if(k.bounds.contains(x,y)&&!k.action.isEmpty())return k;
+            Key k=keys.get(i);if(k.bounds.contains(x,y)&&!k.action.isEmpty()&&permitted(k))return k;
         }
         return null;
     }
@@ -846,7 +1016,7 @@ final class Board extends FrameLayout {
         }
         if(held)return;
         String code=downKey.action;
-        if(code.equals("del")&&cfg.yes("scrub")&&!secret&&editing()&&!panel.equals("find")){
+        if(code.equals("del")&&cfg.yes("scrub")&&!secret&&panel.isEmpty()){
             if(dx<-dp*16||sliding){
                 sliding=true;handler.removeCallbacks(hold);swipeWords=Math.min(12,(int)((-dx+dp*3)/(dp*19)));
                 swipeWords=Math.max(0,swipeWords);invalidate();
@@ -863,7 +1033,7 @@ final class Board extends FrameLayout {
                 invalidate();return;
             }
         }
-        if((panel.equals("emoji")||panel.equals("clip")||downKey.kind==CHIP)
+        if((panel.equals("emoji")||downKey.kind==CHIP)
                 &&(Math.abs(dx)>dp*35||Math.abs(dy)>dp*40)){
             sliding=true;handler.removeCallbacks(hold);return;
         }
@@ -893,6 +1063,8 @@ final class Board extends FrameLayout {
             if(altIndex>=0){
                 String value=alternates[altIndex];
                 if(value.equals("⋮"))send("settings","");
+                else if(value.equals("☺"))open("emoji");
+                else if(k.action.equals("joiner"))type(value.equals("ZWJ")?"\u200d":"\u200c");
                 else if(k.action.equals("glyph"))commitFace(value);
                 else if(k.action.equals("enter"))send("line","");
                 else type(value);
@@ -902,8 +1074,8 @@ final class Board extends FrameLayout {
             if(host!=null)host.glide(trace);
         }else if(sliding){
             if(k.action.equals("del")&&swipeWords>0)send("scrub",""+swipeWords);
-            else if(k.kind==CHIP)open("candidates");
-            else if(panel.equals("emoji")||panel.equals("clip")){
+            else if(k.kind==CHIP&&!pending)open("candidates");
+            else if(panel.equals("emoji")){
                 float delta=Math.abs(dx)>Math.abs(dy)?dx:dy;
                 if(delta<0&&hasMore)page++;else if(delta>0&&page>0)page--;
                 refresh();
@@ -935,13 +1107,18 @@ final class Board extends FrameLayout {
     }
     @Override public boolean performClick(){super.performClick();return true;}
     @Override protected void onDetachedFromWindow(){
-        stopTouch();handler.removeCallbacksAndMessages(null);super.onDetachedFromWindow();
+        stopTouch();cancelTranslation();handler.removeCallbacksAndMessages(null);super.onDetachedFromWindow();
     }
     private void longPress(){
         Key k=downKey;
-        if(k==null||sliding||gliding)return;
+        if(k==null||sliding||gliding||!permitted(k))return;
         String command=k.action;
         held=true;
+        if(localInput()&&(command.equals("space")||command.equals("lang")||command.equals("symbols")||command.equals("shift")||command.equals("enter"))){
+            if(!panel.equals("find")&&command.equals("enter"))type("\n");
+            else held=false;
+            return;
+        }
         switch(command){
             case "space":case "lang":open("switch");break;
             case "del":case "left":case "right":case "up":case "down":repeat.run();break;
@@ -952,6 +1129,7 @@ final class Board extends FrameLayout {
             case "undo":send("redo","");break;
             case "enter":send("line","");break;
             case "tools":send("settings","");break;
+            case "mic":if(!pending&&choices.size()>3)open("candidates");else held=false;break;
             case "symbols":open("edit");break;
             default:
                 if(k.alts!=null&&k.alts.length>0)popup(k.alts);
@@ -960,8 +1138,10 @@ final class Board extends FrameLayout {
         feedback(k,true);invalidate();
     }
     private void type(String text){
-        if(panel.equals("find")){
-            if(search.length()<40)search+=text;
+        if(localInput()){
+            if(translating)cancelTranslation();
+            int max=panel.equals("find")?40:panel.equals("translate")?1500:Clips.MAX_SAVED;
+            if(search.length()+text.length()<=max)search+=text;
             page=0;searchShift=false;getFaces();refresh();
         }else send("type",text);
     }
@@ -972,23 +1152,30 @@ final class Board extends FrameLayout {
     }
     private void send(String cmd,String value){if(host!=null)host.press(cmd,value);}
     private void activate(Key k){
+        if(!permitted(k))return;
         String cmd=k.action,v=k.value;
-        if(panel.equals("find")){
+        if(cmd.equals("draftBack")){goBack();return;}
+        if(cmd.equals("googleTranslate")){externalTranslation();return;}
+        if(cmd.equals("insertTranslation")&&!noData){String output=translated;open("");send("pasteText",output);return;}
+        if(localInput()){
+            if(translating&&(cmd.equals("lang")||cmd.equals("del")||cmd.equals("clearSearch")))cancelTranslation();
+            if(cmd.equals("draftPaste")){if(!noData)type(clips.read(false));return;}
             if(cmd.equals("del")){
                 if(!search.isEmpty())search=search.substring(0,search.length()-Writing.deleteUnits(search));
                 getFaces();refresh();return;
-            }else if(cmd.equals("enter")){open("emoji");return;}
+            }else if(cmd.equals("enter")){if(panel.equals("find"))open("emoji");else finishDraft();return;}
             else if(cmd.equals("space")){type(" ");return;}
             else if(cmd.equals("shift")){searchShift=!searchShift;refresh();return;}
         }
         switch(cmd){
             case "type":type(v);return;
+            case "joiner":type("\u200c");return;
             case "abc":
                 if(panel.equals("voice"))send("stopVoice","");
                 open("");return;
             case "bar":showTools=!showTools;refresh();return;
             case "tools":case "switch":case "emoji":case "gif":case "stickers":case "edit":case "clip":
-            case "hand":case "height":case "theme":case "find":case "candidates":case "reply":
+            case "hand":case "height":case "theme":case "find":case "candidates":case "reply":case "translate":
                 if((cmd.equals("clip")||cmd.equals("reply"))&&noData)return;
                 open(cmd);return;
             case "globe":open("switch");return;
@@ -1007,11 +1194,6 @@ final class Board extends FrameLayout {
                 cfg.set("height",cmd.equals("resetHeight")?100:Math.max(75,Math.min(135,cfg.number("height",100)+(cmd.equals("taller")?5:-5))));
                 resize();return;
             case "chooseTheme":cfg.set("theme",Integer.parseInt(v));resize();send("colour","");return;
-            case "history":
-                cfg.set("history",!cfg.yes("history"));clips.start(!noData);clipsChanged();return;
-            case "pin":clips.pin(v);clipsChanged();return;
-            case "deleteClip":clips.remove(v);clipsChanged();return;
-            case "useClip":send("pasteText",clips.value(v));return;
             case "chooseLang":open("");send(cmd,v);return;
             case "pasteText":if(panel.equals("reply"))open("");break;
             case "mic":if(noData)return;break;
@@ -1023,7 +1205,7 @@ final class Board extends FrameLayout {
 
     /** Virtual button tree keeps this custom canvas navigable via touch exploration. */
     private int focused=-1,hovered=-1;
-    @Override public AccessibilityNodeProvider getAccessibilityNodeProvider(){return previewOnly?null:nodes;}
+    @Override public AccessibilityNodeProvider getAccessibilityNodeProvider(){return previewOnly||clipboard!=null?null:nodes;}
     private void virtualEvent(int id,int what){
         if(a11y==null||!a11y.isEnabled()||getParent()==null||id<0||id>=keys.size())return;
         AccessibilityEvent e=AccessibilityEvent.obtain(what);
@@ -1032,7 +1214,7 @@ final class Board extends FrameLayout {
         getParent().requestSendAccessibilityEvent(this,e);
     }
     @Override public boolean dispatchHoverEvent(MotionEvent e){
-        if(a11y==null||!a11y.isTouchExplorationEnabled())return super.dispatchHoverEvent(e);
+        if(clipboard!=null||a11y==null||!a11y.isTouchExplorationEnabled())return super.dispatchHoverEvent(e);
         int id=e.getAction()==MotionEvent.ACTION_HOVER_EXIT?-1:keys.indexOf(hit(e.getX(),e.getY()));
         if(id!=hovered){
             virtualEvent(hovered,AccessibilityEvent.TYPE_VIEW_HOVER_EXIT);
@@ -1053,7 +1235,7 @@ final class Board extends FrameLayout {
             AccessibilityNodeInfo node=AccessibilityNodeInfo.obtain();
             node.setSource(Board.this,id);node.setParent(Board.this);
             node.setPackageName(getContext().getPackageName());node.setClassName("android.widget.Button");
-            node.setEnabled(true);node.setVisibleToUser(isShown());node.setFocusable(true);node.setClickable(true);
+            node.setEnabled(permitted(k));node.setVisibleToUser(isShown());node.setFocusable(true);node.setClickable(true);
             node.setContentDescription(k.description());
             node.setSelected(k.selected);node.setAccessibilityFocused(id==focused);
             node.addAction(AccessibilityNodeInfo.ACTION_CLICK);
@@ -1068,6 +1250,7 @@ final class Board extends FrameLayout {
             if(id==HOST_VIEW_ID)return performAccessibilityAction(action,args);
             if(id<0||id>=keys.size())return false;
             Key k=keys.get(id);
+            if(!permitted(k))return false;
             switch(action){
                 case AccessibilityNodeInfo.ACTION_CLICK:
                     virtualEvent(id,AccessibilityEvent.TYPE_VIEW_CLICKED);feedback(k,false);activate(k);return true;

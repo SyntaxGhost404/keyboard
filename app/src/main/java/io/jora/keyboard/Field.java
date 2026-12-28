@@ -23,7 +23,7 @@ final class Field implements InputType {
         url=cls==TYPE_CLASS_TEXT&&(var==TYPE_TEXT_VARIATION_URI||var==TYPE_TEXT_VARIATION_FILTER);
         layout=cls==TYPE_CLASS_NUMBER?Board.NUMBER:cls==TYPE_CLASS_PHONE?Board.PHONE:
                 cls==TYPE_CLASS_DATETIME?Board.DATETIME:Board.TEXT_INPUT;
-        forceAscii=(info.imeOptions&EditorInfo.IME_FLAG_FORCE_ASCII)!=0;
+        forceAscii=secret||(info.imeOptions&EditorInfo.IME_FLAG_FORCE_ASCII)!=0;
         decimal=(type&TYPE_NUMBER_FLAG_DECIMAL)!=0;
         signed=(type&TYPE_NUMBER_FLAG_SIGNED)!=0;
         standard=cls==TYPE_CLASS_TEXT&&!secret&&!url&&!email;

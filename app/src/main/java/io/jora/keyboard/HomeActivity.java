@@ -296,7 +296,7 @@ public final class HomeActivity extends Activity {
             section("Your keyboard");
             nav("languages","globe",BUTTER,"English (UK)  ·  বাংলা (বাংলাদেশ)");
             nav("typing","checkText",BLUSH,"Corrections, grammar and predictions");
-            nav("appearance","theme",ICE,Config.THEMES[cfg.number("theme",0)]+"  ·  "+cfg.number("height",100)+"% height");
+            nav("appearance","theme",ICE,Config.THEMES[cfg.number("theme",2)]+"  ·  "+cfg.number("height",100)+"% height");
             nav("feedback","gesture",MINT,"Glide, haptics and long press");
         }
         if(!active){
@@ -427,17 +427,23 @@ public final class HomeActivity extends Activity {
         toggle("languageKey","Language switch key","Keep the globe next to the spacebar.");
         toggle("dependents","Contextual vowel signs","After ক, the আ key becomes া. Hold for the other form.");
         toggle("normalise","Normalise Bangla input","Use Unicode NFC for equivalent letter forms.");
-        note("Hold ক for ক্ষ, ক্র and more. Hold ্ for ং, ঁ and ঃ. Use the hasant ্ between consonants to form a conjunct.");
+        note("Hold ক for ক্ষ, ক্র and more. Hold ্ for ং, ঁ and ঃ. Use the hasant ্ between consonants to form a conjunct. Tap the split arrows for a non-joiner, or hold for a joiner.");
     }
     private void appearance(){
         sample=new Board(this,cfg,null,null);
         sample.upper=!cfg.bn();
         add(sample);
+        button("Use classic layout",false,()->{
+            cfg.prefs.edit().putInt("theme",2).putInt("height",100).putInt("hand",0)
+                    .putBoolean("emojiKey",false).putBoolean("longSymbols",false).putBoolean("number",false)
+                    .putBoolean("borders",true).putBoolean("languageKey",true).putBoolean("strip",true).apply();
+            redraw();
+        });
         section("Keyboard colours");
         for(int j=0;j<2;j++){
             LinearLayout colours=line();space(12);
             for(int i=0;i<3;i++){
-                int id=3*j+i;boolean chosen=cfg.number("theme",0)==id;
+                int id=3*j+i;boolean chosen=cfg.number("theme",2)==id;
                 if(i>0)gap(colours,9);
                 LinearLayout card=column();
                 card.setBackground(art.tactile(chosen?INK:0xffeeebe4,0xffbdbea9,14,0));
@@ -456,7 +462,7 @@ public final class HomeActivity extends Activity {
         section("Keys");
         toggle("borders","Key borders","Draw individual key backgrounds.");
         toggle("number","Number row","Always show digits above the letters.");
-        toggle("emojiKey","Emoji key","Show the smiley next to the spacebar.");
+        toggle("emojiKey","Emoji key","Give emoji a separate key. Otherwise hold the comma.");
         toggle("longSymbols","Symbol hints","Show extra symbols on English letter keys.");
     }
     private void feedback(){
@@ -633,13 +639,19 @@ public final class HomeActivity extends Activity {
         hint("Select and move","Drag the spacebar to move the cursor. Swipe left from backspace to remove whole words. Tap Restore to bring them back.");
         hint("Type capitals","Double-tap or hold Shift for caps lock. Tap Shift again for lowercase.");
         hint("Glide","Slide through the letters of a word and lift. Pick another match from the strip, or press backspace to remove the word.");
-        hint("Find a tool","Open the four squares above the keys for clipboard, edit controls, emoji, layout, private typing and more. Hold comma and slide to the gear for settings.");
+        hint("Find a tool","Open the four squares above the keys for clipboard, edit controls, emoji, layout, private typing and more. Hold the comma for emoji, or slide to the gear for settings.");
+        hint("Clipboard","Tap a clip to paste it. Hold for actions. Use the pencil to select several clips, or tap + in edit mode to save a new one.");
+        hint("More suggestions","Swipe across the words above the keys to see the full list. Hold the word you typed to save it.");
+        hint("Translate","Type into the translate bar and tap the translation key. If Android has no on-device translation for this pair, you can choose to open Google Translate.");
         hint("Search emoji","Open Emoji and tap the search field. Type a name in English or বাংলা. Hold supported emoji to choose a skin tone.");
         button("Open typing pad",true,()->go("practice"));
     }
     private void about(){
         sheet.addView(art.new PairPrint(),MATCH,u(148));space(19);
-        TextView name=type("Jora 1.0",26,art.display,INK);add(name);
+        String version="";
+        try{version=getPackageManager().getPackageInfo(getPackageName(),0).versionName;}
+        catch(android.content.pm.PackageManager.NameNotFoundException ignored){}
+        TextView name=type("Jora "+version,26,art.display,INK);add(name);
         note("A personal keyboard for English (UK) and বাংলা (বাংলাদেশ).");
         section("On this device");
         hint("English (UK)","UK word index and on-device next-word model. The optional English grammar model supplements review rules.");

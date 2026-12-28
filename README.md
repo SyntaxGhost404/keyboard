@@ -2,9 +2,17 @@
 
 A two-language Android keyboard with a standalone companion app.
 
-**[Download Jora for Android](https://github.com/SyntaxGhost404/keyboard/releases/latest)** • Android 8.0 or later
+**[Download Jora 1.1 for Android](https://github.com/SyntaxGhost404/keyboard/releases/download/jora-v1.1/Jora-1.1.apk)** · [Release and SHA-256](https://github.com/SyntaxGhost404/keyboard/releases/tag/jora-v1.1) · Android 8.0 or later
 
-Choose the Jora APK under **Assets**. It contains both language packs, the keyboard, an optional Android spell checker and the settings app. The separate Gboard APK at the root of this repository is a reference file.
+The Jora APK contains both language packs, the keyboard, an optional Android spell checker and the settings app. The separate Gboard APK at the root of this repository is a reference file.
+
+| English (UK) | বাংলা (বাংলাদেশ) |
+| --- | --- |
+| ![English QWERTY](docs/previews/english.png) | ![Bangla keyboard](docs/previews/bangla.png) |
+| **Clipboard** | **Long-press actions** |
+| ![Multiline previews](docs/previews/clipboard.png) | ![Paste, pin or delete a clip](docs/previews/actions.png) |
+
+These are Android test renders with sample text. The system navigation area sits below the keyboard.
 
 ## Install
 
@@ -13,6 +21,8 @@ Choose the Jora APK under **Assets**. It contains both language packs, the keybo
 3. Tap **Choose keyboard** and select **Jora**.
 4. Use the typing pad to try it. Tap the globe for English (UK) QWERTY or বাংলা (বাংলাদেশ) বাংলা.
 
+If you previously customised the keyboard, **Appearance → Use classic layout** selects Graphite at 100% height, puts emoji on long-press comma and restores the full-width layout. This leaves the dictionary and privacy settings alone.
+
 For system spell checking, select Jora in Android’s spell checker settings as well. Android and individual apps decide whether to request this service.
 
 ## Typing
@@ -20,6 +30,9 @@ For system spell checking, select Jora in Android’s spell checker settings as 
 - Hold a key and slide for accents, digits, symbols and conjuncts. In বাংলা, tap ক then আ for কা. Hold a vowel for the alternate form.
 - Swipe between letters to glide. Slide on the spacebar to move the cursor. Swipe left from backspace to delete words.
 - Backspace immediately after an automatic correction to undo it. Grammar suggestions are applied only when selected.
+- Swipe across suggestions to see more. During a prediction the last suggestions stay visible and cannot insert a stale word.
+- In বাংলা the split arrows beside the spacebar insert a zero-width non-joiner. Hold for a joiner.
+- Tap a clipboard card to paste the full text. Hold to pin, unpin or delete. Tap the pencil to select several clips or add a new one. Unpinned history expires after an hour.
 - Hold a typed word to save it. Add shortcuts or paired spellings in **My dictionary**.
 - Open the four squares for emoji, clipboard, text editing, resize, themes and one-handed or split layouts. GIFs and stickers are reserved for a future Tenor decision. Neither uses a provider.
 
@@ -27,7 +40,7 @@ For system spell checking, select Jora in Android’s spell checker settings as 
 
 Jora uses word indices prepared from the en-GB and bn-BD packs, a UK next-word model, a Bangla context graph and a combination of review rules and experimental English grammar inference. The keyboard has its own editor, gesture decoder and ranking logic. Quality is still being tested. There is no measured parity claim.
 
-The app has no internet permission. Contact suggestions, personal learning and clipboard history are opt-in. Speech input depends on the installed Android recogniser and may use its network connection unless on-device speech is required. Replies are local suggestions for a message deliberately copied into the clipboard.
+The app has no internet permission. The Translate tool sends a manually entered draft to Android's on-device translator on supported devices. If it is unavailable, a separate action lets you open the draft in Google Translate. Contact suggestions, personal learning and clipboard history are opt-in. Speech input depends on the installed Android recogniser and may use its network connection unless on-device speech is required. Replies are local suggestions for a message deliberately copied into the clipboard.
 
 ## Build
 

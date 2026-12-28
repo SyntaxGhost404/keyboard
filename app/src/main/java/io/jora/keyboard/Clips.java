@@ -12,6 +12,18 @@ final class Clips {
     private final ClipboardManager.OnPrimaryClipChangedListener listener;
     private boolean listening;
     static final long LIFETIME=3600000L;
+    static final int MAX_SAVED=4000;
+    private String available(String prefix,long now,Set<String> used){
+        // Bulk operations can create several IDs in the same millisecond.
+        while(!used.add(prefix+now))now--;
+        return prefix+now;
+    }
+    private long timestamp(){
+        try{
+            ClipDescription description=clipboard.getPrimaryClipDescription();
+            return description==null?0:description.getTimestamp();
+        }catch(RuntimeException ignored){return 0;}
+    }
     static final class Entry {
         final String key,text;
         final boolean pinned;
@@ -50,10 +62,21 @@ final class Clips {
     }
     private void capture(){
         if(!options.yes("history"))return;
+        long copied=timestamp(),now=System.currentTimeMillis();
+        if(copied>0){
+            if(now-copied>=LIFETIME||options.prefs.getLong("clipSeen",0)==copied)return;
+            options.prefs.edit().putLong("clipSeen",copied).apply();
+        }
         String text=read(false);
-        if(text.trim().isEmpty()||text.length()>4000||text.matches("\\s*[0-9০-৯ -]{3,22}\\s*"))return;
-        for(Entry e:recent())if(e.text.equals(text))return;
-        store.edit().putString("c"+System.currentTimeMillis(),text).apply();
+        if(text.trim().isEmpty()||text.length()>MAX_SAVED||text.matches("\\s*[0-9০-৯ -]{3,22}\\s*"))return;
+        SharedPreferences.Editor edit=store.edit();
+        for(Entry e:recent())if(e.text.equals(text)){
+            if(e.pinned)return;
+            edit.remove(e.key);
+        }
+        long date=copied>0?Math.min(copied,now):now;
+        String id=available("c",date,new HashSet<>(store.getAll().keySet()));
+        edit.putString(id,text).apply();
         recent();
     }
     List<Entry> recent(){
@@ -74,10 +97,28 @@ final class Clips {
         }
         return list;
     }
-    void pin(String id){
-        String s=store.getString(id,null);
-        if(s==null)return;
-        store.edit().remove(id).putString((id.startsWith("p")?"c":"p")+System.currentTimeMillis(),s).apply();
+    void save(String text){
+        if(text.trim().isEmpty()||text.length()>MAX_SAVED)return;
+        SharedPreferences.Editor edit=store.edit();
+        for(Entry e:recent())if(e.text.equals(text))edit.remove(e.key);
+        String id=available("p",System.currentTimeMillis(),new HashSet<>(store.getAll().keySet()));
+        edit.putString(id,text).apply();
+    }
+    void setPinned(Collection<String> ids,boolean pin){
+        Set<String> all=new HashSet<>(store.getAll().keySet());
+        SharedPreferences.Editor edit=store.edit();
+        long now=System.currentTimeMillis();
+        for(String id:ids){
+            String text=store.getString(id,null);
+            if(text==null||pin==id.startsWith("p"))continue;
+            edit.remove(id).putString(available(pin?"p":"c",now,all),text);
+        }
+        edit.apply();
+    }
+    void removeAll(Collection<String> ids){
+        SharedPreferences.Editor edit=store.edit();
+        for(String id:ids)edit.remove(id);
+        edit.apply();
     }
     void remove(String id){store.edit().remove(id).apply();}
     void clear(){store.edit().clear().apply();}

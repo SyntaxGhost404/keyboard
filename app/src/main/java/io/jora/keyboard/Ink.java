@@ -49,6 +49,16 @@ final class Ink {
             case "reverse":poly(15,6,9,12,15,18);break;
             case "expand":poly(5,9,12,16,19,9);break;
             case "collapse":poly(5,15,12,8,19,15);break;
+            case "joiner":
+                fill();
+                for(int i=0;i<5;i++)c.drawRect(11,1+4.7f*i,13,4+4.7f*i,p);
+                outline(.5f,12,5,7.5f,5,16.5f,.5f,12);
+                outline(23.5f,12,19,7.5f,19,16.5f,23.5f,12);
+                break;
+            case "unpin":
+                poly(8,5,8,4,17,4,17,11);line(6,4,19,4);
+                poly(7,10,7,12,5,15,13,15);line(12,15,12,21);
+                line(3,3,21,21);break;
             case "shift":case "upper":case "lock":
                 if(!icon.equals("shift"))fill();
                 if(icon.equals("lock"))c.translate(0,-1.5f);
