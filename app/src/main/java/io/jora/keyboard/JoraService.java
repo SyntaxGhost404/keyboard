@@ -125,16 +125,18 @@ public final class JoraService extends InputMethodService implements Board.Host 
         reload();update();
     }
     @Override public void onWindowShown(){super.onWindowShown();tintNavigation();}
+    @Override public void surfaceChanged(){
+        if(board==null)return;
+        int color=board.surfaceColor();
+        if(frame!=null)frame.setBackgroundColor(color);
+        if(getWindow()!=null&&getWindow().getWindow()!=null)getWindow().getWindow().setNavigationBarColor(color);
+    }
     private void tintNavigation(){
         if(getWindow()==null||getWindow().getWindow()==null)return;
         Window w=getWindow().getWindow();
         w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        int background=Board.palette(cfg)[0];
-        if(frame!=null){
-            frame.setBackgroundColor(background);
-            frame.requestApplyInsets();
-        }
-        w.setNavigationBarColor(background);
+        surfaceChanged();
+        if(frame!=null)frame.requestApplyInsets();
         if(Build.VERSION.SDK_INT>=29)w.setNavigationBarContrastEnforced(false);
         if(Build.VERSION.SDK_INT>=30){
             w.setDecorFitsSystemWindows(false);

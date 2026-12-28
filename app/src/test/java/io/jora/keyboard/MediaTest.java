@@ -244,6 +244,62 @@ public class MediaTest {
         assertEquals("hello",ReflectionHelpers.getField(board,"search"));
         save("tenor-search");
     }
+    private Rect bounds(View v){
+        Rect r=new Rect(0,0,v.getWidth(),v.getHeight());board.offsetDescendantRectToMyCoords(v,r);
+        return r;
+    }
+    @Test public void recentSectionsDoNotDependOnNetwork()throws Exception{
+        history.change(result(false,"1234"),false,true);
+        show(false,false,"",(url,media,limit,lang)->{
+            if(media)return GIF;
+            throw new IOException("Offline");
+        });
+        assertEquals(1,cells().size());assertNotNull(button("Recent GIFs"));
+        assertTrue(cells().get(0).performLongClick());settle();
+        button("Remove recent").performClick();await(panel,"request");settle();
+        assertTrue(history.list(false,false).isEmpty());
+        assertTrue(cells().isEmpty());
+        assertNotNull(button("Couldn’t load Tenor. Tap to retry"));
+    }
+    @Test public void homeMatchesReferenceCardsAndKeepsChromeFixed()throws Exception{
+        for(boolean sticker:new boolean[]{false,true}){
+            TenorClient.Source source=this::fixture;
+            String label=sticker?"Stickers":"GIFs";
+            String pageName=sticker?"hello-only-stickers.html":"hello-only-gifs.html";
+            byte[] html=CAPTURES==null?cards(sticker).getBytes(StandardCharsets.UTF_8):
+                    Files.readAllBytes(new File(CAPTURES,pageName).toPath());
+            TenorPage page=TenorPage.parse(new String(html,StandardCharsets.UTF_8),sticker);
+            Map<String,File> files=new HashMap<>();
+            if(CAPTURES!=null){
+                for(TenorPage.Result item:page.items)files.put(item.preview,new File(CAPTURES,"samples/"+item.id+".image"));
+                source=(url,media,limit,locale)->media?Files.readAllBytes(files.get(url).toPath()):html;
+            }
+            int count=sticker?5:6;
+            for(int i=count-1;i>=0;i--)history.change(page.items.get(sticker&&i==4?6:i),false,true);
+            show(sticker,false,"",source);loaded();
+            assertEquals("Already displayed results should be skipped in Trending",page.items.size(),cells().size());
+            assertEquals(776,board.getHeight());
+            Rect top=bounds(button("Search "+label)),bottom=bounds(button("Backspace"));
+            assertEquals(new Rect(16,16,624,88),top);
+            assertEquals(680,bottom.top);assertEquals(776,bottom.bottom);
+            Rect first=bounds(cells().get(0)),second=bounds(cells().get(1));
+            assertEquals(24,first.left);assertEquals(sticker?174:178,first.top);
+            assertEquals(sticker?162:328,first.width());
+            assertEquals(sticker?8:16,second.left-first.right);
+            if(sticker)assertEquals(first.width(),first.height());
+            save(sticker?"browse-stickers":"browse-gifs");
+            ScrollView scroll=ReflectionHelpers.getField(panel,"scroll");
+            scroll.scrollTo(0,1700);settle();assertTrue(scroll.getScrollY()>400);
+            assertEquals(top,bounds(button("Search "+label)));
+            assertEquals(bottom,bounds(button("Backspace")));
+            assertNull(cells().get(0).getDrawable());
+            button("Recent "+label).performClick();settle();
+            assertEquals(count,cells().size());assertEquals(0,scroll.getScrollY());
+            assertTrue(board.goBack());await(panel,"request");settle();
+            assertTrue(cells().size()>count);
+            if(!sticker){finish();setup();}
+        }
+    }
     @Test public void observedTenorPagesAndAnimatedMedia()throws Exception{
         Assume.assumeTrue(CAPTURES!=null);
         for(boolean sticker:new boolean[]{false,true}){

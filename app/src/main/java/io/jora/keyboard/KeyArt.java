@@ -47,6 +47,17 @@ final class KeyArt {
             case "stickers":return R.drawable.ime_stickers;
             case "favourite":return R.drawable.ime_favourite;
             case "saved":return R.drawable.ime_saved;
+            case "category0":return R.drawable.ime_category_0;
+            case "category1":return R.drawable.ime_category_1;
+            case "category2":return R.drawable.ime_category_2;
+            case "category3":return R.drawable.ime_category_3;
+            case "category4":return R.drawable.ime_category_4;
+            case "category5":return R.drawable.ime_category_5;
+            case "category6":return R.drawable.ime_category_6;
+            case "category7":return R.drawable.ime_category_7;
+            case "category8":return R.drawable.ime_category_8;
+            case "category9":return R.drawable.ime_category_9;
+            case "emoticons":return R.drawable.ime_emoticons;
             default:return 0;
         }
     }

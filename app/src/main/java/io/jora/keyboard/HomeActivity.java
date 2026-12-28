@@ -595,7 +595,9 @@ public final class HomeActivity extends Activity {
         section("Local data");
         clearOption("Clear learned words","learn",()->personal.learned.edit().clear().apply());
         clearOption("Clear clipboard and pins","clips",()->getSharedPreferences("clips",0).edit().clear().apply());
-        clearOption("Clear recent emoji","recent",()->cfg.set("recent",""));
+        clearOption("Clear recent emoji and emoticons","recent",()->{
+            cfg.set("recent","");cfg.set("recentTextFaces","");
+        });
         clearOption("Reset hidden suggestions","hide",()->personal.exceptions.edit().clear().apply());
         messageArea();button("Android app permissions",false,this::permissionScreen);
     }
@@ -658,7 +660,8 @@ public final class HomeActivity extends Activity {
         hint("Clipboard","Tap a clip to paste it. Hold for actions. Use the pencil to select several clips, or tap + in edit mode to save a new one.");
         hint("More suggestions","Swipe across the words above the keys to see the full list. Hold the word you typed to save it.");
         hint("Translate","Type into the translate bar and tap the translation key. If Android has no on-device translation for this pair, you can choose to open Google Translate.");
-        hint("Search emoji","Open Emoji and tap the search field. Type a name in English or বাংলা. Hold supported emoji to choose a skin tone.");
+        hint("Emoji and emoticons","Scroll through all categories or tap a symbol to jump. Search emoji in English or বাংলা. Hold an emoji to choose a skin tone. Tap the smile made of punctuation for text faces.");
+        hint("GIFs and stickers","Tap to insert or hold to preview, save a favourite or insert a link. Tap the clock for recent items. Hold the clock for favourites.");
         button("Open typing pad",true,()->go("practice"));
     }
     private void about(){

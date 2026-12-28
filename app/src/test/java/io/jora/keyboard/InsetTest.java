@@ -101,7 +101,7 @@ public class InsetTest implements InputType {
                 for(int bottom:new int[]{96,32,0,94})verify(720,1600,0,0,bottom,true);
             }
             field(TYPE_CLASS_TEXT,bn);
-            for(String panel:new String[]{"tools","emoji","edit","switch","clip","clipAdd","translate",
+            for(String panel:new String[]{"tools","emoji","emoticons","edit","switch","clip","clipAdd","translate",
                     "theme","hand","height","gif","stickers","find","voice","reply"}){
                 board.open(panel);
                 verify(720,1600,0,0,94,false);

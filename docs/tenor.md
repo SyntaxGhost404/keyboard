@@ -1,13 +1,15 @@
-# Tenor in Jora 1.2
+# Tenor in Jora 1.3
 
 ## Try it
 
 1. Open the four-square menu on Jora and choose **GIFs** or **Stickers**. Both tabs also appear below emoji.
 2. Tap the search pill, type in English or বাংলা, then press the search key. Search text stays in the keyboard. Tapping a completion also submits that phrase.
-3. Tap a result to insert it. Hold it to preview, favourite or insert a Tenor link. The clock opens recent items and the star opens favourites. The two tabs keep separate lists.
+3. Tap a result to insert it. Hold it to preview, favourite or insert a Tenor link. Tap the clock for recent items or hold it for favourites. The two tabs keep separate lists.
 4. Jora’s **Typing pad** can display the selected media. Tap the picture to remove it. In another app, the available actions depend on the types that editor accepts.
 
 **Privacy & data** controls the picker, on-device reaction suggestions and stored data. Disable Tenor there to hide the online features. Passwords, private mode and fields that opt out of personalised input disable the picker. The editor text used for reaction suggestions stays local. Opening a tab fetches featured or trending cards, submitting a search sends that query, and visible previews and selected files load from Tenor. A search suggestion only becomes a request when selected.
+
+[Picker layout and gestures](pickers.md) explains the independent panel size, category controls and the scrollable gallery.
 
 ## What came from Gboard
 

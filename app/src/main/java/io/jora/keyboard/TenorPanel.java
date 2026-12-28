@@ -1,12 +1,8 @@
 package io.jora.keyboard;
 
-import android.content.*;
-import android.content.res.ColorStateList;
 import android.graphics.*;
 import android.graphics.drawable.*;
 import android.os.*;
-import android.text.TextUtils;
-import android.util.TypedValue;
 import android.view.*;
 import android.widget.*;
 import java.io.*;
@@ -14,27 +10,20 @@ import java.util.*;
 import java.util.concurrent.*;
 
 /** A keyboard child, including its search, preview and action sheet. No activity or WebView. */
-final class TenorPanel extends FrameLayout {
-    private static final int FILL=-1,WRAP=-2,DISCOVER=0,RECENT=1,SAVED=2;
-    private static final Typeface MEDIUM=Typeface.create("sans-serif-medium",Typeface.NORMAL);
+final class TenorPanel extends ExpressionPanel {
+    private static final int DISCOVER=0,RECENT=1,SAVED=2;
     private static final String[] EN={"Happy","Love","Thank you","Laughing","Hello","Yes","No","Good morning",
             "Happy birthday","Hug","Sorry","Excited","Facepalm","Wow","Good night","Sad","Angry","Cats"};
     private static final String[] BN={"ধন্যবাদ","হাসি","ভালোবাসা","শুভ সকাল","অভিনন্দন","শুভ জন্মদিন","হ্যালো",
             "খুশি","বাংলাদেশ","শুভ রাত্রি","দুঃখিত","রাগ","বৃষ্টি","মন খারাপ"};
-    private final Board owner;
-    private final Config cfg;
     private final Board.Host host;
-    private final KeyArt art;
-    private final int[] c;
-    private final float density;
-    private final boolean sticker,bn;
+    private final boolean sticker;
     private final String tabName;
     private final TenorHistory history;
     private final Handler ui=new Handler(Looper.getMainLooper());
-    private final LinearLayout header,chips,columns,footer;
+    private final LinearLayout chips,columns;
     private final HorizontalScrollView rail;
     private final ScrollView scroll;
-    private final FrameLayout body;
     private final TextView status;
     private final ExecutorService actions=pool(2),previews=pool(3);
     private final List<Cell> tiles=new ArrayList<>();
@@ -43,7 +32,8 @@ final class TenorPanel extends FrameLayout {
     private List<TenorPage.Result> cards=Collections.emptyList();
     private List<String> reactions=Collections.emptyList(),related=Collections.emptyList();
     private String query;
-    private int section,revision,cols,cellWidth;
+    private int section,revision,cols,cellWidth,arrangedWidth;
+    private List<TenorPage.Result> recent=Collections.emptyList(),saved=Collections.emptyList();
     private boolean started,disposed,working;
     private Future<?> request,transfer;
     private FrameLayout sheet;
@@ -58,101 +48,43 @@ final class TenorPanel extends FrameLayout {
         this(owner,cfg,art,sticker,query,host,null);
     }
     TenorPanel(Board owner,Config cfg,KeyArt art,boolean sticker,String query,Board.Host host,TenorClient.Source source){
-        super(owner.getContext());this.owner=owner;this.cfg=cfg;this.art=art;this.sticker=sticker;this.host=host;
-        this.query=query;this.source=source;this.bn=owner.bn;history=new TenorHistory(cfg.app);
+        super(owner,cfg,art,sticker?"stickers":"gif");
+        this.sticker=sticker;this.host=host;this.query=query;this.source=source;
+        history=new TenorHistory(cfg.app);
         tabName=sticker?(bn?"স্টিকার":"Stickers"):"GIFs";
-        density=getResources().getDisplayMetrics().density;c=Board.palette(cfg);
-        setLayoutDirection(LAYOUT_DIRECTION_LTR);setClickable(true);setBackgroundColor(c[0]);
-        LinearLayout stack=group(false);addView(stack,new LayoutParams(FILL,FILL));
-        header=group(true);header.setGravity(Gravity.CENTER_VERTICAL);
-        stack.addView(header,new LinearLayout.LayoutParams(FILL,dp(44)));
         rail=new HorizontalScrollView(getContext());rail.setHorizontalScrollBarEnabled(false);
         rail.setOverScrollMode(OVER_SCROLL_NEVER);
         chips=group(true);chips.setGravity(Gravity.CENTER_VERTICAL);chips.setPadding(dp(5),0,dp(6),0);
-        rail.addView(chips,new LayoutParams(WRAP,FILL));stack.addView(rail,new LinearLayout.LayoutParams(FILL,dp(39)));
-        body=new FrameLayout(getContext());stack.addView(body,new LinearLayout.LayoutParams(FILL,0,1));
+        rail.addView(chips,new LayoutParams(WRAP,FILL));
         scroll=new ScrollView(getContext());scroll.setVerticalScrollBarEnabled(false);
         scroll.setOverScrollMode(OVER_SCROLL_IF_CONTENT_SCROLLS);
-        columns=group(true);columns.setPadding(dp(3),dp(1),dp(3),dp(3));
+        columns=group(false);columns.setPadding(0,0,0,dp(8));
         scroll.addView(columns,new LayoutParams(FILL,WRAP));body.addView(scroll,new LayoutParams(FILL,FILL));
         scroll.setOnScrollChangeListener((v,x,y,ox,oy)->scheduleVisible());
         status=text("",14,c[5],false);status.setMaxLines(3);status.setPadding(dp(16),0,dp(16),0);
         status.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
         body.addView(status,new LayoutParams(FILL,FILL));
-        footer=group(true);footer.setGravity(Gravity.CENTER_VERTICAL);
-        stack.addView(footer,new LinearLayout.LayoutParams(FILL,dp(43)));
-        navigation();bar();categories();message(bn?"লোড হচ্ছে…":"Loading "+tabName.toLowerCase(Locale.ROOT)+"…",null);
+        bar();message(bn?"লোড হচ্ছে…":"Loading "+tabName.toLowerCase(Locale.ROOT)+"…",null);
     }
-    private int dp(float value){return Math.round(value*density);}
-    private LinearLayout group(boolean horizontal){
-        LinearLayout v=new LinearLayout(getContext());
-        v.setOrientation(horizontal?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);return v;
-    }
-    private GradientDrawable shape(int color,float radius){
-        GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;
-    }
-    private TextView text(String value,float size,int color,boolean bold){
-        TextView v=new TextView(getContext());v.setText(value);
-        v.setTextSize(TypedValue.COMPLEX_UNIT_DIP,size);v.setTypeface(bold?MEDIUM:Typeface.DEFAULT);
-        v.setIncludeFontPadding(false);v.setTextColor(color);v.setGravity(Gravity.CENTER);
-        v.setMaxLines(1);v.setHorizontallyScrolling(false);v.setEllipsize(TextUtils.TruncateAt.END);
-        v.setTextDirection(TEXT_DIRECTION_FIRST_STRONG_LTR);return v;
-    }
-    private void button(View v,String label,int background,int radius,Runnable onClick){
-        v.setFocusable(true);v.setContentDescription(label);
-        v.setBackground(new RippleDrawable(ColorStateList.valueOf((c[4]&0xffffff)|0x26000000),
-            shape(background,radius),shape(Color.WHITE,radius)));
-        v.setOnClickListener(a->{if(active()){owner.clipFeedback(false);onClick.run();}});
-    }
-    private final class Icon extends View{
-        final String symbol;final int tint,size;
-        Icon(String key,int color,int unit){
-            super(TenorPanel.this.getContext());symbol=key;tint=color;size=unit;
-            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-        }
-        @Override protected void onDraw(Canvas canvas){
-            art.draw(canvas,symbol,getWidth()/2f,getHeight()/2f,dp(size),tint);
-        }
-    }
-    private View icon(String key,String title,boolean selected,Runnable action){
-        Icon view=new Icon(key,c[selected?6:4],key.equals("gif")?25:22);
-        button(view,title,selected?c[3]:0,20,action);
-        view.setSelected(selected);view.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);return view;
+    @Override void toTop(){scroll.smoothScrollTo(0,0);}
+    @Override String currentQuery(){return query;}
+    private String topic(){
+        return sticker?(bn?"স্টিকার":"stickers"):"GIFs";
     }
     private void bar(){
-        header.removeAllViews();
-        header.addView(icon("back","Back",false,()->{if(!back())owner.closePanel();}),dp(43),FILL);
         String title=bn?(sticker?"স্টিকার খুঁজুন":"GIF খুঁজুন"):"Search "+tabName;
-        LinearLayout search=group(true);search.setGravity(Gravity.CENTER_VERTICAL);
-        button(search,title,c[1],22,()->owner.mediaSearch(sticker,query));
-        search.addView(new Icon("search",c[5],20),dp(39),FILL);
-        TextView prompt=text(query.isEmpty()?title:query,15,c[query.isEmpty()?5:4],false);
-        prompt.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
-        search.addView(prompt,new LinearLayout.LayoutParams(0,FILL,1));
-        if(!query.isEmpty())search.addView(icon("close","Clear search",false,()->load(DISCOVER,"")),dp(36),FILL);
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,FILL,1);lp.setMargins(0,dp(4),0,dp(4));
-        header.addView(search,lp);
-        TextView wordmark=text("tenor",16,c[5],true);wordmark.setLetterSpacing(-.045f);
-        wordmark.setContentDescription("Powered by Tenor");header.addView(wordmark,dp(60),FILL);
-    }
-    private void navigation(){
-        String[] ids={"keyboard","smile","gif","stickers","del"};
-        String[] titles={"Back to keyboard","Emoji","GIFs","Stickers","Backspace"};
-        for(int i=0;i<ids.length;i++){
-            int n=i;boolean selected=n==(sticker?3:2);
-            FrameLayout slot=new FrameLayout(getContext());
-            View action=icon(ids[i],titles[i],selected,()->{
-                switch(n){
-                    case 0:owner.closePanel();break;
-                    case 1:owner.open("emoji");break;
-                    case 2:case 3:
-                        if(selected)scroll.smoothScrollTo(0,0);else owner.mediaBrowse(n==3,query);break;
-                    case 4:owner.mediaDelete();break;
-                }
-            });
-            slot.addView(action,new LayoutParams(dp(48),dp(34),Gravity.CENTER));
-            footer.addView(slot,new LinearLayout.LayoutParams(0,FILL,1));
-        }
+        String hint=bn?title:sticker?"Search stickers":"Search Tenor";
+        boolean filtered=section!=DISCOVER;
+        View clock=new Icon(section==SAVED?"saved":"category0",c[filtered?6:5],20);
+        button(clock,"Recent "+tabName,filtered?c[3]:c[1],18,
+                ()->load(filtered?DISCOVER:RECENT,""));
+        clock.setSelected(filtered);clock.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
+        clock.setTooltipText("Hold for favourites");
+        clock.setOnLongClickListener(v->{
+            if(!active())return false;
+            owner.clipFeedback(true);load(SAVED,"");return true;
+        });
+        searchBar(title,hint,query,()->owner.mediaSearch(sticker,query),()->load(DISCOVER,""),clock);
     }
     private void chip(String label,boolean selected,Runnable tap){
         TextView v=text(label,13,c[selected?6:4],true);v.setMaxWidth(dp(168));v.setPadding(dp(13),0,dp(13),0);
@@ -162,7 +94,6 @@ final class TenorPanel extends FrameLayout {
     }
     private void categories(){
         chips.removeAllViews();
-        chips.addView(icon("clock","Recent "+tabName,section==RECENT,()->load(RECENT,"")),dp(38),dp(32));
         chips.addView(icon(section==SAVED?"saved":"favourite","Favourite "+tabName,section==SAVED,()->load(SAVED,"")),dp(38),dp(32));
         chip(bn?"জনপ্রিয়":"Trending",section==DISCOVER&&query.isEmpty(),()->load(DISCOVER,""));
         Map<String,String> all=new LinkedHashMap<>();
@@ -182,7 +113,7 @@ final class TenorPanel extends FrameLayout {
         status.setOnClickListener(retry==null?null:v->{if(active())retry.run();});
         status.setClickable(retry!=null);status.setFocusable(retry!=null);
     }
-    private boolean active(){
+    @Override boolean active(){
         return !disposed&&!owner.secret&&!owner.noData&&cfg.yes("tenor")&&!cfg.yes("incognito")&&
                 owner.panel().equals(sticker?"stickers":"gif");
     }
@@ -224,26 +155,39 @@ final class TenorPanel extends FrameLayout {
         stopJobs();section=next;query=term;related=Collections.emptyList();
         client=new TenorClient(cfg.app.getCacheDir(),bn,source);
         bar();categories();rail.scrollTo(0,0);
+        recent=term.isEmpty()&&next!=SAVED?history.list(sticker,false):Collections.emptyList();
+        saved=term.isEmpty()&&next!=RECENT?history.list(sticker,true):Collections.emptyList();
+        status.setVisibility(GONE);
+        if(!recent.isEmpty()||!saved.isEmpty())arrange(getWidth());
         if(next!=DISCOVER){
-            install(history.list(sticker,next==SAVED));
-            if(cards.isEmpty())message(next==SAVED?(bn?"পছন্দের তালিকায় রাখতে চেপে ধরুন":"Hold a "+(sticker?"sticker":"GIF")+" to add it to favourites")
+            if(recent.isEmpty()&&saved.isEmpty())message(next==SAVED?(bn?"পছন্দের তালিকায় রাখতে চেপে ধরুন":"Hold a "+(sticker?"sticker":"GIF")+" to add it to favourites")
                     :(bn?"সাম্প্রতিক কিছু নেই":"Your recent "+tabName+" will appear here"),null);
             return;
         }
         int token=revision;TenorClient http=client;
-        message(bn?"লোড হচ্ছে…":"Loading "+tabName.toLowerCase(Locale.ROOT)+"…",null);
+        if(recent.isEmpty()&&saved.isEmpty())message(bn?"লোড হচ্ছে…":"Loading "+tabName.toLowerCase(Locale.ROOT)+"…",null);
         request=actions.submit(()->{
             try{
                 TenorPage page=http.search(term,sticker);
                 ui.post(()->{
                     if(!active()||token!=revision)return;
-                    related=page.related;categories();install(page.items);
-                    if(cards.isEmpty())message(bn?"কিছু পাওয়া যায়নি। অন্য কিছু খুঁজুন":"No matches. Try another search.",null);
+                    related=page.related;cards=page.items;categories();
+                    if(!working)status.setVisibility(GONE);
+                    if(cards.isEmpty()&&recent.isEmpty()&&saved.isEmpty())
+                        message(bn?"কিছু পাওয়া যায়নি। অন্য কিছু খুঁজুন":"No matches. Try another search.",null);
+                    else if(arrangedWidth==0)arrange(getWidth());
+                    else appendResults();
                 });
             }catch(IOException|RuntimeException problem){
                 ui.post(()->{
-                    if(active()&&token==revision)message(bn?"Tenor লোড হয়নি। আবার চেষ্টা করুন":"Couldn’t load Tenor. Tap to retry",
-                            ()->load(DISCOVER,term));
+                    if(!active()||token!=revision)return;
+                    String error=bn?"Tenor লোড হয়নি। আবার চেষ্টা করুন":"Couldn’t load Tenor. Tap to retry";
+                    if(recent.isEmpty()&&saved.isEmpty())message(error,()->load(DISCOVER,term));
+                    else{
+                        TextView retry=text(error,14,c[5],false);
+                        button(retry,error,0,12,()->load(DISCOVER,term));
+                        columns.addView(retry,FILL,dp(52));
+                    }
                 });
             }
         });
@@ -251,52 +195,96 @@ final class TenorPanel extends FrameLayout {
 
     private void resetGrid(){
         for(Cell cell:tiles)cell.release();
-        tiles.clear();cards=Collections.emptyList();columns.removeAllViews();scroll.scrollTo(0,0);
-    }
-    private void install(List<TenorPage.Result> results){
-        resetGrid();cards=results;
-        if(cards.isEmpty())return;
-        status.setVisibility(GONE);
-        if(getWidth()>0)arrange(getWidth());
+        tiles.clear();cards=recent=saved=Collections.emptyList();arrangedWidth=0;
+        columns.removeAllViews();scroll.scrollTo(0,0);
     }
     private void arrange(int width){
+        if(width<1)return;
         for(Cell cell:tiles)cell.release();
-        tiles.clear();columns.removeAllViews();
+        tiles.clear();columns.removeAllViews();arrangedWidth=width;
         cols=Math.max(sticker?3:2,Math.min(sticker?8:5,width/dp(sticker?83:145)));
-        cellWidth=Math.max(1,(width-dp(6))/cols);
+        cellWidth=Math.max(1,(width-dp(24)-dp(sticker?4:8)*(cols-1))/cols);
+        if(!recent.isEmpty()){
+            String title=(bn?"সাম্প্রতিক ":"Recent ")+topic();
+            sectionTitle(title,RECENT);
+            grid(recent.subList(0,section==RECENT?recent.size():Math.min(recent.size(),cols*3)),true);
+        }
+        if(!saved.isEmpty()){
+            String title=(bn?"পছন্দের ":"Favourite ")+topic();
+            sectionTitle(title,SAVED);
+            grid(saved.subList(0,section==SAVED?saved.size():Math.min(saved.size(),cols*2)),false);
+        }
+        appendResults();
+    }
+    private void sectionTitle(String text,int sectionId){
+        TextView label=heading(text);
+        if(section==DISCOVER&&sectionId!=DISCOVER)
+            button(label,text,0,10,()->load(sectionId,""));
+        columns.addView(label,FILL,dp(sticker?35:37));
+    }
+    // Append the network response below the local sections. Existing animations, the
+    // reader's scroll position and any currently held card survive a slow response.
+    private void appendResults(){
+        if(section==DISCOVER&&!cards.isEmpty()){
+            List<TenorPage.Result> results=cards;
+            if(!tiles.isEmpty()){
+                Set<String> onScreen=new HashSet<>();
+                for(Cell cell:tiles)onScreen.add(cell.item.id);
+                results=new ArrayList<>();
+                for(TenorPage.Result card:cards)if(!onScreen.contains(card.id))results.add(card);
+            }
+            int split=0;
+            if(query.isEmpty()&&!results.isEmpty()){
+                sectionTitle((bn?"জনপ্রিয় ":"Trending ")+topic(),DISCOVER);
+                split=Math.min(results.size(),cols*3);
+                grid(results.subList(0,split),false);
+            }
+            columns.addView(rail,FILL,dp(44));
+            if(split<results.size())grid(results.subList(split,results.size()),false);
+        }
+        scheduleVisible();
+    }
+    private void grid(List<TenorPage.Result> results,boolean isRecent){
+        LinearLayout row=group(true);
+        row.setPadding(dp(12),0,dp(12),0);
+        columns.addView(row,FILL,WRAP);
+        int gutter=dp(sticker?4:8);
         LinearLayout[] col=new LinearLayout[cols];
         int[] heights=new int[cols];
         for(int i=0;i<cols;i++){
             col[i]=group(false);
-            columns.addView(col[i],new LinearLayout.LayoutParams(0,WRAP,1));
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,WRAP,1);
+            if(i!=0)lp.leftMargin=gutter;
+            row.addView(col[i],lp);
         }
-        for(TenorPage.Result card:cards){
+        for(TenorPage.Result card:results){
             int n=0;
             for(int i=1;i<cols;i++)if(heights[i]<heights[n])n=i;
-            int edge=cellWidth-dp(4);
-            int height=sticker?edge:Math.max(dp(75),Math.min(Math.min(dp(181),Math.round(edge*1.3f)),Math.round(edge/card.aspect)));
-            Cell cell=new Cell(card,false);tiles.add(cell);
+            int height=sticker?cellWidth:Math.max(dp(68),Math.min(Math.min(dp(186),Math.round(cellWidth*1.35f)),
+                    Math.round(cellWidth/card.aspect)));
+            Cell cell=new Cell(card,false);cell.fromRecents=isRecent;tiles.add(cell);
             LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(FILL,height);
-            lp.setMargins(dp(2),dp(2),dp(2),dp(2));col[n].addView(cell,lp);
-            heights[n]+=height+dp(4);
+            if(heights[n]>0)lp.topMargin=gutter;
+            col[n].addView(cell,lp);heights[n]+=height+lp.topMargin;
         }
-        scheduleVisible();
-    }
-    @Override protected void onMeasure(int wSpec,int hSpec){
-        int h=MeasureSpec.getSize(hSpec);
-        header.getLayoutParams().height=Math.min(h/4,dp(44));
-        rail.getLayoutParams().height=Math.min(h/5,dp(39));
-        footer.getLayoutParams().height=Math.min(h/5,dp(43));
-        super.onMeasure(wSpec,hSpec);
     }
     @Override protected void onSizeChanged(int width,int height,int oldW,int oldH){
         super.onSizeChanged(width,height,oldW,oldH);
-        if(width>0&&width!=oldW&&!cards.isEmpty())post(()->{if(active())arrange(getWidth());});
-        else scheduleVisible();
+        if(width>0&&width!=oldW)post(()->{
+            if(active()&&arrangedWidth!=getWidth()&&(!cards.isEmpty()||!recent.isEmpty()||!saved.isEmpty()))
+                arrange(getWidth());
+        });
+        scheduleVisible();
     }
     @Override protected void onLayout(boolean changed,int l,int t,int r,int b){
         super.onLayout(changed,l,t,r,b);
-        if(changed||!tiles.isEmpty()&&tiles.get(0).getDrawable()==null)scheduleVisible();
+        // Compute offsets once per layout. The fling hot path then only checks integers.
+        for(Cell cell:tiles){
+            int top=cell.getTop();
+            for(ViewParent p=cell.getParent();p instanceof View&&p!=scroll;p=p.getParent())top+=((View)p).getTop();
+            cell.contentTop=top;
+        }
+        scheduleVisible();
     }
     private void scheduleVisible(){
         ui.removeCallbacks(checkVisibility);ui.post(checkVisibility);
@@ -306,7 +294,7 @@ final class TenorPanel extends FrameLayout {
         int y=scroll.getScrollY(),bottom=y+scroll.getHeight();
         boolean show=getWindowVisibility()==VISIBLE&&isShown();
         for(Cell cell:tiles){
-            int top=cell.getTop()+columns.getPaddingTop(),end=top+cell.getHeight();
+            int top=cell.contentTop,end=top+cell.getHeight();
             boolean in=show&&sheet==null&&top<bottom&&end>y&&cell.getHeight()>0;
             if(in)cell.load();
             else if(!show||end<y-cellWidth||top>bottom+cellWidth)cell.release();
@@ -321,17 +309,18 @@ final class TenorPanel extends FrameLayout {
     private final class Cell extends ImageView {
         final TenorPage.Result item;
         final boolean enlarged;
-        private boolean visible,failed;
+        private boolean visible,failed,fromRecents;
+        private final Path corners=new Path();
         private Future<?> work;
-        private int loadId;
+        private int loadId,contentTop;
+        private String description(){return (sticker?"Sticker":"GIF")+(item.description.isEmpty()?"":" · "+item.description);}
         Cell(TenorPage.Result r,boolean big){
             super(TenorPanel.this.getContext());item=r;enlarged=big;
             setScaleType(sticker||big?ScaleType.FIT_CENTER:ScaleType.CENTER_CROP);
-            if(sticker)setPadding(dp(5),dp(5),dp(5),dp(5));
-            setBackground(shape(sticker?c[0]:c[1],9));
+            setBackground(shape(sticker?Color.WHITE:c[1],sticker?5:4));
             setClipToOutline(true);
             if(Build.VERSION.SDK_INT<28)setLayerType(LAYER_TYPE_SOFTWARE,null);
-            setContentDescription((sticker?"Sticker":"GIF")+(item.description.isEmpty()?"":" · "+item.description));
+            setContentDescription(description());
             if(big)return;
             setFocusable(true);
             setOnClickListener(view->{
@@ -344,7 +333,7 @@ final class TenorPanel extends FrameLayout {
             });
             setOnLongClickListener(view->{
                 if(working||!active())return false;
-                owner.clipFeedback(true);details(item,"");return true;
+                owner.clipFeedback(true);details(item,"",fromRecents);return true;
             });
         }
         void load(){
@@ -359,6 +348,7 @@ final class TenorPanel extends FrameLayout {
                     ui.post(()->{
                         if(!active()||token!=revision||job!=loadId)return;
                         work=null;setImageDrawable(image);animateVisible(visible);
+                        setContentDescription(description());
                     });
                 }catch(IOException|RuntimeException unreadable){
                     ui.post(()->{
@@ -369,8 +359,16 @@ final class TenorPanel extends FrameLayout {
                 }
             });
         }
+        @Override protected void onSizeChanged(int w,int h,int oldW,int oldH){
+            super.onSizeChanged(w,h,oldW,oldH);
+            float radius=dp(enlarged?14:sticker?5:4);
+            corners.rewind();corners.addRoundRect(0,0,w,h,radius,radius,Path.Direction.CW);
+        }
         @Override protected void onDraw(Canvas canvas){
+            int save=canvas.save();
+            if(!canvas.isHardwareAccelerated())canvas.clipPath(corners);
             super.onDraw(canvas);
+            canvas.restoreToCount(save);
             if(getDrawable()==null)art.draw(canvas,failed?"redo":sticker?"stickers":"gif",
                     getWidth()/2f,getHeight()/2f,dp(failed?24:25),failed?c[5]:(c[5]&0xffffff)|0x50000000);
         }
@@ -383,8 +381,11 @@ final class TenorPanel extends FrameLayout {
             }
         }
         void release(){
+            if(work==null&&getDrawable()==null&&!failed)return;
             loadId++;if(work!=null)work.cancel(true);
-            work=null;failed=false;animateVisible(false);
+            work=null;
+            if(failed)setContentDescription(description());
+            failed=false;animateVisible(false);
             if(getDrawable()!=null)setImageDrawable(null);
         }
     }
@@ -399,12 +400,13 @@ final class TenorPanel extends FrameLayout {
         row.addView(label,new LinearLayout.LayoutParams(0,FILL,1));
         menu.addView(row,new LinearLayout.LayoutParams(FILL,Math.min(dp(44),Math.max(dp(31),getHeight()/5))));
     }
-    private void details(TenorPage.Result item,String notice){
+    private void details(TenorPage.Result item,String notice){details(item,notice,false);}
+    private void details(TenorPage.Result item,String notice,boolean fromRecents){
         dismiss();sheet=new FrameLayout(getContext());sheet.setBackgroundColor(0x8f000000);
         sheet.setOnClickListener(view->dismiss());
         LinearLayout menu=group(true);menu.setGravity(Gravity.CENTER_VERTICAL);menu.setClickable(true);
         menu.setBackground(shape(c[1],19));menu.setPadding(dp(7),dp(7),dp(6),dp(7));
-        large=new Cell(item,true);large.setBackground(shape(c[0],14));
+        large=new Cell(item,true);large.setBackground(shape(sticker?Color.WHITE:c[0],14));
         int edge=Math.min(dp(160),Math.min(Math.round(getWidth()*.4f),getHeight()-dp(35)));
         menu.addView(large,new LinearLayout.LayoutParams(Math.max(1,edge),Math.max(1,edge)));
         LinearLayout options=group(false);options.setPadding(dp(4),0,0,0);
@@ -426,8 +428,8 @@ final class TenorPanel extends FrameLayout {
         action(options,"paste","Insert link",()->{
             if(host.insertMedia(item,null))complete(item);else details(item,"App refused the link");
         });
-        if(section==RECENT)action(options,"trash","Remove recent",()->{
-            history.change(item,false,false);dismiss();load(RECENT,"");
+        if(section==RECENT||fromRecents)action(options,"trash","Remove recent",()->{
+            history.change(item,false,false);dismiss();load(section,"");
         });
         menu.addView(options,new LinearLayout.LayoutParams(0,WRAP,1));
         LayoutParams lp=new LayoutParams(Math.min(dp(422),getWidth()-dp(16)),WRAP,Gravity.CENTER);

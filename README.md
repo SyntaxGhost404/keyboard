@@ -2,15 +2,17 @@
 
 A two-language Android keyboard with a standalone companion app.
 
-**[Download Jora 1.2 for Android](https://github.com/SyntaxGhost404/keyboard/raw/refs/heads/main/downloads/Jora-1.2.apk)** · [Release and SHA-256](https://github.com/SyntaxGhost404/keyboard/releases/tag/jora-v1.2) · Android 8.0 or later
+**[Download Jora 1.3 for Android](https://github.com/SyntaxGhost404/keyboard/raw/refs/heads/main/downloads/Jora-1.3.apk)** · [Release and SHA-256](https://github.com/SyntaxGhost404/keyboard/releases/tag/jora-v1.3) · Android 8.0 or later
 
-The Jora APK contains both language packs, the keyboard, an optional Android spell checker and the settings app. The separate Gboard APK at the root of this repository is a reference file.
+Install 1.3 directly over 1.2 to keep your settings. The Jora APK contains both language packs, the keyboard, an optional Android spell checker and the settings app. The separate Gboard APK at the root of this repository is a reference file.
 
 | English (UK) | বাংলা (বাংলাদেশ) |
 | --- | --- |
 | ![English QWERTY](docs/previews/english.png) | ![Bangla keyboard](docs/previews/bangla.png) |
 | **Clipboard** | **Long-press actions** |
 | ![Multiline previews](docs/previews/clipboard.png) | ![Paste, pin or delete a clip](docs/previews/actions.png) |
+| **Emoji** | **Emoticons** |
+| ![Scrolling emoji grid](docs/previews/emoji.png) | ![Classic text faces](docs/previews/emoticons.png) |
 
 These are Android test renders with sample text. The system navigation area sits below the keyboard.
 
@@ -35,6 +37,7 @@ For system spell checking, select Jora in Android’s spell checker settings as 
 - Tap a clipboard card to paste the full text. Hold to pin, unpin or delete. Tap the pencil to select several clips or add a new one. Unpinned history expires after an hour.
 - Hold a typed word to save it. Add shortcuts or paired spellings in **My dictionary**.
 - Open the four squares for emoji, clipboard, text editing, resize, themes and one-handed or split layouts. Choose **GIFs** or **Stickers** for Tenor. Search in English or বাংলা, tap to insert, or hold to preview, favourite or insert a link. Try this in Jora’s typing pad.
+- In the [expanded picker](docs/pickers.md), scroll freely across emoji categories or jump with the icons. Hold an emoji for variants. Tap the clock for recent GIFs or stickers, or hold it for favourites. The `:-)` tab includes 448 text faces.
 
 ## What runs locally
 
