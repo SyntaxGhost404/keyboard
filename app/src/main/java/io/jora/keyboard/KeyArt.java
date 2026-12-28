@@ -43,6 +43,10 @@ final class KeyArt {
             case "theme":return R.drawable.ime_theme;
             case "clock":return R.drawable.ime_clock;
             case "expand":return R.drawable.ime_expand;
+            case "gif":return R.drawable.ime_gif;
+            case "stickers":return R.drawable.ime_stickers;
+            case "favourite":return R.drawable.ime_favourite;
+            case "saved":return R.drawable.ime_saved;
             default:return 0;
         }
     }

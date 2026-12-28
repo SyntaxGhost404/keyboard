@@ -2,7 +2,7 @@
 
 A two-language Android keyboard with a standalone companion app.
 
-**[Download Jora 1.1 for Android](https://github.com/SyntaxGhost404/keyboard/raw/refs/heads/main/downloads/Jora-1.1.apk)** · [Release and SHA-256](https://github.com/SyntaxGhost404/keyboard/releases/tag/jora-v1.1) · Android 8.0 or later
+**[Download Jora 1.2 for Android](https://github.com/SyntaxGhost404/keyboard/raw/refs/heads/main/downloads/Jora-1.2.apk)** · [Release and SHA-256](https://github.com/SyntaxGhost404/keyboard/releases/tag/jora-v1.2) · Android 8.0 or later
 
 The Jora APK contains both language packs, the keyboard, an optional Android spell checker and the settings app. The separate Gboard APK at the root of this repository is a reference file.
 
@@ -34,13 +34,15 @@ For system spell checking, select Jora in Android’s spell checker settings as 
 - In বাংলা the split arrows beside the spacebar insert a zero-width non-joiner. Hold for a joiner.
 - Tap a clipboard card to paste the full text. Hold to pin, unpin or delete. Tap the pencil to select several clips or add a new one. Unpinned history expires after an hour.
 - Hold a typed word to save it. Add shortcuts or paired spellings in **My dictionary**.
-- Open the four squares for emoji, clipboard, text editing, resize, themes and one-handed or split layouts. GIFs and stickers are reserved for a future Tenor decision. Neither uses a provider.
+- Open the four squares for emoji, clipboard, text editing, resize, themes and one-handed or split layouts. Choose **GIFs** or **Stickers** for Tenor. Search in English or বাংলা, tap to insert, or hold to preview, favourite or insert a link. Try this in Jora’s typing pad.
 
 ## What runs locally
 
 Jora uses word indices prepared from the en-GB and bn-BD packs, a UK next-word model, a Bangla context graph and a combination of review rules and experimental English grammar inference. The keyboard has its own editor, gesture decoder and ranking logic. Quality is still being tested. There is no measured parity claim.
 
-The app has no internet permission. The Translate tool sends a manually entered draft to Android's on-device translator on supported devices. If it is unavailable, a separate action lets you open the draft in Google Translate. Contact suggestions, personal learning and clipboard history are opt-in. Speech input depends on the installed Android recogniser and may use its network connection unless on-device speech is required. Replies are local suggestions for a message deliberately copied into the clipboard.
+The [Tenor picker](docs/tenor.md) uses the internet for Tenor search and media only. The keyboard keeps typing and reaction inference on device. Turn the picker off, disable suggestions or clear saved media in **Privacy & data**. Search uses the public results from tenor.com and may change if Tenor updates its pages.
+
+The Translate tool sends a manually entered draft to Android's on-device translator on supported devices. If it is unavailable, a separate action lets you open the draft in Google Translate. Contact suggestions, personal learning and clipboard history are opt-in. Speech input depends on the installed Android recogniser and may use its network connection unless on-device speech is required. Replies are local suggestions for a message deliberately copied into the clipboard.
 
 ## Build
 
@@ -53,5 +55,5 @@ bash tools/test.sh
 
 The command-line build fetches two checksum-pinned LiteRT archives, generates a local signing key under `.local/` and writes `build/jora/Jora.apk`. Keep the local signing files private and back them up if you want to sign future builds. A locally signed build cannot update a differently signed APK.
 
-The runtime assets are bundled. Optional regeneration uses `tools/prepare.py` with NumPy and marisa-trie, plus `tools/emoji.py` for the Unicode emoji and CLDR search data. Run Android unit tests from the app module in Android Studio. To test the model runtime independently, build the separate diagnostic APK with `python3 tools/build.py --probe`.
+The runtime assets are bundled. Optional regeneration uses `tools/prepare.py` with NumPy and marisa-trie, plus `tools/emoji.py` for the Unicode emoji and CLDR search data. The expression model and query tables can be regenerated with `tools/prepare_media.py` using marisa-trie and the full reference APK. Run `bash tools/test.sh --live` to test both languages against Tenor. Run Android unit tests from the app module in Android Studio. To test the model runtime independently, build the separate diagnostic APK with `python3 tools/build.py --probe`.
 

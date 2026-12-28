@@ -53,7 +53,7 @@ final class Packs {
         }
         return labels;
     }
-    private Interpreter graph(String file)throws IOException{
+    Interpreter graph(String file)throws IOException{
         Interpreter.Options o=new Interpreter.Options();
         o.setNumThreads(1);
         o.setUseXNNPACK(false);

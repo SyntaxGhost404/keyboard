@@ -18,7 +18,7 @@ final class Config {
     static final Set<String> ON=new HashSet<>(Arrays.asList(
             "strip","words","next","auto","caps","undo","period","spell","grammar","checkNeural",
             "correctionHints","gesture","trail","cursor","scrub","vibrate","preview","borders","emoji",
-            "dependents","smartSpace","normalise","autoSymbols","languageKey","replies"));
+            "tenor","mediaHints","dependents","smartSpace","normalise","autoSymbols","languageKey","replies"));
     Config(Context c){
         app=c.getApplicationContext();
         prefs=app.getSharedPreferences("options",0);

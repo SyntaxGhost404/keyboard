@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.util.Log;
 import java.util.*;
 
-/** Test-only instrumentation. Runs the installed JNI runtime and all four graphs on synthetic text. */
+/** Test-only instrumentation. Runs the installed JNI runtime and all five graphs on synthetic text. */
 public final class ModelProbe extends Instrumentation {
     @Override public void onCreate(Bundle args){start();}
     @Override public void onStart() {
@@ -13,6 +13,14 @@ public final class ModelProbe extends Instrumentation {
         int status=Activity.RESULT_CANCELED;
         try {
             Packs packs=Packs.get(getTargetContext());
+            TenorHints hints=TenorHints.get(getTargetContext());
+            for(String[] phrase:new String[][]{{"good morning","sun"},{"hello","waving"},{"i need coffee","coffee"}}){
+                String hit=hints.neural(packs,phrase[0]);
+                results.putString("expression_"+phrase[0],hit);
+                Log.i("JoraProbe",phrase[0]+" -> "+hit);
+                if(!phrase[1].equals(hit))throw new AssertionError("Expression token order or inference error");
+            }
+            results.putBoolean("expression_graph",true);
             try(Packs.Session s=new Packs.Session(packs);
                 Packs.Proofreader g=new Packs.Proofreader(packs)){
                 for(String input:new String[]{"আমি ভালো","আপনি কেমন","Thank","How are","I am going","Good","Thank"}){

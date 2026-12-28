@@ -19,6 +19,9 @@ final class Board extends FrameLayout {
     interface Host {
         void press(String command,String value);
         void glide(Glide.Trace path);
+        default String reactionContext(){return "";}
+        default String[] mediaTypes(){return new String[0];}
+        default boolean insertMedia(TenorPage.Result item,TenorImages.Attachment file){return false;}
     }
     static final class Choice {
         final String label,code,value;
@@ -97,6 +100,8 @@ final class Board extends FrameLayout {
     };
     private List<String> replies=Collections.emptyList();
     private ClipPanel clipboard;
+    private TenorPanel media;
+    private String mediaTerm="";
     private final LocalTranslation translation;
     private String translated="";
     private boolean translating;
@@ -199,6 +204,7 @@ final class Board extends FrameLayout {
         cancelTranslation();
         pending=false;pendingLiteral="";firstTool=-1;
         choices=Collections.emptyList();replies=Collections.emptyList();closeClipboard();
+        closeMedia();mediaTerm="";
         faces=Collections.emptyList();inlineRow.removeAllViews();
         panel=search=message=voiceState=prefix="";group=page=layer=0;
         showTools=searchShift=misspelled=selection=false;
@@ -221,6 +227,8 @@ final class Board extends FrameLayout {
     void closePanel(){open("");}
     boolean goBack(){
         if(clipboard!=null&&clipboard.back())return true;
+        if(media!=null&&media.back())return true;
+        if(mediaFind()){open(panel.equals("gifFind")?"gif":"stickers");return true;}
         if(panel.equals("translation"))open("translate");
         else if(panel.equals("clipAdd"))open("clip");
         else if(panel.equals("voice"))send("stopVoice","");
@@ -230,7 +238,28 @@ final class Board extends FrameLayout {
         return true;
     }
     String panel(){return panel;}
+    private boolean mediaFind(){return panel.equals("gifFind")||panel.equals("stickerFind");}
+    private boolean mediaEnabled(){return !secret&&!noData&&cfg.yes("tenor")&&!previewOnly;}
+    private void closeMedia(){
+        if(media!=null){media.dispose();removeView(media);media=null;}
+    }
+    void mediaSearch(boolean stickers,String term){
+        if(!mediaEnabled())return;
+        mediaTerm=term;
+        open(stickers?"stickerFind":"gifFind");
+    }
+    void mediaBrowse(boolean stickers,String term){
+        if(!mediaEnabled())return;
+        mediaTerm=term;
+        open(stickers?"stickers":"gif");
+    }
+    void mediaDelete(){send("del","");}
     void open(String mode){
+        boolean browse=mode.equals("gif")||mode.equals("stickers");
+        boolean typing=mode.equals("gifFind")||mode.equals("stickerFind");
+        if((browse||typing)&&!mediaEnabled())return;
+        if(!browse&&!typing)mediaTerm="";
+        closeMedia();
         if(noData&&(mode.equals("clip")||mode.equals("clipAdd")||mode.equals("translate")||mode.equals("reply")))return;
         if(!mode.equals("translation")){
             cancelTranslation();
@@ -245,6 +274,11 @@ final class Board extends FrameLayout {
             clipboard=new ClipPanel(this,cfg,clips,art);
             addView(clipboard,new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT));
         }
+        if(browse){
+            media=new TenorPanel(this,cfg,art,mode.equals("stickers"),mediaTerm,host);
+            addView(media,new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT));
+        }
+        if(typing)search=mediaTerm;
         if(mode.equals("reply")&&!noData)replies=Replies.forText(clips.read(false),bn);
         if(localInput()){searchShift=false;layer=ABC;}
         getFaces();refresh();resize();
@@ -252,7 +286,7 @@ final class Board extends FrameLayout {
     }
     void backToLetters(){layer=ABC;resize();}
     void afterSeparator(){if(layer!=ABC&&cfg.yes("autoSymbols"))backToLetters();}
-    private boolean localInput(){return panel.equals("find")||panel.equals("clipAdd")||panel.equals("translate");}
+    private boolean localInput(){return mediaFind()||panel.equals("find")||panel.equals("clipAdd")||panel.equals("translate");}
     private boolean editing(){return panel.isEmpty()||localInput();}
     private boolean digits(){return input!=TEXT_INPUT&&!localInput();}
     private boolean capitals(){return localInput()?searchShift:upper;}
@@ -270,9 +304,10 @@ final class Board extends FrameLayout {
         compactRows=bd;
         int limit=previewOnly?Integer.MAX_VALUE:Math.round(screen*(landscape?.68f:.56f));
         if(MeasureSpec.getMode(hSpec)!=MeasureSpec.UNSPECIFIED)limit=Math.min(limit,MeasureSpec.getSize(hSpec));
-        KeyMetrics m=new KeyMetrics(dp,bd,landscape,strip,showDigits,cfg.number("height",100),limit);
-        int h=resolveSize(m.height,hSpec);
-        top=m.header;barHeight=m.bar;inset=m.inset;row=m.row;baseRow=m.bottom;numHeight=m.number;
+        int hints=mediaFind()&&!landscape&&limit>=px(224)?px(33):0;
+        KeyMetrics m=new KeyMetrics(dp,bd,landscape,strip,showDigits,cfg.number("height",100),limit-hints);
+        int h=resolveSize(m.height+hints,hSpec);
+        top=m.header+hints;barHeight=m.bar;inset=m.inset;row=m.row;baseRow=m.bottom;numHeight=m.number;
         build(w,h);
         LayoutParams lp=(LayoutParams)inline.getLayoutParams();
         lp.leftMargin=(int)left+px(48);lp.topMargin=0;lp.width=(int)Math.max(1,width-px(52));lp.height=(int)barHeight;
@@ -281,6 +316,8 @@ final class Board extends FrameLayout {
             clipboard.measure(MeasureSpec.makeMeasureSpec(w,MeasureSpec.EXACTLY),
                     MeasureSpec.makeMeasureSpec(h,MeasureSpec.EXACTLY));
         }
+        if(media!=null)media.measure(MeasureSpec.makeMeasureSpec(w,MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(h,MeasureSpec.EXACTLY));
         setMeasuredDimension(w,h);
     }
     private Key add(String command,String data,String text,int style,float x,float y,float w,float h){
@@ -303,7 +340,7 @@ final class Board extends FrameLayout {
         usable=h-inset-top;
         alphabet=top+numHeight;
         hasMore=false;
-        if(side>0&&clipboard==null){
+        if(side>0&&clipboard==null&&media==null){
             float sideX=hand==1?w-side:0;
             icon("wide","keyboard","Full width",TOOL,sideX,h*.25f,side,h*.16f);
             icon("flip",hand==1?"right":"left","Move keyboard",TOOL,sideX,h*.42f,side,h*.16f);
@@ -477,7 +514,7 @@ final class Board extends FrameLayout {
         if(email||url)punct.alts(".com",".co.uk",".bd",".net",".org",".com.bd");
         else punct.alts("?", "!",",","।",".",":",";","…","@","'","\"","(",")","-","/","&");
         Key ret=key("enter","","",ENTER,8.5f,y,1.5f,baseRow).say("Enter");
-        if(panel.equals("find"))ret.icon("search").say("Show results");
+        if(panel.equals("find")||mediaFind())ret.icon("search").say("Show results");
         else if(panel.equals("clipAdd"))ret.icon("check").say("Save clip");
         else if(panel.equals("translate"))ret.icon("translate").say("Translate on device");
         else if(!actionLabel.isEmpty()) {
@@ -530,6 +567,10 @@ final class Board extends FrameLayout {
                     String caption=i==8&&hand!=0?"Layout":NAMES[i];
                     if((noData&&(id.equals("reply")||id.equals("clip")))||id.equals("reply")&&!cfg.yes("replies")){
                         id=i==1?"undo":"globe";caption=i==1?"Undo":"Language";
+                    }
+                    if(!mediaEnabled()&&(id.equals("gif")||id.equals("stickers"))){
+                        id=i==4?"undo":"redo";caption=i==4?"Undo":"Redo";
+                        if(noData&&i==4){id="switch";caption="Languages";}
                     }
                     Key k=tile(id,"",caption,id,i,4,3);
                     k.selected(id.equals("private")&&privateMode||id.equals("number")&&cfg.yes("number")||id.equals("hand")&&hand!=0);
@@ -612,13 +653,7 @@ final class Board extends FrameLayout {
                 text("Tap the microphone to stop",SUB,left,top+usable*.72f,width,usable*.14f);
                 break;
             case "emoji":emojiPanel();break;
-            case "gif":case "stickers":
-                String title=panel.equals("gif")?"GIFs":"Stickers";
-                head(title);
-                icon("",panel,title,TOOL,left,top+usable*.09f,width,usable*.27f).size(40);
-                text(title+" are on hold",HEAD,left,top+usable*.35f,width,usable*.19f).size(18);
-                text("Reserved for Tenor",SUB,left,top+usable*.54f,width,usable*.16f);
-                mediaTabs();break;
+            case "gif":case "stickers":break; // The native media view owns this surface.
         }
     }
     private void button(String code,String data,String title,int i,int count,boolean selected){
@@ -626,6 +661,7 @@ final class Board extends FrameLayout {
         add(code,data,title,selected?ACTIVE:OPTION,left+dp*6,top+i*h,width-12*dp,h);
     }
     private void draftBar(){
+        if(mediaFind()){mediaDraft();return;}
         boolean translate=panel.equals("translate");
         float slot=Math.min(width/6,dp*42),w=width-slot*3;
         icon("draftBack","back","Cancel",TOOL,left,0,slot,barHeight);
@@ -638,7 +674,29 @@ final class Board extends FrameLayout {
         icon("enter",translate?"translate":"check",translate?"Translate on device":"Save clip",ROUND,
                 left+slot*2+w,0,slot,barHeight).selected(!search.trim().isEmpty());
     }
+    private void mediaDraft(){
+        boolean gif=panel.equals("gifFind");
+        String hint=bengali()?(gif?"GIF খুঁজুন":"স্টিকার খুঁজুন"):(gif?"Search GIFs":"Search stickers");
+        float unit=Math.min(width/6,dp*42),w=width-3*unit;
+        icon("draftBack","back","Back to Tenor",TOOL,left,0,unit,barHeight);
+        String value=search.isEmpty()?hint:search;
+        if(value.codePointCount(0,value.length())>23)value="…"+value.substring(value.offsetByCodePoints(value.length(),-22));
+        text(value+(search.isEmpty()?"":"│"),search.isEmpty()?SUB:HEAD,left+unit,0,w,barHeight).size(15);
+        if(search.isEmpty())icon("draftPaste","paste","Paste into search",TOOL,left+unit+w,0,unit,barHeight);
+        else icon("clearSearch","close","Clear search",TOOL,left+unit+w,0,unit,barHeight);
+        icon("enter","search","Search Tenor",ROUND,left+unit*2+w,0,unit,barHeight).selected(true);
+        if(top-barHeight<dp*27)return;
+        List<String> options=TenorHints.completions(search);
+        float h=top-barHeight-dp*2;
+        if(options.isEmpty()){
+            text(bengali()?"Tenor-এ খুঁজতে 🔍 চাপুন":"Search on Tenor",SUB,left,barHeight,width,h).size(12);
+        }else for(int i=0;i<options.size();i++){
+            String label=options.get(i);float cell=width/options.size();
+            add("submitMedia",label,label,OPTION,left+i*cell,barHeight,cell,h).size(13);
+        }
+    }
     private void finishDraft(){
+        if(mediaFind()){mediaBrowse(panel.equals("stickerFind"),search.trim());return;}
         if(search.trim().isEmpty())return;
         if(panel.equals("clipAdd")){clips.save(search);open("clip");}
         else if(panel.equals("translate")&&!translating){
@@ -670,8 +728,12 @@ final class Board extends FrameLayout {
         float y=top+usable-h;
         String[] actions={"abc","emoji","gif","stickers","del"};
         String[] images={"keyboard","smile","gif","stickers","del"};
-        for(int i=0;i<5;i++)
-            icon(actions[i],images[i],describe(actions[i]),panel.equals(actions[i])?ROUND:TOOL,left+i*width/5,y,width/5,h)
+        if(!mediaEnabled()){
+            actions=new String[]{"abc","emoji","del"};
+            images=new String[]{"keyboard","smile","del"};
+        }
+        for(int i=0;i<actions.length;i++)
+            icon(actions[i],images[i],describe(actions[i]),panel.equals(actions[i])?ROUND:TOOL,left+i*width/actions.length,y,width/actions.length,h)
                     .selected(panel.equals(actions[i]));
     }
     private void findBar(){
@@ -1115,7 +1177,7 @@ final class Board extends FrameLayout {
         String command=k.action;
         held=true;
         if(localInput()&&(command.equals("space")||command.equals("lang")||command.equals("symbols")||command.equals("shift")||command.equals("enter"))){
-            if(!panel.equals("find")&&command.equals("enter"))type("\n");
+            if(!panel.equals("find")&&!mediaFind()&&command.equals("enter"))type("\n");
             else held=false;
             return;
         }
@@ -1140,7 +1202,8 @@ final class Board extends FrameLayout {
     private void type(String text){
         if(localInput()){
             if(translating)cancelTranslation();
-            int max=panel.equals("find")?40:panel.equals("translate")?1500:Clips.MAX_SAVED;
+            if(mediaFind())text=text.replaceAll("[\\p{Cc}\\s]+"," ");
+            int max=mediaFind()?120:panel.equals("find")?40:panel.equals("translate")?1500:Clips.MAX_SAVED;
             if(search.length()+text.length()<=max)search+=text;
             page=0;searchShift=false;getFaces();refresh();
         }else send("type",text);
@@ -1159,6 +1222,7 @@ final class Board extends FrameLayout {
         if(cmd.equals("insertTranslation")&&!noData){String output=translated;open("");send("pasteText",output);return;}
         if(localInput()){
             if(translating&&(cmd.equals("lang")||cmd.equals("del")||cmd.equals("clearSearch")))cancelTranslation();
+            if(cmd.equals("submitMedia")&&mediaFind()){mediaBrowse(panel.equals("stickerFind"),v);return;}
             if(cmd.equals("draftPaste")){if(!noData)type(clips.read(false));return;}
             if(cmd.equals("del")){
                 if(!search.isEmpty())search=search.substring(0,search.length()-Writing.deleteUnits(search));
@@ -1205,7 +1269,7 @@ final class Board extends FrameLayout {
 
     /** Virtual button tree keeps this custom canvas navigable via touch exploration. */
     private int focused=-1,hovered=-1;
-    @Override public AccessibilityNodeProvider getAccessibilityNodeProvider(){return previewOnly||clipboard!=null?null:nodes;}
+    @Override public AccessibilityNodeProvider getAccessibilityNodeProvider(){return previewOnly||clipboard!=null||media!=null?null:nodes;}
     private void virtualEvent(int id,int what){
         if(a11y==null||!a11y.isEnabled()||getParent()==null||id<0||id>=keys.size())return;
         AccessibilityEvent e=AccessibilityEvent.obtain(what);
@@ -1214,7 +1278,7 @@ final class Board extends FrameLayout {
         getParent().requestSendAccessibilityEvent(this,e);
     }
     @Override public boolean dispatchHoverEvent(MotionEvent e){
-        if(clipboard!=null||a11y==null||!a11y.isTouchExplorationEnabled())return super.dispatchHoverEvent(e);
+        if(clipboard!=null||media!=null||a11y==null||!a11y.isTouchExplorationEnabled())return super.dispatchHoverEvent(e);
         int id=e.getAction()==MotionEvent.ACTION_HOVER_EXIT?-1:keys.indexOf(hit(e.getX(),e.getY()));
         if(id!=hovered){
             virtualEvent(hovered,AccessibilityEvent.TYPE_VIEW_HOVER_EXIT);

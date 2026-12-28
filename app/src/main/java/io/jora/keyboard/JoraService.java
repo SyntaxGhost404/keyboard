@@ -99,6 +99,7 @@ public final class JoraService extends InputMethodService implements Board.Host 
         });
     }
     @Override public View onCreateInputView(){
+        if(board!=null)board.clearSession();
         board=new Board(this,cfg,clips,this);
         if(emoji!=null)board.setEmoji(emoji);
         frame=new ImeFrame(this,board,Board.palette(cfg)[0]);
@@ -169,6 +170,7 @@ public final class JoraService extends InputMethodService implements Board.Host 
     }
     @Override public void onDestroy(){
         invalidateSession();destroyed=true;
+        if(board!=null)board.clearSession();
         contextWorker.execute(()->{if(predictor!=null)predictor.close();});
         proof.execute(()->{if(reader!=null)reader.close();});
         contextWorker.shutdown();words.shutdown();proof.shutdown();auxiliary.shutdownNow();
@@ -738,6 +740,39 @@ public final class JoraService extends InputMethodService implements Board.Host 
             seal();Config.launch(this,"voice");return;
         }
         seal();voice.start(board.bn,cfg.yes("offlineVoice"));
+    }
+    private boolean canUseMedia(){
+        return live&&!destroyed&&board!=null&&!board.noData&&field!=null&&field.personal&&
+                cfg.yes("tenor")&&!cfg.yes("incognito")&&cfg.number("mode/"+field.app,0)!=2&&ic()!=null;
+    }
+    @Override public String reactionContext(){
+        return canUseMedia()&&cfg.yes("mediaHints")?tail(before+raw,128):"";
+    }
+    @Override public String[] mediaTypes(){
+        EditorInfo info=getCurrentInputEditorInfo();
+        return canUseMedia()&&info!=null&&info.contentMimeTypes!=null?info.contentMimeTypes.clone():new String[0];
+    }
+    @Override public boolean insertMedia(TenorPage.Result item,TenorImages.Attachment file){
+        if(!canUseMedia()||pendingGlide||!item.valid()||
+                !board.panel().equals(item.sticker?"stickers":"gif"))return false;
+        InputConnection target=ic();int token=session;
+        if(file!=null&&!TenorImages.accepts(mediaTypes(),file.mime))return false;
+        try{
+            seal();change=null;smartTail="";lastSpace=0;
+            if(target!=ic()||token!=session||!canUseMedia())return false;
+            boolean inserted;
+            if(file==null){
+                // Link insertion is a separate, labelled action. Never change format silently.
+                inserted=target.commitText(item.link,1);
+            }else{
+                String label=item.description.isEmpty()?(item.sticker?"Tenor sticker":"Tenor GIF"):item.description;
+                ClipDescription description=new ClipDescription(label,new String[]{file.mime});
+                InputContentInfo media=new InputContentInfo(file.uri,description,android.net.Uri.parse(item.link));
+                inserted=target.commitContent(media,InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION,null);
+            }
+            if(token==session&&live){reload();update();}
+            return inserted;
+        }catch(RuntimeException rejected){return false;}
     }
     @Override public void press(String cmd,String arg){
         if(!live||board==null||field==null||ic()==null)return;

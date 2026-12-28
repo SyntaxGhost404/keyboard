@@ -1,2 +1,5 @@
 *.apk filter=lfs diff=lfs merge=lfs -text
 downloads/Jora-*.apk -filter -diff -merge -text
+
+# Empty final columns in the recovered mapping table are significant.
+app/src/main/assets/tenor/expression.tsv whitespace=-blank-at-eol

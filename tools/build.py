@@ -65,6 +65,8 @@ def assemble():
         d.mkdir()
     for file in ('en.lex','bn.lex','bn.ctx','en.next.tflite','encoder.tflite'):
         if not (src/'assets'/file).exists():sys.exit('Run python3 tools/prepare.py first')
+    for suffix in ('tflite','tokens','tsv'):
+        if not (src/'assets/tenor'/('expression.'+suffix)).exists():sys.exit('Run python3 tools/prepare_media.py first')
     run(tools/'aapt2','compile','--dir',src/'res','-o',out/'res.zip')
     manifest=(src/'AndroidManifest.xml').read_text().replace('<manifest ','<manifest package="io.jora.keyboard" ',1)
     if probe:
@@ -76,12 +78,12 @@ def assemble():
         </manifest>"""
     (out/'AndroidManifest.xml').write_text(manifest)
     run(tools/'aapt2','link','-o',out/'resources.apk','--manifest',out/'AndroidManifest.xml','-I',platform,
-        '--min-sdk-version','26','--target-sdk-version','36','--version-code','2','--version-name','1.1',
+        '--min-sdk-version','26','--target-sdk-version','36','--version-code','3','--version-name','1.2',
         '--java',out/'gen','-A',src/'assets','-0','lex','-0','ctx','-0','tflite',out/'res.zip')
     if '--resources' in sys.argv: return
     java=list((src/'java').rglob('*.java'))+list((out/'gen').rglob('*.java'))
     if probe:
-        retain={'Writing','Keys','Suggest','Grammar','Packs','Lexicon','BanglaContext','Glide'}
+        retain={'Writing','Keys','Suggest','Grammar','Packs','Lexicon','BanglaContext','Glide','TenorHints'}
         java=[j for j in java if j.stem in retain]+[root/'tools/tests/ModelProbe.java']
     run(jdk/'javac','-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-bootclasspath',os.pathsep.join(map(str,[tools/'core-lambda-stubs.jar',platform])),
         '-classpath',os.pathsep.join(map(str,jars)), '-d',out/'classes',*java)

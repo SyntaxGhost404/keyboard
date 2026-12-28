@@ -35,7 +35,12 @@ public final class EditorTest {
     private static final int PROSE=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_SENTENCES|InputType.TYPE_TEXT_FLAG_MULTI_LINE;
     private static final int PASSWORD=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD;
     private final class Connection extends BaseInputConnection {
-        int reads;
+        int reads,mediaFlags;
+        InputContentInfo lastMedia;
+        boolean acceptMedia;
+        @Override public boolean commitContent(InputContentInfo media,int flags,Bundle opts){
+            lastMedia=media;mediaFlags=flags;return acceptMedia;
+        }
         int submitted=-1;
         Connection(EditText e){super(e,true);}
         @Override public Editable getEditable(){return input.getText();}
@@ -102,6 +107,50 @@ public final class EditorTest {
             keys.onTouchEvent(event);event.recycle();
         }
         updateSelection(old);layout();
+    }
+    @Test public void richContentIsScopedToActiveField()throws Exception{
+        field("Nice ",PROSE);type("sun");text("Nice sun");
+        yes(ime.reactionContext().equals("Nice sun"));
+        EditorInfo info=ime.getCurrentInputEditorInfo();info.contentMimeTypes=new String[]{"image/gif"};
+        TenorPage.Result card=new TenorPage.Result("42","Sunrise","https://tenor.com/view/sun-gif-42",
+                "https://media.tenor.com/example/sun.gif",false,1);
+        android.net.Uri source=android.net.Uri.parse("content://io.jora.keyboard.tenor/12345678901234567890123456789012.gif");
+        TenorImages.Attachment file=new TenorImages.Attachment(source,"image/gif");
+        yes(!ime.insertMedia(card,file));keys.open("gif");layout();
+        yes(!ime.insertMedia(card,new TenorImages.Attachment(source,"image/webp")));
+        yes(connection.lastMedia==null);connection.acceptMedia=true;
+        yes(ime.insertMedia(card,file));text("Nice sun");
+        yes(BaseInputConnection.getComposingSpanStart(input.getText())==-1);
+        yes(connection.lastMedia.getContentUri().equals(source));
+        yes(connection.lastMedia.getDescription().hasMimeType("image/gif"));
+        yes(connection.lastMedia.getLinkUri().toString().equals(card.link));
+        yes(connection.mediaFlags==InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION);
+        connection.acceptMedia=false;yes(!ime.insertMedia(card,file));text("Nice sun");
+        info.contentMimeTypes=null;yes(!ime.insertMedia(card,file));text("Nice sun");
+        yes(ime.insertMedia(card,null));text("Nice sun"+card.link);
+        connection.lastMedia=null;field("",PROSE);yes(!ime.insertMedia(card,null));text("");
+        field("",PASSWORD);keys.open("gif");keys.open("stickers");keys.mediaSearch(true,"hello");
+        yes(keys.panel().isEmpty());yes(ime.reactionContext().isEmpty());yes(connection.reads==0);
+        field("",PROSE,EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);keys.open("gif");yes(keys.panel().isEmpty());
+        cfg.set("incognito",true);field("",PROSE);keys.open("stickers");yes(keys.panel().isEmpty());cfg.set("incognito",false);
+        cfg.set("tenor",false);field("",PROSE);keys.open("gif");yes(keys.panel().isEmpty());yes(!ime.insertMedia(card,file));
+        yes(connection.lastMedia==null);
+    }
+    @Test public void mediaSearchStaysInTheIme()throws Exception{
+        field("Keep this",PROSE);
+        keys.mediaSearch(false,"");layout();yes(keys.panel().equals("gifFind"));
+        // First and last letter of the top English row, followed by space and delete.
+        tap(36,210);tap(684,210);text("Keep this");
+        String typed=ReflectionHelpers.getField(keys,"search");
+        yes(typed.equals("qp"));tap(374,keys.getHeight()-52);yes(((String)ReflectionHelpers.getField(keys,"search")).equals("qp "));
+        tap(668,keys.getHeight()-160);yes(((String)ReflectionHelpers.getField(keys,"search")).equals("qp"));
+        tap(659,keys.getHeight()-51);yes(keys.panel().equals("gif"));text("Keep this");
+        yes("qp".equals(ReflectionHelpers.getField(keys,"mediaTerm")));
+        keys.mediaSearch(true,"ধন্যবাদ");layout();yes(keys.panel().equals("stickerFind"));
+        key("lang");layout();yes(keys.bn);tap(657,keys.getHeight()-52);
+        yes("ধন্যবাদ".equals(ReflectionHelpers.getField(keys,"mediaTerm")));yes(keys.panel().equals("stickers"));
+        text("Keep this");field("",PASSWORD);yes("".equals(ReflectionHelpers.getField(keys,"mediaTerm")));
+        yes("".equals(ReflectionHelpers.getField(keys,"search")));
     }
     @Test public void compositionAndCorrection()throws Exception{
         field("",PROSE);yes(keys.upper);

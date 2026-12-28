@@ -346,7 +346,8 @@ public final class HomeActivity extends Activity {
         try{startActivity(i);}catch(ActivityNotFoundException e){start(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));}
     }
     private EditText field(String hint,int type,int lines){
-        EditText input=new EditText(this);input.setInputType(type);input.setHint(hint);
+        EditText input=lines==9&&page.equals("practice")?new MediaPad(this):new EditText(this);
+        input.setInputType(type);input.setHint(hint);
         input.setTextSize(TypedValue.COMPLEX_UNIT_SP,16);input.setTextColor(INK);input.setHintTextColor(MUTED);
         input.setTypeface(art.body);input.setHighlightColor(0x77ffad91);input.setLineSpacing(u(2),1.11f);
         input.setSingleLine(lines==1);input.setMinLines(1);input.setMaxLines(lines);
@@ -383,8 +384,13 @@ public final class HomeActivity extends Activity {
         section("Free writing");
         EditText input=padField("Type in English or বাংলা…",9);
         input.setMinHeight(u(119));input.setGravity(Gravity.TOP|Gravity.START);space(12);add(input);
-        button("Clear text",false,()->input.setText(""));
+        if(input instanceof MediaPad){
+            MediaPad pad=(MediaPad)input;
+            sheet.addView(pad.preview(),new LinearLayout.LayoutParams(MATCH,u(130)));
+        }
+        button("Clear text",false,()->{input.setText("");if(input instanceof MediaPad)((MediaPad)input).clearMedia();});
         note("Try “teh ” or “বাংলাদশ ” with a space. Press backspace straight away to keep what you typed.");
+        if(cfg.yes("tenor"))note("Try a GIF or sticker here. Tap the picture to remove it.");
         section("Other fields");
         space(10);add(field("Search",InputType.TYPE_CLASS_TEXT,1));
         ((EditText)sheet.getChildAt(sheet.getChildCount()-1)).setImeOptions(EditorInfo.IME_ACTION_SEARCH);
@@ -569,7 +575,7 @@ public final class HomeActivity extends Activity {
         b.setTextColor(RUST);space(9);add(b);
     }
     private void privacy(){
-        intro("Jora has no internet permission. Typing models and personal dictionaries run on this device.");
+        intro("Typing models and dictionaries run on this device. Only the GIF and sticker picker connects to Tenor.");
         section("Where to personalise");
         toggle("incognito","Private typing","Turn off suggestions, learning, contacts, voice and clip history across apps.");
         toggle("learn","Learn from typing","Remember frequently accepted words and word pairs here on this device.");
@@ -577,6 +583,15 @@ public final class HomeActivity extends Activity {
         toggle("history","Clipboard history","Keep text copied while Jora is open. Unpinned clips expire after an hour.");
         item("prefs",BUTTER,"App preferences","Use different rules for individual apps",()->go("apps"));
         note("Password fields disable text suggestions. Private typing also ignores the saved dictionary. Device speech settings apply when using the microphone.");
+        section("GIFs & stickers");
+        toggle("tenor","Tenor","Load media when you open the picker. Tenor receives the searches you submit.");
+        toggle("mediaHints","Suggest reactions","Use nearby words on device to suggest searches. Tap a suggestion to send it to Tenor.");
+        note("Private typing and protected fields disable the picker. Favourites and recent items stay on this device.");
+        clearOption("Clear Tenor history and favourites","tenorHistory",()->new TenorHistory(this).clear());
+        clearOption("Clear cached media","tenorCache",()->{
+            Context app=getApplicationContext();
+            new Thread(()->{TenorClient.clear(app.getCacheDir());TenorProvider.clear(app);},"Jora-clear-media").start();
+        });
         section("Local data");
         clearOption("Clear learned words","learn",()->personal.learned.edit().clear().apply());
         clearOption("Clear clipboard and pins","clips",()->getSharedPreferences("clips",0).edit().clear().apply());
@@ -656,7 +671,7 @@ public final class HomeActivity extends Activity {
         section("On this device");
         hint("English (UK)","UK word index and on-device next-word model. The optional English grammar model supplements review rules.");
         hint("বাংলা (বাংলাদেশ)","Bangla word index, contextual word sequences, inflection support and local agreement rules. The বাংলা layout uses contextual vowel forms.");
-        hint("Local services","Android supplies speech recognition and autofill. Contact names require permission. GIFs and stickers are reserved for Tenor.");
+        hint("Local services","Android supplies speech recognition and autofill. Contact names require permission. Tenor supplies GIFs and stickers when you open the picker.");
         hint("Type and symbols","DM Sans, Space Grotesk and Noto Sans Bengali. Emoji labels from Unicode CLDR. Device fonts display emoji.");
         button("Keyboard setup",false,()->go("setup"));
     }

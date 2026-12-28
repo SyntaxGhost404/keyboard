@@ -1,0 +1,4718 @@
+V	2022041306_en	0.57	0.873
+C	0	angel	angel	👼	😇
+C	1	anger	angry	😡	😠	🤬	😾	👿	😤
+C	2	annoyed	annoyed	😖	😣
+C	3	awesome	thumbs up	👍
+C	4	balloon	balloon	🎈
+C	5	beer	beer	🍻	🍺
+C	6	bicep	bicep	💪
+C	7	birthday	birthday	🥳	🎈	🎉	🎁
+C	8	blow_kiss	kiss	😘	😗	😚	😙	😽
+C	9	blue_heart	heart	💙
+C	10	bowing	bowing
+C	11	bunny_dance	bunny dance
+C	12	cake	cake	🎂
+C	13	call_me	call me	🤙
+C	14	celebration	celebration	🎉	🎆	🎊	🎇	🥳	🎈	💐
+C	15	clown_smile	clown smile	🤡
+C	16	coffee	coffee	☕
+C	17	congratulations	congratulations	👏
+C	18	cool	cool	😎	🆒
+C	19	couple	couple	🤟	❤️	💖	💕	💞	💘
+C	20	crying	cry	😭
+C	21	dancing	dancing	🎵	🎶
+C	22	disapproval	disapproval	❌	👎	✖️	🚫
+C	23	displeasure	displeasure	😕
+C	24	dizzy	dizzy	😵	🥴	💫	🌀
+C	25	downcast	downcast	😓	😥
+C	26	drink	drink	🥂	🍾	🍷
+C	27	drool	drool	🤤	😋
+C	28	embarrassed	embarrassed	😳	😣
+C	29	explosion	explosion	💥
+C	30	eye_roll	eye roll	🙄
+C	31	facepalm	facepalm	😨	😦	😲	😮	😯	😧
+C	32	fever	fever	🥵
+C	33	fist	fist	✊	🤛	🤜	👊
+C	34	fistbump	fistbump	👊	🤛	🤜	✊
+C	35	flower	flower	🌷	💐	🌸	🌼	🌺	🌻	🌹
+C	36	frown	frown	🙁	😟	☹️
+C	37	gift	gift	🎁	💝	💐
+C	38	good_luck	good luck	🤞	🍀
+C	39	green_heart	green heart	💚
+C	40	grimace	grimace	😬
+C	41	grinning	smile	😁	😀	😄	😺
+C	42	handshake	handshake	🤝
+C	43	hear_no_evil	hear no evil	🙉
+C	44	heart	heart	❤️	💕	💓	💖	💞	💗	❣️	💝	💟	💘
+C	45	heart_broken	heart broken	💔
+C	46	heart_eyes	love	😍	😻	🤩
+C	47	hearty_blush	love	🥰
+C	48	high_five	high five	🙌	🤚	✋	🖐️
+C	49	horns	horns	🤘
+C	50	hug	hug	🤗
+C	51	hurt	hurt	🤕
+C	52	kiss	kiss	😘	😚	😙	😗	😽
+C	53	laugh	smile	😃	😸
+C	54	laughing_crying	laugh	😂	😹	🤣	😅
+C	55	lips	kiss	💋	👄
+C	56	moon	moon	🌜	🌘	🌔	🌙	🌑	🌚	🌕	🌖	🌒	🌝	🌛
+C	57	nerdy	nerdy	🤓
+C	58	night	night	🌃	🌌	🌆	🌉	✨
+C	59	oh_no	surprise	😨	😦	🙀	😲	😮	😯	😧	🤯
+C	60	okay	OK	👌	🆗
+C	61	open_hands	open hands	👐
+C	62	orange_heart	orange heart	🧡
+C	63	perfect_score	100	💯
+C	64	pleading_face	pleading	🥺
+C	65	please	please	🙏
+C	66	pout	pouting	☹️
+C	67	pride	pride	😤
+C	68	purple_heart	heart	💜
+C	69	quiet	quiet	😶
+C	70	raised_eyebrow	raised eyebrow	🤨
+C	71	relieved	relieved	😌
+C	72	rofl	laugh	🤣
+C	73	rose	rose	🌹	🏵️	💐
+C	74	sad_but_relieved	sad but relieved	😥
+C	75	scream	scream	😱	🙀
+C	76	scrunchy	scrunchy	😣
+C	77	see_no_evil	see no evil	🙈
+C	78	shrug	shrug	🤔	🧐	🤨
+C	79	shush	quiet	🤫	🙊	🤐
+C	80	sickness	sick	😷	🤧	🤒	🥶	🤢	🤕
+C	81	sigh	disappointed	😔	😞
+C	82	sleepiness	sleepy	😪	😴	💤	🥱
+C	83	smile	smile	☺️	🙂	🤠	🐱
+C	84	smiling_blush	smile	😊	☺️	😌
+C	85	smirk	smirk	😏	😼
+C	86	squinting_laugh	laugh	😆
+C	87	star	star	🌟	✨	🌠	💫	⭐	✴️
+C	88	starstruck	starstruck	🤩
+C	89	sun	sun	🌞	☀️	🌄	🌅	🔆	🌻
+C	90	sweaty	nervous	😰	😥	😓	😪
+C	91	teary	sad	😢	😿
+C	92	thinking	thinking	🤔	💭	🧐
+C	93	tipping_hand	tipping hand
+C	94	tongue_stick	joking	😝	😛	🤪	😜
+C	95	ugh	ugh	😫	😩
+C	96	upside_down	upside down	🙃
+C	97	vomit	sick	🤢	🤮
+C	98	waving	waving	👋
+C	99	whatever	staleface	😒	😑	😐
+C	100	wink	wink	😉	😜
+C	101	worried	worried	😟	😰	😳
+C	102	yawn	yawn	🥱
+C	103	yellow_heart	yellow heart	💛
+C	104	yum	hungry	😋
+Q	1	happy birthday
+Q	1	good morning
+Q	1	love
+Q	1	thank you
+Q	1	love you
+Q	1	hug
+Q	1	i love you
+Q	1	hi
+Q	1	lol
+Q	1	good night
+Q	1	yes
+Q	1	hello
+Q	1	hugs
+Q	1	no
+Q	1	kiss
+Q	1	birthday
+Q	1	yay
+Q	1	miss you
+Q	1	excited
+Q	1	kisses
+Q	1	wow
+Q	1	what
+Q	1	haha
+Q	1	bored
+Q	1	waiting
+Q	1	ok
+Q	1	please
+Q	1	goodnight
+Q	1	nope
+Q	1	thanks
+Q	1	omg
+Q	1	sleep
+Q	1	hey
+Q	1	lmao
+Q	1	sorry
+Q	1	nice
+Q	1	hahaha
+Q	1	smh
+Q	1	hungry
+Q	1	happy anniversary
+Q	1	scared
+Q	1	ugh
+Q	1	wake up
+Q	1	bye
+Q	1	cute
+Q	1	really
+Q	1	awesome
+Q	1	tired
+Q	1	cheers
+Q	1	whatever
+Q	1	do it
+Q	1	why
+Q	1	yup
+Q	1	thinking of you
+Q	1	cool
+Q	1	hugs and kisses
+Q	1	beautiful
+Q	1	okay
+Q	1	stop
+Q	1	yep
+Q	1	duh
+Q	1	sweet dreams
+Q	1	yeah
+Q	1	huh
+Q	1	sigh
+Q	1	oh no
+Q	1	oh yeah
+Q	1	maybe
+Q	1	i know
+Q	1	good luck
+Q	1	eating
+Q	1	yikes
+Q	1	sleeping
+Q	1	you can do it
+Q	1	fingers crossed
+Q	1	aww
+Q	1	happy friday
+Q	1	have a great day
+Q	1	missing you
+Q	1	night
+Q	1	sure
+Q	1	idk
+Q	1	good job
+Q	1	lmfao
+Q	1	get well soon
+Q	1	love you too
+Q	1	good afternoon
+Q	1	hmm
+Q	1	excellent
+Q	1	never
+Q	1	kissing
+Q	1	love it
+Q	1	ha ha
+Q	1	hahahaha
+Q	1	feel better
+Q	1	fine
+Q	1	im sorry
+Q	1	great
+Q	1	call me
+Q	1	oh
+Q	1	amazing
+Q	1	help
+Q	1	cold
+Q	1	hmmm
+Q	1	hehe
+Q	1	have a good day
+Q	1	exactly
+Q	1	jealous
+Q	1	so excited
+Q	1	done
+Q	1	boring
+Q	1	exhausted
+Q	1	how are you
+Q	1	happy monday
+Q	1	love u
+Q	1	ha
+Q	1	i love you too
+Q	1	night night
+Q	1	go to sleep
+Q	1	woah
+Q	1	what the hell
+Q	1	wat
+Q	1	hehehe
+Q	1	thinking about you
+Q	1	miss you too
+Q	1	love ya
+Q	1	uh huh
+Q	1	wut
+Q	1	for sure
+Q	1	but why
+Q	1	happy belated birthday
+Q	1	fo sho
+Q	1	so bored
+Q	1	smooch
+Q	1	hope
+Q	1	what the
+Q	1	im waiting
+Q	1	miss u
+Q	1	fantastic
+Q	1	goodbye
+Q	1	so tired
+Q	1	i dunno
+Q	1	its fine
+Q	1	you crazy
+Q	1	hangry
+Q	1	i love u
+Q	1	lets do it
+Q	1	good bye
+Q	1	hey you
+Q	1	ooh
+Q	1	see ya
+Q	1	hahahahaha
+Q	1	mwah
+Q	1	happy bday
+Q	1	what the heck
+Q	1	im tired
+Q	1	nite
+Q	1	so hungry
+Q	1	omfg
+Q	1	im home
+Q	1	luv u
+Q	1	have a nice day
+Q	1	miss you so much
+Q	1	thank u
+Q	1	hai
+Q	1	see you
+Q	1	hey hey hey
+Q	1	gnite
+Q	1	hope so
+Q	1	miss ya
+Q	1	thx
+Q	1	luv you
+Q	1	hbd
+Q	1	please please please
+Q	1	so scared
+Q	1	luv ya
+Q	1	cya
+Q	1	apologies
+Q	1	cya later
+Q	1	cya soon
+Q	1	have a good morning
+Q	1	hey buddy
+Q	1	how r u
+Q	1	i love ya
+Q	1	i luv u
+Q	1	i luv you
+Q	1	im cry
+Q	1	im crying
+Q	1	im jealous
+Q	1	im very sorry
+Q	1	its cold
+Q	1	lolz
+Q	1	luv it
+Q	1	many thanks
+Q	1	missing u
+Q	1	oh hai
+Q	1	so boring
+Q	1	so jealous
+Q	1	tysm
+Q	1	tyvm
+Q	1	wow wow wow
+Q	1	i miss you
+Q	1	gnight
+Q	1	hey pal
+Q	1	thanx
+Q	1	anniversary
+Q	1	aw yeah
+Q	1	rly
+Q	1	you can do this
+Q	1	gimme a call
+Q	1	im hungry
+Q	1	absolutely
+Q	1	adorable
+Q	1	agreed
+Q	1	all good
+Q	1	annoying
+Q	1	are you there
+Q	1	aw shucks
+Q	1	be safe
+Q	1	bed time
+Q	1	bedtime
+Q	1	blah
+Q	1	breakfast
+Q	1	bummer
+Q	1	busy
+Q	1	calm down
+Q	1	cant wait
+Q	1	come on
+Q	1	congrats
+Q	1	congratulations
+Q	1	dang
+Q	1	ditto
+Q	1	dude
+Q	1	eh
+Q	1	fabulous
+Q	1	finally
+Q	1	for real
+Q	1	fun
+Q	1	get it
+Q	1	go to bed
+Q	1	good evening
+Q	1	good for you
+Q	1	good one
+Q	1	gorgeous
+Q	1	got it
+Q	1	gotcha
+Q	1	great job
+Q	1	happy saturday
+Q	1	happy sunday
+Q	1	happy thursday
+Q	1	headache
+Q	1	hey girl
+Q	1	hola
+Q	1	home
+Q	1	how you doing
+Q	1	howdy
+Q	1	hurray
+Q	1	hurry
+Q	1	i agree
+Q	1	i cant
+Q	1	i got you
+Q	1	i guess
+Q	1	i love it
+Q	1	i love you more
+Q	1	i love you so much
+Q	1	i see
+Q	1	i see you
+Q	1	im busy
+Q	1	im fine
+Q	1	im good
+Q	1	im here
+Q	1	im in
+Q	1	im out
+Q	1	indeed
+Q	1	interesting
+Q	1	its friday
+Q	1	its ok
+Q	1	just kidding
+Q	1	just saying
+Q	1	k
+Q	1	looking good
+Q	1	lost
+Q	1	love you so much
+Q	1	lunch
+Q	1	me too
+Q	1	meh
+Q	1	meow
+Q	1	mhm
+Q	1	muah
+Q	1	my bad
+Q	1	nah
+Q	1	nap
+Q	1	no idea
+Q	1	no problem
+Q	1	no thanks
+Q	1	no way
+Q	1	no worries
+Q	1	not funny
+Q	1	nothing
+Q	1	np
+Q	1	of course
+Q	1	oh boy
+Q	1	oh my god
+Q	1	oh really
+Q	1	oh well
+Q	1	okie dokie
+Q	1	on my way
+Q	1	oof
+Q	1	oops
+Q	1	ouch
+Q	1	perfect
+Q	1	phew
+Q	1	pretty please
+Q	1	proud of you
+Q	1	ready
+Q	1	relax
+Q	1	relaxing
+Q	1	ridiculous
+Q	1	right
+Q	1	right on
+Q	1	running late
+Q	1	same
+Q	1	saturday
+Q	1	see you soon
+Q	1	seriously
+Q	1	silly
+Q	1	sleep tight
+Q	1	sleep well
+Q	1	so busy
+Q	1	so cute
+Q	1	so good
+Q	1	so happy
+Q	1	so proud of you
+Q	1	sounds good
+Q	1	stay safe
+Q	1	sunday
+Q	1	sweet
+Q	1	tea
+Q	1	tell me
+Q	1	tgif
+Q	1	thank god
+Q	1	TRUE
+Q	1	truth
+Q	1	u there
+Q	1	uh oh
+Q	1	umm
+Q	1	wait what
+Q	1	weekend
+Q	1	welcome
+Q	1	what are you doing
+Q	1	what you doing
+Q	1	where
+Q	1	where are you
+Q	1	whew
+Q	1	who knows
+Q	1	whoops
+Q	1	why not
+Q	1	wonderful
+Q	1	woohoo
+Q	1	woops
+Q	1	ya right
+Q	1	yeah right
+Q	1	yes please
+Q	1	yes sir
+Q	1	yess
+Q	1	yo
+Q	1	you are the best
+Q	1	you are welcome
+Q	1	you busy
+Q	1	you got it
+Q	1	you got this
+Q	1	you rock
+Q	1	you there
+Q	1	you too
+Q	2	happy birthday
+Q	2	good morning
+Q	2	love
+Q	2	easter
+Q	2	thank you
+Q	2	love you
+Q	2	laughing
+Q	2	sad
+Q	2	hug
+Q	2	i love you
+Q	2	hi
+Q	2	lol
+Q	2	good night
+Q	2	yes
+Q	2	hello
+Q	2	hugs
+Q	2	no
+Q	2	kiss
+Q	2	birthday
+Q	2	crying
+Q	2	yay
+Q	2	miss you
+Q	2	poop
+Q	2	crazy
+Q	2	happy
+Q	2	kisses
+Q	2	wow
+Q	2	haha
+Q	2	sexy
+Q	2	thumbs up
+Q	2	bored
+Q	2	waiting
+Q	2	ok
+Q	2	please
+Q	2	wtf
+Q	2	morning
+Q	2	goodnight
+Q	2	party
+Q	2	nope
+Q	2	thanks
+Q	2	omg
+Q	2	sleep
+Q	2	coffee
+Q	2	confused
+Q	2	hey
+Q	2	happy dance
+Q	2	lmao
+Q	2	laugh
+Q	2	congratulations
+Q	2	sorry
+Q	2	mad
+Q	2	nice
+Q	2	hahaha
+Q	2	dancing
+Q	2	weird
+Q	2	smile
+Q	2	hungry
+Q	2	yummy
+Q	2	happy anniversary
+Q	2	wink
+Q	2	sleepy
+Q	2	wake up
+Q	2	cry
+Q	2	bye
+Q	2	cute
+Q	2	awesome
+Q	2	tired
+Q	2	angry
+Q	2	cheers
+Q	2	whatever
+Q	2	do it
+Q	2	heart
+Q	2	why
+Q	2	sick
+Q	2	yup
+Q	2	food
+Q	2	thinking of you
+Q	2	damn
+Q	2	friday
+Q	2	dead
+Q	2	cool
+Q	2	yum
+Q	2	beer
+Q	2	face palm
+Q	2	hugs and kisses
+Q	2	beautiful
+Q	2	okay
+Q	2	stop
+Q	2	yep
+Q	2	duh
+Q	2	sweet dreams
+Q	2	yeah
+Q	2	huh
+Q	2	shower
+Q	2	sigh
+Q	2	cuddle
+Q	2	oh no
+Q	2	oh yeah
+Q	2	maybe
+Q	2	i know
+Q	2	hilarious
+Q	2	good luck
+Q	2	eating
+Q	2	pooping
+Q	2	thinking
+Q	2	yikes
+Q	2	fuck
+Q	2	sleeping
+Q	2	you can do it
+Q	2	fingers crossed
+Q	2	smart
+Q	2	aww
+Q	2	happy friday
+Q	2	hell yeah
+Q	2	butt
+Q	2	hot
+Q	2	have a great day
+Q	2	good
+Q	2	fight
+Q	2	missing you
+Q	2	night
+Q	2	boo
+Q	2	nervous
+Q	2	vomit
+Q	2	sure
+Q	2	shame
+Q	2	work
+Q	2	idk
+Q	2	your welcome
+Q	2	good job
+Q	2	lmfao
+Q	2	creepy
+Q	2	evil laugh
+Q	2	you got this
+Q	2	idiot
+Q	2	hallelujah
+Q	2	blushing
+Q	2	awkward
+Q	2	sweet
+Q	2	ice cream
+Q	2	get well soon
+Q	2	right
+Q	2	love you too
+Q	2	rude
+Q	2	where are you
+Q	2	ouch
+Q	2	loser
+Q	2	phew
+Q	2	welcome
+Q	2	shut up
+Q	2	good afternoon
+Q	2	hmm
+Q	2	dumb
+Q	2	excellent
+Q	2	monday
+Q	2	birthday cake
+Q	2	oops
+Q	2	bruh
+Q	2	never
+Q	2	me too
+Q	2	lies
+Q	2	sunshine
+Q	2	kissing
+Q	2	love it
+Q	2	lonely
+Q	2	ha ha
+Q	2	liar
+Q	2	nerd
+Q	2	hahahaha
+Q	2	feel better
+Q	2	clap
+Q	2	delicious
+Q	2	fine
+Q	2	seriously
+Q	2	im sorry
+Q	2	great
+Q	2	cuddles
+Q	2	call me
+Q	2	oh
+Q	2	hang in there
+Q	2	cake
+Q	2	amazing
+Q	2	gasp
+Q	2	cold
+Q	2	hmmm
+Q	2	have a good day
+Q	2	exactly
+Q	2	whew
+Q	2	working
+Q	2	so excited
+Q	2	proud
+Q	2	perfect
+Q	2	dab
+Q	2	tacos
+Q	2	what the fuck
+Q	2	done
+Q	2	so cute
+Q	2	boring
+Q	2	bye felicia
+Q	2	hump day
+Q	2	rage
+Q	2	cookies
+Q	2	exhausted
+Q	2	drink
+Q	2	in love
+Q	2	how are you
+Q	2	on my way
+Q	2	lame
+Q	2	april fools
+Q	2	happy monday
+Q	2	no problem
+Q	2	no way
+Q	2	oh well
+Q	2	hooray
+Q	2	i want you
+Q	2	hurry up
+Q	2	congrats
+Q	2	nah
+Q	2	love u
+Q	2	dying
+Q	2	cooking
+Q	2	die
+Q	2	i hate you
+Q	2	i love you more
+Q	2	excuse me
+Q	2	thank god
+Q	2	tgif
+Q	2	naked
+Q	2	fail
+Q	2	help me
+Q	2	you got it
+Q	2	chocolate
+Q	2	wash your hands
+Q	2	ha
+Q	2	naughty
+Q	2	relax
+Q	2	stay safe
+Q	2	pray
+Q	2	yawn
+Q	2	meow
+Q	2	nailed it
+Q	2	i got you
+Q	2	fun
+Q	2	breakfast
+Q	2	oh boy
+Q	2	best friends
+Q	2	tea
+Q	2	not funny
+Q	2	giggle
+Q	2	i love you so much
+Q	2	magic
+Q	2	i love you too
+Q	2	praise the lord
+Q	2	starving
+Q	2	eat
+Q	2	hola
+Q	2	math
+Q	2	shopping
+Q	2	angel
+Q	2	stop it
+Q	2	who me
+Q	2	calm down
+Q	2	weirdo
+Q	2	oh snap
+Q	2	how you doin
+Q	2	queen
+Q	2	you go girl
+Q	2	nothing
+Q	2	answer me
+Q	2	you rock
+Q	2	dinner
+Q	2	proud of you
+Q	2	mom
+Q	2	night night
+Q	2	nap
+Q	2	how dare you
+Q	2	uh oh
+Q	2	what are you doing
+Q	2	devil
+Q	2	go to bed
+Q	2	party time
+Q	2	hey girl
+Q	2	yeah right
+Q	2	go to sleep
+Q	2	i see you
+Q	2	oh my god
+Q	2	the more you know
+Q	2	hot dog
+Q	2	cringe
+Q	2	bravo
+Q	2	yo
+Q	2	disgusting
+Q	2	happy sunday
+Q	2	yes sir
+Q	2	peace
+Q	2	rofl
+Q	2	agreed
+Q	2	adorable
+Q	2	headache
+Q	2	dork
+Q	2	looking
+Q	2	bff
+Q	2	what the hell
+Q	2	alone
+Q	2	of course
+Q	2	strong
+Q	2	you suck
+Q	2	victory
+Q	2	te amo
+Q	2	stay home
+Q	2	woo hoo
+Q	2	happy saturday
+Q	2	be safe
+Q	2	say what
+Q	2	absolutely
+Q	2	yes please
+Q	2	just kidding
+Q	2	wat
+Q	2	grumpy
+Q	2	how you doing
+Q	2	k
+Q	2	hehehe
+Q	2	good one
+Q	2	sarcasm
+Q	2	good day
+Q	2	thinking about you
+Q	2	got it
+Q	2	friendship
+Q	2	muah
+Q	2	miss you too
+Q	2	donkey
+Q	2	mean
+Q	2	tell me
+Q	2	soon
+Q	2	howdy
+Q	2	love ya
+Q	2	pancakes
+Q	2	blow kiss
+Q	2	gotcha
+Q	2	cry baby
+Q	2	hurry
+Q	2	relaxing
+Q	2	jerk
+Q	2	lunch
+Q	2	sounds good
+Q	2	uh huh
+Q	2	freezing
+Q	2	best friend
+Q	2	i win
+Q	2	wut
+Q	2	woo
+Q	2	for sure
+Q	2	but why
+Q	2	freaking out
+Q	2	see you soon
+Q	2	happy belated birthday
+Q	2	joy
+Q	2	lucky
+Q	2	school
+Q	2	genius
+Q	2	dang
+Q	2	fuck it
+Q	2	science
+Q	2	sun
+Q	2	pie
+Q	2	fabulous
+Q	2	fo sho
+Q	2	my bad
+Q	2	bummer
+Q	2	for real
+Q	2	happy thursday
+Q	2	tears
+Q	2	sleep well
+Q	2	feed me
+Q	2	hungover
+Q	2	how rude
+Q	2	friend
+Q	2	you there
+Q	2	bedtime
+Q	2	so funny
+Q	2	blah blah blah
+Q	2	its friday
+Q	2	whatcha doin
+Q	2	cheer up
+Q	2	homework
+Q	2	hangover
+Q	2	get up
+Q	2	pretty please
+Q	2	indeed
+Q	2	sadness
+Q	2	i give up
+Q	2	so happy
+Q	2	wyd
+Q	2	so bored
+Q	2	awake
+Q	2	bed time
+Q	2	pretty
+Q	2	umm
+Q	2	love you so much
+Q	2	big hugs
+Q	2	oh really
+Q	2	where you at
+Q	2	i guess
+Q	2	smooch
+Q	2	bro
+Q	2	what you doing
+Q	2	hope
+Q	2	savage
+Q	2	hate
+Q	2	you da best
+Q	2	dance party
+Q	2	boss
+Q	2	late
+Q	2	snoring
+Q	2	what the
+Q	2	that sucks
+Q	2	you are welcome
+Q	2	go away
+Q	2	who knows
+Q	2	im waiting
+Q	2	nighty night
+Q	2	smooches
+Q	2	good evening
+Q	2	im here
+Q	2	candy
+Q	2	i know right
+Q	2	kill
+Q	2	yess
+Q	2	miss u
+Q	2	be happy
+Q	2	eek
+Q	2	im fine
+Q	2	rise and shine
+Q	2	fantastic
+Q	2	muscles
+Q	2	bath
+Q	2	happy day
+Q	2	creep
+Q	2	well done
+Q	2	are you there
+Q	2	goodbye
+Q	2	success
+Q	2	knock knock
+Q	2	shh
+Q	2	looking good
+Q	2	get it
+Q	2	ridiculous
+Q	2	gorgeous
+Q	2	fist bump
+Q	2	my hero
+Q	2	im dead
+Q	2	hurt
+Q	2	bowling
+Q	2	no thanks
+Q	2	we got this
+Q	2	so good
+Q	2	watching tv
+Q	2	so tired
+Q	2	i love it
+Q	2	its ok
+Q	2	i love you mom
+Q	2	good for you
+Q	2	nom nom
+Q	2	sleep tight
+Q	2	suck
+Q	2	jelly
+Q	2	you right
+Q	2	chilling
+Q	2	bear hug
+Q	2	you are the best
+Q	2	stay strong
+Q	2	why not
+Q	2	ha ha ha
+Q	2	whoops
+Q	2	woot
+Q	2	ditto
+Q	2	blessed
+Q	2	its fine
+Q	2	my heart
+Q	2	aw
+Q	2	dude
+Q	2	hurray
+Q	2	mhm
+Q	2	no money
+Q	2	no worries
+Q	2	jk
+Q	2	crap
+Q	2	i see
+Q	2	all good
+Q	2	haters gonna hate
+Q	2	cutie
+Q	2	i cant
+Q	2	wonderful
+Q	2	grr
+Q	2	belated birthday
+Q	2	you crazy
+Q	2	curious
+Q	2	no thank you
+Q	2	deal with it
+Q	2	grrr
+Q	2	im good
+Q	2	okie dokie
+Q	2	hangry
+Q	2	bless you
+Q	2	have fun
+Q	2	bad
+Q	2	i love u
+Q	2	forgive me
+Q	2	leave me alone
+Q	2	will do
+Q	2	i believe in you
+Q	2	lets do it
+Q	2	win
+Q	2	mhmm
+Q	2	coming
+Q	2	good idea
+Q	2	spooky
+Q	2	welcome back
+Q	2	hey there
+Q	2	not bad
+Q	2	bite me
+Q	2	this sucks
+Q	2	happy tears
+Q	2	i like you
+Q	2	salad
+Q	2	impressive
+Q	2	good bye
+Q	2	you did it
+Q	2	not cool
+Q	2	dope
+Q	2	piggy
+Q	2	mission accomplished
+Q	2	i agree
+Q	2	enjoy
+Q	2	who cares
+Q	2	kiss me
+Q	2	hey baby
+Q	2	coffee cup
+Q	2	hey you
+Q	2	ooh
+Q	2	what do you want
+Q	2	heartbroken
+Q	2	tell me more
+Q	2	sorry not sorry
+Q	2	besties
+Q	2	roger that
+Q	2	not today
+Q	2	kidding
+Q	2	i got this
+Q	2	thank you so much
+Q	2	jokes
+Q	2	marriage
+Q	2	marry me
+Q	2	in bed
+Q	2	what happened
+Q	2	fake
+Q	2	heaven
+Q	2	miss your face
+Q	2	thug life
+Q	2	too cute
+Q	2	i like it
+Q	2	cant sleep
+Q	2	wink wink
+Q	2	are you kidding me
+Q	2	good times
+Q	2	handsome
+Q	2	omw
+Q	2	good night kiss
+Q	2	are you ok
+Q	2	summer
+Q	2	dad
+Q	2	you stink
+Q	2	hi there
+Q	2	are you sure about that
+Q	2	not sure
+Q	2	shut up and take my money
+Q	2	nom
+Q	2	see ya
+Q	2	almost there
+Q	2	wide awake
+Q	2	i will
+Q	2	nachos
+Q	2	good point
+Q	2	im coming
+Q	2	hahahahaha
+Q	2	ya
+Q	2	joke
+Q	2	i appreciate you
+Q	2	need coffee
+Q	2	be careful
+Q	2	not good
+Q	2	darn
+Q	2	mwah
+Q	2	honey
+Q	2	leaving
+Q	2	game
+Q	2	i did it
+Q	2	hay
+Q	2	you ok
+Q	2	happy bday
+Q	2	sunrise
+Q	2	what the heck
+Q	2	you win
+Q	2	wish you were here
+Q	2	what is happening
+Q	2	xoxo
+Q	2	studying
+Q	2	neat
+Q	2	lunch time
+Q	2	cant wait to see you
+Q	2	smash
+Q	2	you wish
+Q	2	fall
+Q	2	take care
+Q	2	zzz
+Q	2	hate you
+Q	2	hows it going
+Q	2	oh dear
+Q	2	purple
+Q	2	sucker
+Q	2	much love
+Q	2	love you guys
+Q	2	i miss u
+Q	2	laugh out loud
+Q	2	im tired
+Q	2	back to work
+Q	2	happiness
+Q	2	drive safe
+Q	2	argh
+Q	2	hey babe
+Q	2	nite
+Q	2	so hungry
+Q	2	looks good
+Q	2	told you so
+Q	2	me me me
+Q	2	asleep
+Q	2	ill be there
+Q	2	omfg
+Q	2	christmas
+Q	2	dream
+Q	2	its all good
+Q	2	fuck my life
+Q	2	hello friend
+Q	2	if you say so
+Q	2	its my birthday
+Q	2	luv u
+Q	2	pay attention to me
+Q	2	chill out
+Q	2	dreams
+Q	2	hot damn
+Q	2	damn you
+Q	2	have a nice day
+Q	2	i love you this much
+Q	2	i am here
+Q	2	makes sense
+Q	2	safe travels
+Q	2	sniff
+Q	2	we did it
+Q	2	i want it
+Q	2	so proud of you
+Q	2	tee hee
+Q	2	grocery shopping
+Q	2	ikr
+Q	2	my pleasure
+Q	2	mondays
+Q	2	naw
+Q	2	i feel you
+Q	2	jello
+Q	2	hee hee
+Q	2	insomnia
+Q	2	holla
+Q	2	love you lots
+Q	2	im sick
+Q	2	yes or no
+Q	2	disaster
+Q	2	hey girl hey
+Q	2	im ok
+Q	2	mood
+Q	2	take care of yourself
+Q	2	texting
+Q	2	kitties
+Q	2	thank you very much
+Q	2	im up
+Q	2	gtfo
+Q	2	nice job
+Q	2	sweetheart
+Q	2	are you sure
+Q	2	great idea
+Q	2	blue heart
+Q	2	wah
+Q	2	i have no idea
+Q	2	cupcake
+Q	2	very good
+Q	2	im confused
+Q	2	im the best
+Q	2	miss you so much
+Q	2	i forgive you
+Q	2	are you awake
+Q	2	you up
+Q	2	brushing teeth
+Q	2	dinner time
+Q	2	heh
+Q	2	joking
+Q	2	wakey wakey
+Q	2	bestie
+Q	2	you sure
+Q	2	mission impossible
+Q	2	why thank you
+Q	2	i heart you
+Q	2	look at me
+Q	2	what do you mean
+Q	2	classic
+Q	2	cranky
+Q	2	happy birthday to me
+Q	2	cutie pie
+Q	2	drinking water
+Q	2	so mean
+Q	2	its me
+Q	2	be quiet
+Q	2	forever alone
+Q	2	having fun
+Q	2	are you okay
+Q	2	thank u
+Q	2	zzzz
+Q	2	anything for you
+Q	2	lovely
+Q	2	movie
+Q	2	back at ya
+Q	2	i need a hug
+Q	2	ttyl
+Q	2	happy for you
+Q	2	luck
+Q	2	hey boo
+Q	2	trust me
+Q	2	bless
+Q	2	why tho
+Q	2	aww thanks
+Q	2	i still love you
+Q	2	keep going
+Q	2	i got your back
+Q	2	hai
+Q	2	see you
+Q	2	sure thing
+Q	2	talk
+Q	2	hat
+Q	2	hey hey hey
+Q	2	love you dad
+Q	2	fair
+Q	2	you smell
+Q	2	nice try
+Q	2	see you later
+Q	2	feels
+Q	2	i want that
+Q	2	poor thing
+Q	2	literally
+Q	2	fun times
+Q	2	break time
+Q	2	where did you go
+Q	2	how was your day
+Q	2	i like
+Q	2	im sad
+Q	2	im lost
+Q	2	girlfriend
+Q	2	spill the tea
+Q	2	tea time
+Q	2	i love you guys
+Q	2	idgaf
+Q	2	no prob
+Q	2	how are you feeling
+Q	2	ily
+Q	2	miss you already
+Q	2	gnite
+Q	2	morning kisses
+Q	2	merry christmas
+Q	2	i see how it is
+Q	2	mistake
+Q	2	did i do that
+Q	2	sheesh
+Q	2	feast
+Q	2	laugh my ass off
+Q	2	sleeping cat
+Q	2	woops
+Q	2	bad joke
+Q	2	lets party
+Q	2	hi honey
+Q	2	your right
+Q	2	here for you
+Q	2	watcha doin
+Q	2	hiya
+Q	2	time to go
+Q	2	what are you talking about
+Q	2	you need help
+Q	2	hope so
+Q	2	miss ya
+Q	2	how u doin
+Q	2	thx
+Q	2	christmas vacation
+Q	2	here i am
+Q	2	i adore you
+Q	2	soda
+Q	2	hang
+Q	2	oh hi
+Q	2	picture
+Q	2	that was close
+Q	2	im right
+Q	2	sounds like a plan
+Q	2	ya right
+Q	2	forget it
+Q	2	autocorrect
+Q	2	luv you
+Q	2	in pain
+Q	2	stop ignoring me
+Q	2	hbd
+Q	2	omg yes
+Q	2	santa
+Q	2	u suck
+Q	2	never mind
+Q	2	sweetie
+Q	2	bon voyage
+Q	2	do you love me
+Q	2	whatevs
+Q	2	goals
+Q	2	you are cute
+Q	2	crazy about you
+Q	2	my birthday
+Q	2	please please please
+Q	2	break up
+Q	2	so scared
+Q	2	what to do
+Q	2	luv ya
+Q	2	what did you say
+Q	2	good morning kisses
+Q	2	gotta go
+Q	2	take your time
+Q	2	not again
+Q	2	glad
+Q	2	will you marry me
+Q	2	no good
+Q	2	sleep time
+Q	2	ur welcome
+Q	2	you had one job
+Q	2	he he he
+Q	2	no bueno
+Q	2	bear hugs
+Q	2	chilly
+Q	2	hey handsome
+Q	2	see you there
+Q	2	i swear
+Q	2	is it friday yet
+Q	2	back to school
+Q	2	sore throat
+Q	2	stay warm
+Q	2	goodnight kisses
+Q	2	pray for me
+Q	2	understood
+Q	2	cuteness
+Q	2	stop that
+Q	2	u there
+Q	2	going to sleep
+Q	2	go to hell
+Q	2	poor you
+Q	2	thanks so much
+Q	2	where u at
+Q	2	i love you dad
+Q	2	evening
+Q	2	how you feeling
+Q	2	nice one
+Q	2	its you
+Q	2	np
+Q	2	leaf
+Q	2	life is hard
+Q	2	cya
+Q	2	talk to you later
+Q	2	i hate myself
+Q	2	hows your day
+Q	2	no time
+Q	2	air hugs
+Q	2	all the best
+Q	2	anyway
+Q	2	apologies
+Q	2	appreciated
+Q	2	are you dumb
+Q	2	are you for real
+Q	2	are you joking
+Q	2	are you still crazy about me
+Q	2	aww cute
+Q	2	back away
+Q	2	back soon
+Q	2	bad christmas
+Q	2	bad mood
+Q	2	bday cake
+Q	2	be good
+Q	2	be there soon
+Q	2	beer mug
+Q	2	belated bday
+Q	2	best day of my life
+Q	2	best friend forever
+Q	2	best life
+Q	2	bi
+Q	2	big hat
+Q	2	big mood
+Q	2	big time
+Q	2	bird friend
+Q	2	bird friends
+Q	2	birthday alone
+Q	2	birthday card
+Q	2	birthday kisses
+Q	2	birthday sandwich
+Q	2	birthday week
+Q	2	bored at desk
+Q	2	brb
+Q	2	breakfast in bed
+Q	2	brush your teeth
+Q	2	brushing teeth with cat
+Q	2	bueno
+Q	2	busy week
+Q	2	bye forever
+Q	2	c u
+Q	2	c ya
+Q	2	cake day
+Q	2	cake slam
+Q	2	cake slice
+Q	2	can we talk
+Q	2	can you not
+Q	2	can you talk
+Q	2	cannot deal
+Q	2	cant
+Q	2	cant even
+Q	2	cant fall asleep
+Q	2	cant hear you
+Q	2	cant stop
+Q	2	cat bed
+Q	2	cat cry
+Q	2	cat heart eyes
+Q	2	cat lol
+Q	2	cat mom
+Q	2	check it out
+Q	2	cheers to us
+Q	2	chilling out
+Q	2	chocolate chip cookies
+Q	2	chocolate milk
+Q	2	chocolate milkshake
+Q	2	christmas beach
+Q	2	christmas card
+Q	2	christmas lights
+Q	2	christmas morning
+Q	2	christmas on the beach
+Q	2	christmas palm tree
+Q	2	christmas pop up card
+Q	2	christmas present
+Q	2	christmas star cookies
+Q	2	christmas stocking
+Q	2	christmas train
+Q	2	christmas tree
+Q	2	christmas wish
+Q	2	cocktail glass
+Q	2	cocoa kisses
+Q	2	coffee mug
+Q	2	cold hearted
+Q	2	cold sweat
+Q	2	cold today
+Q	2	coming up
+Q	2	cooking food
+Q	2	cooking lunch
+Q	2	cooking supper
+Q	2	cool it
+Q	2	cool pic
+Q	2	crazy bout you
+Q	2	cruel
+Q	2	cup of tea
+Q	2	cya later
+Q	2	cya soon
+Q	2	cya there
+Q	2	do u like me
+Q	2	do you even
+Q	2	do you like me
+Q	2	do you miss me
+Q	2	do you need to talk
+Q	2	do you still love me
+Q	2	early bird
+Q	2	early morning
+Q	2	eat your veggies
+Q	2	eid
+Q	2	eid mubarak
+Q	2	enjoy the holidays
+Q	2	everybody chill
+Q	2	everybody relax
+Q	2	everyone relax
+Q	2	FALSE
+Q	2	feel good
+Q	2	first of all
+Q	2	for shame
+Q	2	fourth of july
+Q	2	freaked out
+Q	2	fried rice
+Q	2	fuck it all
+Q	2	fyi
+Q	2	garlic bread
+Q	2	get it sis
+Q	2	get lost
+Q	2	getting sick
+Q	2	give me a call
+Q	2	go crazy
+Q	2	go out with me
+Q	2	good at things and stuff
+Q	2	good day at work
+Q	2	good plan
+Q	2	good sleep
+Q	2	good to see you
+Q	2	good try
+Q	2	good week
+Q	2	goodbye forever
+Q	2	groom
+Q	2	hangouts
+Q	2	happy april fools
+Q	2	happy belated bday
+Q	2	happy fathers day
+Q	2	happy fourth of july
+Q	2	happy halloween
+Q	2	happy holidays
+Q	2	happy independence day
+Q	2	happy mothers day
+Q	2	happy new year
+Q	2	have a good morning
+Q	2	have a good sleep
+Q	2	have a good time
+Q	2	have a good weekend
+Q	2	have a great time
+Q	2	have a magical birthday
+Q	2	have a nice trip
+Q	2	hear
+Q	2	hee hee hee
+Q	2	hello honey
+Q	2	hey all
+Q	2	hey buddy
+Q	2	hey buddy hows it going
+Q	2	hey girlfriend
+Q	2	hey gurl
+Q	2	hey honey
+Q	2	hey how you been
+Q	2	hey now
+Q	2	hey sweetie
+Q	2	heya
+Q	2	hi cutie
+Q	2	hi handsome
+Q	2	hi mofo
+Q	2	hi sweetie
+Q	2	hi you
+Q	2	hip hip hurray
+Q	2	hired
+Q	2	hitch a ride
+Q	2	ho ho ho
+Q	2	holidays
+Q	2	homies
+Q	2	hot cocoa
+Q	2	hot sauce
+Q	2	how are things in your life
+Q	2	how come
+Q	2	how could this happen
+Q	2	how it do
+Q	2	how life is
+Q	2	how r u
+Q	2	how was your week
+Q	2	how you
+Q	2	how you been
+Q	2	hru
+Q	2	hundred dollar bills
+Q	2	hungry work
+Q	2	i c u
+Q	2	i can do this
+Q	2	i cant believe it
+Q	2	i cant hear you
+Q	2	i did that
+Q	2	i do not know
+Q	2	i got u
+Q	2	i guess ill die
+Q	2	i guess so
+Q	2	i hate christmas
+Q	2	i hate homework
+Q	2	i hate it
+Q	2	i hate mondays
+Q	2	i hate my birthday
+Q	2	i hate school
+Q	2	i hate the holidays
+Q	2	i have a great idea
+Q	2	i have an idea
+Q	2	i have to poo
+Q	2	i hear ya
+Q	2	i hear you
+Q	2	i know that feel
+Q	2	i look good
+Q	2	i love myself
+Q	2	i love ya
+Q	2	i luv u
+Q	2	i luv you
+Q	2	i messed up
+Q	2	i need a nap
+Q	2	i need new friends
+Q	2	i need to talk
+Q	2	i still luv u
+Q	2	i think so
+Q	2	i was wrong
+Q	2	i woke up like this
+Q	2	if you could
+Q	2	ill do it
+Q	2	ill try
+Q	2	ilu
+Q	2	im busy
+Q	2	im cry
+Q	2	im crying
+Q	2	im here now
+Q	2	im like
+Q	2	im not mad
+Q	2	im not okay
+Q	2	im on it
+Q	2	im on your side
+Q	2	im so tired
+Q	2	im sure
+Q	2	im the worst person im very sorry
+Q	2	im very sorry
+Q	2	im with you
+Q	2	important information
+Q	2	in a hole
+Q	2	is that so
+Q	2	is this thing on
+Q	2	it be like that sometimes
+Q	2	it happens
+Q	2	it was fun
+Q	2	its cold
+Q	2	its nothing
+Q	2	its raining
+Q	2	its the weekend
+Q	2	its tuesday
+Q	2	its your birthday
+Q	2	just landed
+Q	2	k love you bye
+Q	2	k luv u bye
+Q	2	k thanks
+Q	2	k thx
+Q	2	keep me posted
+Q	2	laters
+Q	2	laughing on toilet
+Q	2	laughing pigs
+Q	2	leaving now
+Q	2	lets hang out
+Q	2	lets have lunch
+Q	2	lets talk
+Q	2	life is so hard
+Q	2	listening to music
+Q	2	literally dying
+Q	2	lol what
+Q	2	lolz
+Q	2	look at this
+Q	2	love from me
+Q	2	love urself
+Q	2	love you a lot
+Q	2	love you the most
+Q	2	love you tons
+Q	2	lunchtime
+Q	2	luv it
+Q	2	luv u dad
+Q	2	make a wish
+Q	2	many happy returns
+Q	2	many romance
+Q	2	many thanks
+Q	2	may the fourth
+Q	2	me and you forever
+Q	2	me hungry
+Q	2	me right now
+Q	2	me rn
+Q	2	metro
+Q	2	mew
+Q	2	milk tea
+Q	2	milk tea bubble tea
+Q	2	missing u
+Q	2	mm mm
+Q	2	muah ha ha
+Q	2	my fault
+Q	2	my favorite
+Q	2	my mistake
+Q	2	myself as well
+Q	2	nice pic
+Q	2	nice to meet you
+Q	2	no duh
+Q	2	no gas
+Q	2	no offense
+Q	2	no pressure
+Q	2	no reply
+Q	2	no response
+Q	2	not bad you
+Q	2	not crying
+Q	2	oh dang
+Q	2	oh hai
+Q	2	oh hi there
+Q	2	oh its you
+Q	2	oh my god hi
+Q	2	oh no you dint
+Q	2	okay thank you
+Q	2	okay thanks
+Q	2	om nom nom
+Q	2	omg hi
+Q	2	on holiday
+Q	2	on vacation
+Q	2	one hundred dollar bills
+Q	2	ooh pretty
+Q	2	pew pew pew
+Q	2	piece of cake
+Q	2	please and thanks
+Q	2	please reply
+Q	2	please respond
+Q	2	pls pls pls
+Q	2	poor me
+Q	2	r u ok
+Q	2	r u serious
+Q	2	respond to me
+Q	2	responsible
+Q	2	rest up
+Q	2	restroom
+Q	2	roll safe
+Q	2	sad birthday
+Q	2	safe flight
+Q	2	salam
+Q	2	same to you
+Q	2	say no more
+Q	2	scroll
+Q	2	see no evil
+Q	2	see u soon
+Q	2	see ya later
+Q	2	see ya soon
+Q	2	self care
+Q	2	send pics
+Q	2	shine
+Q	2	sis
+Q	2	so boring
+Q	2	so busy
+Q	2	so crazy
+Q	2	so easy
+Q	2	so happy for you
+Q	2	so heart
+Q	2	so jealous
+Q	2	sorry to hear that
+Q	2	sound good
+Q	2	speak no evil
+Q	2	stay cool
+Q	2	stay in school
+Q	2	staying in bed
+Q	2	still i rise
+Q	2	strong heart
+Q	2	stupid autocorrect
+Q	2	super fun
+Q	2	talk later
+Q	2	talk soon
+Q	2	talk to u later
+Q	2	talk to you soon
+Q	2	talkin to me
+Q	2	teddy hugs
+Q	2	tell me about it
+Q	2	testing
+Q	2	text me back
+Q	2	thanks a bunch
+Q	2	thanks for telling me
+Q	2	that hurt
+Q	2	that is dope
+Q	2	that was fun
+Q	2	this is me right now
+Q	2	this is my life now
+Q	2	this is so us
+Q	2	time to eat
+Q	2	to all a goodnight
+Q	2	to be sure
+Q	2	too blessed
+Q	2	too sexy
+Q	2	tysm
+Q	2	tyvm
+Q	2	u busy
+Q	2	u mad
+Q	2	u my friend
+Q	2	unconditional love
+Q	2	under pressure
+Q	2	ur cute
+Q	2	ur right
+Q	2	very mine
+Q	2	video chat
+Q	2	wake up time
+Q	2	wanna
+Q	2	wanna eat
+Q	2	wanna get lunch
+Q	2	wanna go out
+Q	2	want a coffee
+Q	2	want that
+Q	2	want to
+Q	2	watch a movie
+Q	2	watch me
+Q	2	were done
+Q	2	what a day
+Q	2	what a life
+Q	2	what are you saying
+Q	2	what are you up to
+Q	2	what for lunch
+Q	2	what i want for christmas
+Q	2	what it is
+Q	2	what r u doin
+Q	2	what r u doing
+Q	2	what u doin
+Q	2	what you want
+Q	2	where are we going
+Q	2	where have you been
+Q	2	where should i go
+Q	2	why though
+Q	2	winter holiday
+Q	2	wish me luck
+Q	2	with you
+Q	2	woohoo woo hoo
+Q	2	works for me
+Q	2	wow wow wow
+Q	2	xo
+Q	2	xoxoxo
+Q	2	yay its you
+Q	2	yes dear
+Q	2	you are hired
+Q	2	you are my best friend
+Q	2	you are nice
+Q	2	you busy
+Q	2	you got the job
+Q	2	you look good
+Q	2	you look great
+Q	2	you matter
+Q	2	you only live once
+Q	2	you trust me
+Q	2	yw
+Q	3	angel
+Q	3	anger
+Q	3	annoyed
+Q	3	awesome
+Q	3	balloon
+Q	3	beer
+Q	3	bicep
+Q	3	birthday
+Q	3	blow_kiss
+Q	3	blue_heart
+Q	3	cake
+Q	3	call_me
+Q	3	celebration
+Q	3	clown_smile
+Q	3	coffee
+Q	3	congratulations
+Q	3	cool
+Q	3	couple
+Q	3	crying
+Q	3	dancing
+Q	3	disapproval
+Q	3	displeasure
+Q	3	dizzy
+Q	3	downcast
+Q	3	drink
+Q	3	drool
+Q	3	embarrassed
+Q	3	explosion
+Q	3	eye_roll
+Q	3	fever
+Q	3	fist
+Q	3	fistbump
+Q	3	flower
+Q	3	frown
+Q	3	gift
+Q	3	good_luck
+Q	3	green_heart
+Q	3	grimace
+Q	3	grinning
+Q	3	handshake
+Q	3	hear_no_evil
+Q	3	heart
+Q	3	heart_broken
+Q	3	heart_eyes
+Q	3	hearty_blush
+Q	3	high_five
+Q	3	horns
+Q	3	hug
+Q	3	hurt
+Q	3	kiss
+Q	3	laugh
+Q	3	laughing_crying
+Q	3	lips
+Q	3	moon
+Q	3	nerdy
+Q	3	night
+Q	3	oh_no
+Q	3	okay
+Q	3	open_hands
+Q	3	orange_heart
+Q	3	perfect_score
+Q	3	pleading_face
+Q	3	please
+Q	3	pout
+Q	3	pride
+Q	3	purple_heart
+Q	3	quiet
+Q	3	raised_eyebrow
+Q	3	relieved
+Q	3	rofl
+Q	3	rose
+Q	3	sad_but_relieved
+Q	3	scream
+Q	3	scrunchy
+Q	3	see_no_evil
+Q	3	shrug
+Q	3	shush
+Q	3	sickness
+Q	3	sigh
+Q	3	sleepiness
+Q	3	smile
+Q	3	smiling_blush
+Q	3	smirk
+Q	3	squinting_laugh
+Q	3	star
+Q	3	starstruck
+Q	3	sun
+Q	3	sweaty
+Q	3	teary
+Q	3	thinking
+Q	3	tongue_stick
+Q	3	ugh
+Q	3	upside_down
+Q	3	vomit
+Q	3	waving
+Q	3	whatever
+Q	3	wink
+Q	3	worried
+Q	3	yawn
+Q	3	yellow_heart
+Q	3	yum
+M	0	absolutely	absolutely	absolutely
+M	1	adorable	adorable	adorable
+M	2	agreed	agreed	agreed
+M	3	all good	all good	all good
+M	4	all the best		all the best
+M	5	almost there		almost there
+M	6	alone		alone
+M	7	amazing	amazing	amazing
+M	8	angel		angel
+M	9	angry		angry
+M	10	annoying	annoying	
+M	11	answer me		answer me
+M	12	anything for you		anything for you
+M	13	anyway		anyway
+M	14	apologies	apologies	apologies
+M	15	april fools		april fools
+M	16	are you for real		are you for real
+M	17	are you kidding me		are you kidding me
+M	18	are you ok		are you ok
+M	19	are you okay		are you okay
+M	20	are you sure		are you sure
+M	21	are you there	are you there	are you there
+M	22	argh		argh
+M	23	asleep		asleep
+M	25	autocorrect		autocorrect
+M	26	aw		aw
+M	27	aw shucks	aw shucks	
+M	28	awake		awake
+M	29	awesome	awesome	awesome
+M	30	awkward		awkward
+M	31	aww	aww	aww
+M	32	aww cute		aww cute
+M	33	aww thanks		aww thanks
+M	34	back at ya		back at ya
+M	35	back away		back away
+M	36	back soon		back soon
+M	37	back to school		back to school
+M	38	bad		bad
+M	39	bath		bath
+M	41	be careful		be careful
+M	42	be good		be good
+M	43	be happy		be happy
+M	44	be quiet		be quiet
+M	45	be safe	be safe	
+M	46	be there soon		be there soon
+M	47	beautiful	beautiful	beautiful
+M	48	bed time	bed time	bed time
+M	49	bedtime	bedtime	bedtime
+M	50	beer		beer
+M	51	best day of my life		best day of my life
+M	52	best friend		best friend
+M	53	best friend forever		best friend forever
+M	54	best friends		best friends
+M	56	bestie		bestie
+M	57	besties		besties
+M	58	bff		bff
+M	59	bi		bi
+M	60	big hugs		big hugs
+M	61	big time		big time
+M	62	birthday	birthday	birthday
+M	63	bite me		bite me
+M	64	blah	blah	
+M	65	blah blah blah		blah blah blah
+M	66	bless		bless
+M	67	bless you		bless you
+M	68	blessed		blessed
+M	69	blushing		blushing
+M	70	bon voyage		bon voyage
+M	71	boo		boo
+M	72	bored	bored	bored
+M	73	boring	boring	boring
+M	74	boss		boss
+M	75	bravo		bravo
+M	76	brb		brb
+M	77	break time		break time
+M	78	break up		break up
+M	79	breakfast	breakfast	breakfast
+M	80	bro		bro
+M	81	bruh		bruh
+M	82	brush your teeth		brush your teeth
+M	83	brushing teeth		brushing teeth
+M	84	bueno		bueno
+M	85	bummer	bummer	bummer
+M	86	busy	busy	
+M	87	busy week		busy week
+M	88	but why	but why	but why
+M	89	butt		butt
+M	90	bye	bye	bye
+M	91	bye felicia		bye felicia
+M	92	c u		c u
+M	93	c ya		c ya
+M	94	cake		cake
+M	95	call me	call me	call me
+M	96	calm down	calm down	calm down
+M	97	can we talk		can we talk
+M	98	can you not		can you not
+M	99	can you talk		can you talk
+M	100	candy		candy
+M	101	cannot deal		cannot deal
+M	102	cant		cant
+M	103	cant even		cant even
+M	104	cant fall asleep		cant fall asleep
+M	105	cant sleep		cant sleep
+M	106	cant stop		cant stop
+M	107	cant wait	cant wait	
+M	108	cant wait to see you		cant wait to see you
+M	109	check it out		check it out
+M	110	cheer up		cheer up
+M	111	cheers	cheers	cheers
+M	112	chill out		chill out
+M	113	chilling		chilling
+M	114	chilling out		chilling out
+M	115	chilly		chilly
+M	116	chocolate		chocolate
+M	117	christmas		christmas
+M	118	clap		clap
+M	119	classic		classic
+M	121	coffee		coffee
+M	122	cold	cold	cold
+M	123	cold today		cold today
+M	124	come on	come on	
+M	125	coming		coming
+M	126	coming up		coming up
+M	127	confused		confused
+M	128	congrats	congrats	congrats
+M	129	congratulations	congratulations	congratulations
+M	130	cookies		cookies
+M	131	cooking		cooking
+M	132	cool	cool	cool
+M	133	cool it		cool it
+M	134	cranky		cranky
+M	135	crap		crap
+M	136	crazy		crazy
+M	137	creep		creep
+M	138	creepy		creepy
+M	139	cringe		cringe
+M	140	cruel		cruel
+M	141	cry		cry
+M	142	cry baby		cry baby
+M	143	crying		crying
+M	144	cuddle		cuddle
+M	145	cuddles		cuddles
+M	146	cupcake		cupcake
+M	147	curious		curious
+M	148	cute	cute	cute
+M	149	cutie		cutie
+M	150	cutie pie		cutie pie
+M	151	cya	cya	cya
+M	152	cya later	cya later	cya later
+M	153	cya soon	cya soon	cya soon
+M	154	cya there		cya there
+M	155	dab		dab
+M	156	dad		dad
+M	157	damn		damn
+M	158	damn you		damn you
+M	159	dancing		dancing
+M	160	dang	dang	dang
+M	161	darn		darn
+M	162	dead		dead
+M	163	deal with it		deal with it
+M	164	delicious		delicious
+M	165	devil		devil
+M	166	did i do that		did i do that
+M	167	die		die
+M	168	dinner		dinner
+M	169	dinner time		dinner time
+M	170	disaster		disaster
+M	171	disgusting		disgusting
+M	172	ditto	ditto	ditto
+M	173	do it	do it	do it
+M	174	do u like me		do u like me
+M	175	do you even		do you even
+M	176	do you like me		do you like me
+M	177	do you love me		do you love me
+M	178	do you miss me		do you miss me
+M	179	do you need to talk		do you need to talk
+M	180	do you still love me		do you still love me
+M	181	done	done	done
+M	182	donkey		donkey
+M	183	dope		dope
+M	184	dork		dork
+M	185	dream		dream
+M	186	dreams		dreams
+M	187	drink		drink
+M	188	drive safe		drive safe
+M	189	dude	dude	dude
+M	190	duh	duh	duh
+M	191	dumb		dumb
+M	192	dying		dying
+M	193	early bird		early bird
+M	194	early morning		early morning
+M	195	easter		easter
+M	196	eat		eat
+M	197	eat your veggies		eat your veggies
+M	198	eating	eating	eating
+M	199	eek		eek
+M	200	eh	eh	
+M	201	eid		eid
+M	202	eid mubarak		eid mubarak
+M	203	enjoy		enjoy
+M	204	evening		evening
+M	205	exactly	exactly	exactly
+M	206	excellent	excellent	excellent
+M	207	excited	excited	
+M	208	excuse me		excuse me
+M	209	exhausted	exhausted	exhausted
+M	210	fabulous	fabulous	fabulous
+M	211	face palm		face palm
+M	213	fail		fail
+M	214	fair		fair
+M	215	fake		fake
+M	216	fall		fall
+M	217	FALSE		FALSE
+M	218	fantastic	fantastic	fantastic
+M	219	feed me		feed me
+M	220	feel better	feel better	feel better
+M	221	feel good		feel good
+M	222	feels		feels
+M	223	fight		fight
+M	224	finally	finally	
+M	225	fine	fine	fine
+M	226	fingers crossed	fingers crossed	fingers crossed
+M	227	first of all		first of all
+M	228	fist bump		fist bump
+M	229	fo sho	fo sho	fo sho
+M	230	food		food
+M	231	for real	for real	for real
+M	232	for shame		for shame
+M	233	for sure	for sure	for sure
+M	234	forever alone		forever alone
+M	235	forget it		forget it
+M	236	forgive me		forgive me
+M	237	fourth of july		fourth of july
+M	238	freaked out		freaked out
+M	239	freaking out		freaking out
+M	240	freezing		freezing
+M	241	friday		friday
+M	242	friend		friend
+M	243	friendship		friendship
+M	244	fuck		fuck
+M	245	fuck it		fuck it
+M	246	fuck it all		fuck it all
+M	247	fuck my life		fuck my life
+M	248	fun	fun	fun
+M	249	fun times		fun times
+M	251	fyi		fyi
+M	252	game		game
+M	253	gasp		gasp
+M	254	genius		genius
+M	255	get it	get it	get it
+M	257	get lost		get lost
+M	258	get up		get up
+M	259	get well soon	get well soon	get well soon
+M	260	getting sick		getting sick
+M	261	giggle		giggle
+M	262	girlfriend		girlfriend
+M	263	give me a call		give me a call
+M	264	glad		glad
+M	265	gnite	gnite	gnite
+M	266	go away		go away
+M	267	go out with me		go out with me
+M	268	go to bed	go to bed	go to bed
+M	269	go to hell		go to hell
+M	270	go to sleep	go to sleep	go to sleep
+M	271	goals		goals
+M	272	going to sleep		going to sleep
+M	273	good		good
+M	274	good afternoon	good afternoon	good afternoon
+M	275	good at things and stuff		good at things and stuff
+M	276	good bye	good bye	good bye
+M	277	good day		good day
+M	278	good day at work		good day at work
+M	279	good evening	good evening	good evening
+M	280	good for you	good for you	good for you
+M	281	good idea		good idea
+M	282	good job	good job	good job
+M	283	good luck	good luck	good luck
+M	284	good morning	good morning	good morning
+M	285	good morning kisses		good morning kisses
+M	286	good night	good night	good night
+M	287	good night kiss		good night kiss
+M	288	good one	good one	good one
+M	289	good plan		good plan
+M	290	good point		good point
+M	291	good sleep		good sleep
+M	292	good times		good times
+M	293	good to see you		good to see you
+M	294	good try		good try
+M	295	good week		good week
+M	296	goodbye	goodbye	goodbye
+M	297	goodnight	goodnight	goodnight
+M	298	goodnight kisses		goodnight kisses
+M	299	gorgeous	gorgeous	gorgeous
+M	300	got it	got it	got it
+M	301	gotcha	gotcha	gotcha
+M	302	gotta go		gotta go
+M	303	great	great	great
+M	304	great idea		great idea
+M	305	great job	great job	
+M	306	groom		groom
+M	308	grr		grr
+M	309	grrr		grrr
+M	310	grumpy		grumpy
+M	311	gtfo		gtfo
+M	313	ha	ha	ha
+M	314	ha ha	ha ha	ha ha
+M	315	ha ha ha		ha ha ha
+M	316	haha	haha	haha
+M	317	hahaha	hahaha	hahaha
+M	318	hahahaha	hahahaha	hahahaha
+M	319	hahahahaha	hahahahaha	hahahahaha
+M	320	hai	hai	hai
+M	321	hallelujah		hallelujah
+M	322	handsome		handsome
+M	323	hang		hang
+M	324	hang in there		hang in there
+M	325	hangouts		hangouts
+M	326	hangover		hangover
+M	327	hangry	hangry	hangry
+M	328	happiness		happiness
+M	329	happy		happy
+M	330	happy anniversary	happy anniversary	happy anniversary
+M	331	happy april fools		happy april fools
+M	332	happy bday	happy bday	happy bday
+M	333	happy belated birthday	happy belated birthday	happy belated birthday
+M	334	happy birthday	happy birthday	happy birthday
+M	335	happy dance		happy dance
+M	336	happy day		happy day
+M	337	happy fathers day		happy fathers day
+M	338	happy for you		happy for you
+M	339	happy fourth of july		happy fourth of july
+M	340	happy friday	happy friday	happy friday
+M	341	happy halloween		happy halloween
+M	342	happy holidays		happy holidays
+M	343	happy independence day		happy independence day
+M	344	happy monday	happy monday	happy monday
+M	345	happy mothers day		happy mothers day
+M	346	happy new year		happy new year
+M	347	happy saturday	happy saturday	happy saturday
+M	348	happy sunday	happy sunday	happy sunday
+M	349	happy tears		happy tears
+M	350	happy thursday	happy thursday	happy thursday
+M	351	hat		hat
+M	352	hate		hate
+M	353	hate you		hate you
+M	354	haters gonna hate		haters gonna hate
+M	355	have a good day	have a good day	have a good day
+M	356	have a good morning	have a good morning	have a good morning
+M	357	have a good sleep		have a good sleep
+M	358	have a good time		have a good time
+M	359	have a good weekend		have a good weekend
+M	360	have a great day	have a great day	have a great day
+M	361	have a great time		have a great time
+M	362	have a nice day	have a nice day	have a nice day
+M	363	have a nice trip		have a nice trip
+M	364	have fun		have fun
+M	365	having fun		having fun
+M	366	hay		hay
+M	367	hbd	hbd	hbd
+M	368	he he he		he he he
+M	369	headache	headache	headache
+M	370	hear		hear
+M	371	heart		heart
+M	372	heaven		heaven
+M	373	hee hee		hee hee
+M	374	hee hee hee		hee hee hee
+M	375	heh		heh
+M	376	hehe	hehe	
+M	377	hehehe	hehehe	hehehe
+M	378	hell yeah		hell yeah
+M	379	hello	hello	hello
+M	380	hello friend		hello friend
+M	381	hello honey		hello honey
+M	382	help	help	
+M	383	help me		help me
+M	384	here for you		here for you
+M	385	here i am		here i am
+M	386	hey	hey	hey
+M	387	hey all		hey all
+M	388	hey babe		hey babe
+M	389	hey baby		hey baby
+M	390	hey boo		hey boo
+M	391	hey buddy	hey buddy	hey buddy
+M	392	hey buddy hows it going		hey buddy hows it going
+M	393	hey girl	hey girl	hey girl
+M	394	hey girl hey		hey girl hey
+M	395	hey girlfriend		hey girlfriend
+M	396	hey gurl		hey gurl
+M	397	hey handsome		hey handsome
+M	398	hey hey hey	hey hey hey	hey hey hey
+M	399	hey honey		hey honey
+M	400	hey how you been		hey how you been
+M	401	hey now		hey now
+M	402	hey sweetie		hey sweetie
+M	403	hey there		hey there
+M	404	hey you	hey you	hey you
+M	405	heya		heya
+M	406	hi	hi	hi
+M	407	hi cutie		hi cutie
+M	408	hi handsome		hi handsome
+M	409	hi honey		hi honey
+M	410	hi mofo		hi mofo
+M	411	hi sweetie		hi sweetie
+M	412	hi there		hi there
+M	413	hi you		hi you
+M	414	hilarious		hilarious
+M	415	hip hip hurray		hip hip hurray
+M	416	hired		hired
+M	417	hitch a ride		hitch a ride
+M	418	hiya		hiya
+M	419	hmm	hmm	hmm
+M	420	hmmm	hmmm	hmmm
+M	421	ho ho ho		ho ho ho
+M	422	hola	hola	hola
+M	423	holla		holla
+M	424	home	home	
+M	425	homework		homework
+M	426	homies		homies
+M	427	honey		honey
+M	428	hope	hope	hope
+M	429	hope so	hope so	hope so
+M	430	hot		hot
+M	431	how are you	how are you	how are you
+M	432	how are you feeling		how are you feeling
+M	433	how come		how come
+M	434	how dare you		how dare you
+M	435	how it do		how it do
+M	436	how life is		how life is
+M	437	how r u	how r u	how r u
+M	438	how rude		how rude
+M	439	how u doin		how u doin
+M	440	how was your day		how was your day
+M	441	how was your week		how was your week
+M	442	how you		how you
+M	443	how you been		how you been
+M	444	how you doin		how you doin
+M	445	how you doing	how you doing	how you doing
+M	446	how you feeling		how you feeling
+M	447	howdy	howdy	howdy
+M	448	hows it going		hows it going
+M	449	hows your day		hows your day
+M	450	hru		hru
+M	451	hug	hug	hug
+M	452	hugs	hugs	hugs
+M	453	hugs and kisses	hugs and kisses	hugs and kisses
+M	454	huh	huh	huh
+M	455	hump day		hump day
+M	456	hungover		hungover
+M	457	hungry	hungry	hungry
+M	458	hurray	hurray	hurray
+M	459	hurry	hurry	hurry
+M	460	hurry up		hurry up
+M	461	hurt		hurt
+M	462	i adore you		i adore you
+M	463	i agree	i agree	i agree
+M	464	i am here		i am here
+M	465	i appreciate you		i appreciate you
+M	466	i believe in you		i believe in you
+M	467	i c u		i c u
+M	468	i can do this		i can do this
+M	469	i cant	i cant	i cant
+M	470	i cant believe it		i cant believe it
+M	471	i did it		i did it
+M	472	i did that		i did that
+M	473	i do not know		i do not know
+M	474	i dunno	i dunno	
+M	475	i feel you		i feel you
+M	476	i forgive you		i forgive you
+M	477	i give up		i give up
+M	478	i got this		i got this
+M	479	i got u		i got u
+M	480	i got you	i got you	i got you
+M	481	i got your back		i got your back
+M	482	i guess	i guess	i guess
+M	483	i guess ill die		i guess ill die
+M	484	i guess so		i guess so
+M	485	i hate it		i hate it
+M	486	i hate myself		i hate myself
+M	487	i hate school		i hate school
+M	488	i hate you		i hate you
+M	490	i have an idea		i have an idea
+M	491	i have no idea		i have no idea
+M	492	i have to poo		i have to poo
+M	493	i hear ya		i hear ya
+M	494	i hear you		i hear you
+M	495	i heart you		i heart you
+M	498	i know	i know	i know
+M	499	i know right		i know right
+M	500	i know that feel		i know that feel
+M	501	i like		i like
+M	502	i like it		i like it
+M	503	i like you		i like you
+M	504	i love it	i love it	i love it
+M	505	i love u	i love u	i love u
+M	506	i love ya	i love ya	i love ya
+M	507	i love you	i love you	i love you
+M	508	i love you dad		i love you dad
+M	509	i love you guys		i love you guys
+M	510	i love you mom		i love you mom
+M	511	i love you more	i love you more	i love you more
+M	512	i love you so much	i love you so much	i love you so much
+M	513	i love you this much		i love you this much
+M	514	i love you too	i love you too	i love you too
+M	515	i luv u	i luv u	i luv u
+M	516	i luv you	i luv you	i luv you
+M	517	i messed up		i messed up
+M	518	i miss u		i miss u
+M	519	i need a hug		i need a hug
+M	520	i need a nap		i need a nap
+M	521	i need to talk		i need to talk
+M	522	i see	i see	i see
+M	523	i see how it is		i see how it is
+M	524	i see you	i see you	i see you
+M	525	i still love you		i still love you
+M	526	i swear		i swear
+M	527	i think so		i think so
+M	528	i want it		i want it
+M	529	i want that		i want that
+M	530	i want you		i want you
+M	531	i was wrong		i was wrong
+M	532	i will		i will
+M	533	i win		i win
+M	534	ice cream		ice cream
+M	535	idgaf		idgaf
+M	536	idiot		idiot
+M	537	idk	idk	idk
+M	538	if you could		if you could
+M	539	if you say so		if you say so
+M	540	ikr		ikr
+M	541	ill be there		ill be there
+M	542	ill do it		ill do it
+M	543	ill try		ill try
+M	544	ilu		ilu
+M	545	ily		ily
+M	549	im busy	im busy	im busy
+M	551	im coming		im coming
+M	552	im confused		im confused
+M	553	im cry	im cry	im cry
+M	554	im crying	im crying	im crying
+M	555	im dead		im dead
+M	557	im fine	im fine	im fine
+M	558	im good	im good	im good
+M	559	im here	im here	im here
+M	560	im here now		im here now
+M	561	im home	im home	
+M	562	im in	im in	
+M	563	im jealous	im jealous	
+M	564	im like		im like
+M	565	im lost		im lost
+M	566	im not mad		im not mad
+M	567	im not okay		im not okay
+M	568	im ok		im ok
+M	569	im on it		im on it
+M	570	im on your side		im on your side
+M	571	im out	im out	
+M	573	im right		im right
+M	574	im sad		im sad
+M	576	im sick		im sick
+M	577	im so tired		im so tired
+M	578	im sorry	im sorry	im sorry
+M	579	im sure		im sure
+M	580	im the worst person im very sorry		im the worst person im very sorry
+M	581	im tired	im tired	im tired
+M	582	im up		im up
+M	584	im very sorry	im very sorry	im very sorry
+M	585	im waiting	im waiting	im waiting
+M	587	im with you		im with you
+M	589	important information		important information
+M	590	impressive		impressive
+M	591	in a hole		in a hole
+M	592	in bed		in bed
+M	593	in love		in love
+M	594	in pain		in pain
+M	596	indeed	indeed	indeed
+M	597	insomnia		insomnia
+M	598	interesting	interesting	
+M	599	is it friday yet		is it friday yet
+M	600	is that so		is that so
+M	601	is this thing on		is this thing on
+M	602	it be like that sometimes		it be like that sometimes
+M	603	it happens		it happens
+M	604	it was fun		it was fun
+M	605	its all good		its all good
+M	606	its cold	its cold	its cold
+M	607	its fine	its fine	its fine
+M	608	its friday	its friday	its friday
+M	609	its me		its me
+M	610	its my birthday		its my birthday
+M	611	its nothing		its nothing
+M	612	its ok	its ok	its ok
+M	613	its raining		its raining
+M	614	its the weekend		its the weekend
+M	615	its you		its you
+M	616	its your birthday		its your birthday
+M	617	jealous	jealous	
+M	618	jello		jello
+M	619	jelly		jelly
+M	620	jerk		jerk
+M	621	jk		jk
+M	622	joke		joke
+M	623	jokes		jokes
+M	624	joking		joking
+M	625	joy		joy
+M	626	just kidding	just kidding	just kidding
+M	627	just landed		just landed
+M	628	just saying	just saying	
+M	629	k	k	k
+M	630	k love you bye		k love you bye
+M	631	k luv u bye		k luv u bye
+M	632	k thanks		k thanks
+M	633	k thx		k thx
+M	634	keep going		keep going
+M	635	keep me posted		keep me posted
+M	636	kidding		kidding
+M	637	kill		kill
+M	638	kiss	kiss	kiss
+M	639	kiss me		kiss me
+M	640	kisses	kisses	kisses
+M	641	kissing	kissing	kissing
+M	642	kitties		kitties
+M	643	knock knock		knock knock
+M	644	lame		lame
+M	645	late		late
+M	646	laters		laters
+M	647	laugh		laugh
+M	648	laugh my ass off		laugh my ass off
+M	649	laugh out loud		laugh out loud
+M	650	laughing		laughing
+M	651	leaf		leaf
+M	652	leave me alone		leave me alone
+M	653	leaving		leaving
+M	654	leaving now		leaving now
+M	655	lets do it	lets do it	lets do it
+M	656	lets hang out		lets hang out
+M	657	lets party		lets party
+M	658	lets talk		lets talk
+M	659	liar		liar
+M	660	lies		lies
+M	661	listening to music		listening to music
+M	662	literally		literally
+M	663	literally dying		literally dying
+M	664	lmao	lmao	lmao
+M	665	lmfao	lmfao	lmfao
+M	666	lol	lol	lol
+M	667	lol what		lol what
+M	668	lolz	lolz	lolz
+M	669	lonely		lonely
+M	670	look at me		look at me
+M	671	look at this		look at this
+M	672	looking		looking
+M	673	looking good	looking good	looking good
+M	674	looks good		looks good
+M	675	loser		loser
+M	676	lost	lost	
+M	677	love	love	love
+M	678	love it	love it	love it
+M	679	love u	love u	love u
+M	680	love urself		love urself
+M	681	love ya	love ya	love ya
+M	682	love you	love you	love you
+M	683	love you a lot		love you a lot
+M	684	love you dad		love you dad
+M	685	love you guys		love you guys
+M	686	love you lots		love you lots
+M	687	love you so much	love you so much	love you so much
+M	688	love you the most		love you the most
+M	689	love you tons		love you tons
+M	690	love you too	love you too	love you too
+M	691	lovely		lovely
+M	692	luck		luck
+M	693	lucky		lucky
+M	694	lunch	lunch	lunch
+M	695	lunch time		lunch time
+M	696	lunchtime		lunchtime
+M	697	luv it	luv it	luv it
+M	698	luv u	luv u	luv u
+M	699	luv u dad		luv u dad
+M	700	luv ya	luv ya	luv ya
+M	701	luv you	luv you	luv you
+M	702	mad		mad
+M	703	magic		magic
+M	704	make a wish		make a wish
+M	705	makes sense		makes sense
+M	706	many happy returns		many happy returns
+M	707	many romance		many romance
+M	708	many thanks	many thanks	many thanks
+M	709	marriage		marriage
+M	710	marry me		marry me
+M	711	math		math
+M	712	may the fourth		may the fourth
+M	713	maybe	maybe	maybe
+M	714	me and you forever		me and you forever
+M	715	me me me		me me me
+M	716	me right now		me right now
+M	717	me rn		me rn
+M	718	me too	me too	me too
+M	719	mean		mean
+M	720	meh	meh	
+M	721	meow	meow	meow
+M	722	merry christmas		merry christmas
+M	723	metro		metro
+M	724	mew		mew
+M	725	mhm	mhm	mhm
+M	726	mhmm		mhmm
+M	727	miss u	miss u	miss u
+M	728	miss ya	miss ya	miss ya
+M	729	miss you	miss you	miss you
+M	730	miss you already		miss you already
+M	731	miss you so much	miss you so much	miss you so much
+M	732	miss you too	miss you too	miss you too
+M	733	miss your face		miss your face
+M	734	missing u	missing u	missing u
+M	735	missing you	missing you	missing you
+M	736	mission accomplished		mission accomplished
+M	737	mission impossible		mission impossible
+M	738	mistake		mistake
+M	739	mm mm		mm mm
+M	740	mom		mom
+M	741	monday		monday
+M	742	mondays		mondays
+M	743	mood		mood
+M	744	morning		morning
+M	745	morning kisses		morning kisses
+M	746	movie		movie
+M	747	muah	muah	muah
+M	748	muah ha ha		muah ha ha
+M	749	much love		much love
+M	750	muscles		muscles
+M	751	mwah	mwah	mwah
+M	752	my bad	my bad	my bad
+M	753	my birthday		my birthday
+M	754	my fault		my fault
+M	755	my favorite		my favorite
+M	756	my heart		my heart
+M	757	my hero		my hero
+M	758	my mistake		my mistake
+M	759	my pleasure		my pleasure
+M	760	myself as well		myself as well
+M	761	nachos		nachos
+M	762	nah	nah	nah
+M	763	nailed it		nailed it
+M	764	naked		naked
+M	765	nap	nap	nap
+M	768	naughty		naughty
+M	769	naw		naw
+M	770	neat		neat
+M	771	need coffee		need coffee
+M	772	nerd		nerd
+M	773	nervous		nervous
+M	774	never	never	never
+M	775	never mind		never mind
+M	776	nice	nice	nice
+M	777	nice job		nice job
+M	778	nice one		nice one
+M	779	nice pic		nice pic
+M	780	nice to meet you		nice to meet you
+M	781	nice try		nice try
+M	782	night	night	night
+M	783	night night	night night	night night
+M	784	nighty night		nighty night
+M	785	nite	nite	nite
+M	786	no	no	no
+M	787	no bueno		no bueno
+M	788	no duh		no duh
+M	789	no gas		no gas
+M	790	no good		no good
+M	791	no idea	no idea	
+M	792	no money		no money
+M	793	no offense		no offense
+M	794	no pressure		no pressure
+M	795	no prob		no prob
+M	796	no problem	no problem	no problem
+M	797	no reply		no reply
+M	798	no response		no response
+M	799	no thank you		no thank you
+M	800	no thanks	no thanks	no thanks
+M	801	no time		no time
+M	802	no way	no way	no way
+M	803	no worries	no worries	no worries
+M	804	nom		nom
+M	805	nom nom		nom nom
+M	806	nope	nope	nope
+M	807	not again		not again
+M	808	not bad		not bad
+M	809	not bad you		not bad you
+M	810	not cool		not cool
+M	811	not crying		not crying
+M	812	not funny	not funny	not funny
+M	813	not good		not good
+M	814	not sure		not sure
+M	815	not today		not today
+M	816	nothing	nothing	nothing
+M	817	np	np	np
+M	818	of course	of course	of course
+M	819	oh	oh	oh
+M	820	oh boy	oh boy	oh boy
+M	821	oh dang		oh dang
+M	822	oh dear		oh dear
+M	823	oh hai	oh hai	oh hai
+M	824	oh hi		oh hi
+M	825	oh hi there		oh hi there
+M	826	oh its you		oh its you
+M	827	oh my god	oh my god	oh my god
+M	828	oh my god hi		oh my god hi
+M	829	oh no	oh no	oh no
+M	830	oh no you dint		oh no you dint
+M	831	oh really	oh really	oh really
+M	832	oh snap		oh snap
+M	833	oh well	oh well	oh well
+M	834	oh yeah	oh yeah	oh yeah
+M	835	ok	ok	ok
+M	836	okay	okay	okay
+M	837	okay thank you		okay thank you
+M	838	okay thanks		okay thanks
+M	839	okie dokie	okie dokie	okie dokie
+M	840	om nom nom		om nom nom
+M	841	omfg	omfg	omfg
+M	842	omg	omg	omg
+M	843	omg hi		omg hi
+M	844	omg yes		omg yes
+M	845	omw		omw
+M	846	on my way	on my way	on my way
+M	847	oof	oof	
+M	848	ooh	ooh	ooh
+M	849	ooh pretty		ooh pretty
+M	850	oops	oops	oops
+M	851	ouch	ouch	ouch
+M	852	pancakes		pancakes
+M	853	party		party
+M	854	party time		party time
+M	855	pay attention to me		pay attention to me
+M	856	peace		peace
+M	858	perfect	perfect	perfect
+M	859	pew pew pew		pew pew pew
+M	860	phew	phew	phew
+M	861	picture		picture
+M	862	pie		pie
+M	863	piggy		piggy
+M	864	please	please	please
+M	865	please and thanks		please and thanks
+M	866	please please please	please please please	please please please
+M	867	please reply		please reply
+M	868	please respond		please respond
+M	869	pls pls pls		pls pls pls
+M	870	poop		poop
+M	871	pooping		pooping
+M	872	poor me		poor me
+M	873	poor thing		poor thing
+M	874	poor you		poor you
+M	875	praise the lord		praise the lord
+M	876	pray		pray
+M	877	pray for me		pray for me
+M	878	pretty		pretty
+M	879	pretty please	pretty please	pretty please
+M	880	proud		proud
+M	881	proud of you	proud of you	proud of you
+M	882	purple		purple
+M	883	queen		queen
+M	884	r u ok		r u ok
+M	885	r u serious		r u serious
+M	886	rage		rage
+M	887	ready	ready	
+M	888	really	really	
+M	889	relax	relax	relax
+M	890	relaxing	relaxing	relaxing
+M	891	respond to me		respond to me
+M	892	responsible		responsible
+M	893	rest up		rest up
+M	894	restroom		restroom
+M	895	ridiculous	ridiculous	ridiculous
+M	896	right	right	right
+M	897	right on	right on	
+M	898	rise and shine		rise and shine
+M	899	rofl		rofl
+M	900	roger that		roger that
+M	901	rude		rude
+M	902	running late	running late	
+M	903	sad		sad
+M	904	sadness		sadness
+M	905	safe flight		safe flight
+M	906	safe travels		safe travels
+M	907	salad		salad
+M	908	salam		salam
+M	909	same	same	
+M	910	same to you		same to you
+M	911	santa		santa
+M	912	sarcasm		sarcasm
+M	913	saturday	saturday	
+M	914	savage		savage
+M	915	say no more		say no more
+M	916	say what		say what
+M	917	scared	scared	
+M	918	school		school
+M	920	science		science
+M	921	scroll		scroll
+M	922	see no evil		see no evil
+M	923	see u soon		see u soon
+M	924	see ya	see ya	see ya
+M	925	see ya later		see ya later
+M	926	see ya soon		see ya soon
+M	927	see you	see you	see you
+M	928	see you later		see you later
+M	929	see you soon	see you soon	see you soon
+M	930	see you there		see you there
+M	931	self care		self care
+M	932	send pics		send pics
+M	933	seriously	seriously	seriously
+M	934	sexy		sexy
+M	935	shame		shame
+M	936	sheesh		sheesh
+M	937	shh		shh
+M	938	shine		shine
+M	939	shopping		shopping
+M	940	shower		shower
+M	942	shut up		shut up
+M	943	shut up and take my money		shut up and take my money
+M	944	sick		sick
+M	945	sigh	sigh	sigh
+M	946	silly	silly	
+M	947	sis		sis
+M	948	sleep	sleep	sleep
+M	949	sleep tight	sleep tight	sleep tight
+M	950	sleep time		sleep time
+M	951	sleep well	sleep well	sleep well
+M	952	sleeping	sleeping	sleeping
+M	953	sleepy		sleepy
+M	954	smart		smart
+M	955	smash		smash
+M	956	smh	smh	
+M	957	smile		smile
+M	958	smooch	smooch	smooch
+M	959	smooches		smooches
+M	960	sniff		sniff
+M	961	so bored	so bored	so bored
+M	962	so boring	so boring	so boring
+M	963	so busy	so busy	so busy
+M	964	so cute	so cute	so cute
+M	965	so easy		so easy
+M	966	so excited	so excited	so excited
+M	967	so funny		so funny
+M	968	so good	so good	so good
+M	969	so happy	so happy	so happy
+M	970	so happy for you		so happy for you
+M	971	so heart		so heart
+M	972	so hungry	so hungry	so hungry
+M	973	so jealous	so jealous	so jealous
+M	974	so mean		so mean
+M	975	so proud of you	so proud of you	so proud of you
+M	976	so scared	so scared	so scared
+M	977	so tired	so tired	so tired
+M	978	soda		soda
+M	979	soon		soon
+M	980	sore throat		sore throat
+M	981	sorry	sorry	sorry
+M	982	sorry to hear that		sorry to hear that
+M	983	sound good		sound good
+M	984	sounds good	sounds good	sounds good
+M	985	sounds like a plan		sounds like a plan
+M	986	speak no evil		speak no evil
+M	987	spooky		spooky
+M	988	starving		starving
+M	989	stay cool		stay cool
+M	990	stay home		stay home
+M	991	stay safe	stay safe	stay safe
+M	992	stay strong		stay strong
+M	993	stay warm		stay warm
+M	994	staying in bed		staying in bed
+M	995	still i rise		still i rise
+M	996	stop	stop	stop
+M	997	stop ignoring me		stop ignoring me
+M	998	stop it		stop it
+M	999	stop that		stop that
+M	1000	strong		strong
+M	1001	studying		studying
+M	1002	stupid autocorrect		stupid autocorrect
+M	1003	success		success
+M	1004	suck		suck
+M	1005	sucker		sucker
+M	1006	summer		summer
+M	1007	sun		sun
+M	1008	sunday	sunday	
+M	1009	sunrise		sunrise
+M	1010	sunshine		sunshine
+M	1011	super fun		super fun
+M	1012	sure	sure	sure
+M	1013	sure thing		sure thing
+M	1014	sweet	sweet	sweet
+M	1015	sweet dreams	sweet dreams	sweet dreams
+M	1016	sweetheart		sweetheart
+M	1017	sweetie		sweetie
+M	1018	tacos		tacos
+M	1019	take care		take care
+M	1020	take care of yourself		take care of yourself
+M	1021	take your time		take your time
+M	1022	talk		talk
+M	1023	talk later		talk later
+M	1024	talk soon		talk soon
+M	1025	talk to u later		talk to u later
+M	1026	talk to you later		talk to you later
+M	1027	talk to you soon		talk to you soon
+M	1028	talkin to me		talkin to me
+M	1029	te amo		te amo
+M	1030	tea	tea	tea
+M	1031	tea time		tea time
+M	1032	tee hee		tee hee
+M	1033	tell me	tell me	tell me
+M	1034	tell me about it		tell me about it
+M	1035	tell me more		tell me more
+M	1036	testing		testing
+M	1037	text me back		text me back
+M	1038	texting		texting
+M	1039	tgif	tgif	tgif
+M	1040	thank god	thank god	thank god
+M	1041	thank u	thank u	thank u
+M	1042	thank you	thank you	thank you
+M	1043	thank you so much		thank you so much
+M	1044	thank you very much		thank you very much
+M	1045	thanks	thanks	thanks
+M	1046	thanks a bunch		thanks a bunch
+M	1047	thanks for telling me		thanks for telling me
+M	1048	thanks so much		thanks so much
+M	1049	that hurt		that hurt
+M	1050	that is dope		that is dope
+M	1051	that sucks		that sucks
+M	1052	that was close		that was close
+M	1053	that was fun		that was fun
+M	1058	the more you know		the more you know
+M	1059	thinking		thinking
+M	1060	thinking about you	thinking about you	thinking about you
+M	1061	thinking of you	thinking of you	thinking of you
+M	1062	this is me right now		this is me right now
+M	1063	this is my life now		this is my life now
+M	1064	this is so us		this is so us
+M	1065	this sucks		this sucks
+M	1067	thug life		thug life
+M	1068	thumbs up		thumbs up
+M	1069	thx	thx	thx
+M	1071	time to eat		time to eat
+M	1072	time to go		time to go
+M	1073	tired	tired	tired
+M	1074	to all a goodnight		to all a goodnight
+M	1075	to be sure		to be sure
+M	1076	told you so		told you so
+M	1077	too cute		too cute
+M	1078	too sexy		too sexy
+M	1079	TRUE	TRUE	
+M	1080	trust me		trust me
+M	1081	truth	truth	
+M	1082	ttyl		ttyl
+M	1083	tysm	tysm	tysm
+M	1084	tyvm	tyvm	tyvm
+M	1085	u busy		u busy
+M	1086	u mad		u mad
+M	1087	u suck		u suck
+M	1088	u there	u there	u there
+M	1089	ugh	ugh	
+M	1090	uh huh	uh huh	uh huh
+M	1091	uh oh	uh oh	uh oh
+M	1092	umm	umm	umm
+M	1093	unconditional love		unconditional love
+M	1094	under pressure		under pressure
+M	1095	understood		understood
+M	1096	ur cute		ur cute
+M	1097	ur right		ur right
+M	1098	ur welcome		ur welcome
+M	1100	very good		very good
+M	1101	very mine		very mine
+M	1102	victory		victory
+M	1103	video chat		video chat
+M	1104	vomit		vomit
+M	1105	wah		wah
+M	1106	wait what	wait what	
+M	1107	waiting	waiting	waiting
+M	1108	wake up	wake up	wake up
+M	1109	wake up time		wake up time
+M	1110	wakey wakey		wakey wakey
+M	1111	wanna		wanna
+M	1112	wanna eat		wanna eat
+M	1113	wanna get lunch		wanna get lunch
+M	1114	wanna go out		wanna go out
+M	1115	want a coffee		want a coffee
+M	1116	want that		want that
+M	1117	want to		want to
+M	1119	wat	wat	wat
+M	1120	watch a movie		watch a movie
+M	1121	watch me		watch me
+M	1122	watcha doin		watcha doin
+M	1123	watching tv		watching tv
+M	1125	we did it		we did it
+M	1126	we got this		we got this
+M	1130	weekend	weekend	
+M	1131	weird		weird
+M	1132	weirdo		weirdo
+M	1133	welcome	welcome	welcome
+M	1134	welcome back		welcome back
+M	1135	well done		well done
+M	1136	were done		were done
+M	1137	what	what	
+M	1138	what a day		what a day
+M	1140	what a life		what a life
+M	1141	what are you doing	what are you doing	what are you doing
+M	1142	what are you saying		what are you saying
+M	1143	what are you talking about		what are you talking about
+M	1144	what are you up to		what are you up to
+M	1145	what did you say		what did you say
+M	1146	what do you mean		what do you mean
+M	1147	what do you want		what do you want
+M	1148	what for lunch		what for lunch
+M	1149	what happened		what happened
+M	1150	what is happening		what is happening
+M	1151	what it is		what it is
+M	1152	what r u doin		what r u doin
+M	1153	what r u doing		what r u doing
+M	1154	what the	what the	what the
+M	1155	what the fuck		what the fuck
+M	1156	what the heck	what the heck	what the heck
+M	1157	what the hell	what the hell	what the hell
+M	1158	what to do		what to do
+M	1159	what u doin		what u doin
+M	1160	what you doing	what you doing	what you doing
+M	1161	what you want		what you want
+M	1162	whatcha doin		whatcha doin
+M	1163	whatever	whatever	whatever
+M	1164	whatevs		whatevs
+M	1165	where	where	
+M	1166	where are we going		where are we going
+M	1167	where are you	where are you	where are you
+M	1168	where did you go		where did you go
+M	1169	where have you been		where have you been
+M	1170	where should i go		where should i go
+M	1171	where u at		where u at
+M	1172	where you at		where you at
+M	1173	whew	whew	whew
+M	1174	who cares		who cares
+M	1175	who knows	who knows	who knows
+M	1176	who me		who me
+M	1177	whoops	whoops	whoops
+M	1178	why	why	why
+M	1179	why not	why not	why not
+M	1180	why thank you		why thank you
+M	1181	why tho		why tho
+M	1182	why though		why though
+M	1183	wide awake		wide awake
+M	1184	will do		will do
+M	1185	will you marry me		will you marry me
+M	1186	win		win
+M	1187	wink		wink
+M	1188	wink wink		wink wink
+M	1189	wish me luck		wish me luck
+M	1190	wish you were here		wish you were here
+M	1191	with you		with you
+M	1192	woah	woah	
+M	1193	wonderful	wonderful	wonderful
+M	1194	woo		woo
+M	1195	woo hoo		woo hoo
+M	1196	woohoo	woohoo	
+M	1197	woohoo woo hoo		woohoo woo hoo
+M	1198	woops	woops	woops
+M	1199	woot		woot
+M	1200	work		work
+M	1202	working		working
+M	1203	works for me		works for me
+M	1204	wow	wow	wow
+M	1205	wow wow wow	wow wow wow	wow wow wow
+M	1206	wtf		wtf
+M	1207	wut	wut	wut
+M	1208	wyd		wyd
+M	1209	xo		xo
+M	1210	xoxo		xoxo
+M	1211	xoxoxo		xoxoxo
+M	1212	ya		ya
+M	1213	ya right	ya right	ya right
+M	1214	yawn		yawn
+M	1215	yay	yay	yay
+M	1216	yay its you		yay its you
+M	1217	yeah	yeah	yeah
+M	1218	yeah right	yeah right	yeah right
+M	1219	yep	yep	yep
+M	1220	yes	yes	yes
+M	1221	yes dear		yes dear
+M	1222	yes or no		yes or no
+M	1223	yes please	yes please	yes please
+M	1224	yes sir	yes sir	yes sir
+M	1225	yess	yess	yess
+M	1226	yikes	yikes	yikes
+M	1227	yo	yo	yo
+M	1228	you are cute		you are cute
+M	1229	you are hired		you are hired
+M	1230	you are my best friend		you are my best friend
+M	1231	you are nice		you are nice
+M	1232	you are the best	you are the best	you are the best
+M	1233	you are welcome	you are welcome	you are welcome
+M	1234	you busy	you busy	you busy
+M	1235	you can do it	you can do it	you can do it
+M	1236	you crazy	you crazy	you crazy
+M	1237	you da best		you da best
+M	1238	you did it		you did it
+M	1239	you go girl		you go girl
+M	1240	you got it	you got it	you got it
+M	1241	you got the job		you got the job
+M	1242	you got this	you got this	you got this
+M	1243	you had one job		you had one job
+M	1244	you look good		you look good
+M	1245	you look great		you look great
+M	1246	you matter		you matter
+M	1247	you need help		you need help
+M	1248	you ok		you ok
+M	1249	you only live once		you only live once
+M	1250	you right		you right
+M	1251	you rock	you rock	you rock
+M	1252	you smell		you smell
+M	1253	you stink		you stink
+M	1254	you suck		you suck
+M	1255	you sure		you sure
+M	1256	you there	you there	you there
+M	1257	you too	you too	
+M	1258	you trust me		you trust me
+M	1259	you up		you up
+M	1260	you win		you win
+M	1261	you wish		you wish
+M	1263	your right		your right
+M	1264	your welcome		your welcome
+M	1266	yummy		yummy
+M	1267	yup	yup	yup
+M	1268	yw		yw
+M	1269	zzz		zzz
+M	1270	zzzz		zzzz
+R	1	i am	17	neutral
+R	1	sowwy	17	sigh
+R	1	sowwy	17	whatever
+R	1	sowwy	17	heart
+R	1	i miss you	18	i miss you
+R	1	i miss you	19	i miss you
+R	1	whats uuup	17	grinning
+R	1	whats uuup	17	smile
+R	1	yeahhh	17	high_five
+R	1	yeahhh	17	smiling_blush
+R	1	yeahhh	17	laughing_crying
+R	1	mmmmmmm	17	yum
+R	1	mmmmmmm	17	thinking
+R	1	mmmmmmm	17	smirk
+R	1	bird friend	18	bird friend
+R	1	why	17	thinking
+R	1	why	17	oh_no
+R	1	why	17	facepalm
+R	1	hahhaa	17	laughing_crying
+R	1	hahhaa	17	laugh
+R	1	hahhaa	17	rofl
+R	1	hahahahahahahahahaha	17	laughing_crying
+R	1	hahahahahahahahahaha	17	laugh
+R	1	hahahahahahahahahaha	17	rofl
+R	1	awwwwwwwwww	17	hearty_blush
+R	1	awwwwwwwwww	17	heart
+R	1	awwwwwwwwww	17	sigh
+R	1	my bad	18	my bad
+R	1	my bad	19	my bad
+R	1	ughhhhh	17	scrunchy
+R	1	ughhhhh	17	ugh
+R	1	ughhhhh	17	eye_roll
+R	1	heeee	17	laugh
+R	1	heeee	17	grinning
+R	1	heeee	17	smile
+R	1	srry	17	sigh
+R	1	srry	17	whatever
+R	1	srry	17	heart
+R	1	chocolate milk	18	chocolate milk
+R	1	i will always love you	18	i love you
+R	1	i will always love you	19	i love you
+R	1	april	17	neutral
+R	1	on vacation	19	vacation
+R	1	on vacation	18	on vacation
+R	1	haaaaaa	17	laugh
+R	1	haaaaaa	17	grinning
+R	1	haaaaaa	17	smiling_blush
+R	1	byeeeee	17	waving
+R	1	byeeeee	17	smiling_blush
+R	1	byeeeee	17	smile
+R	1	nvm	17	grinning
+R	1	nvm	17	smiling_blush
+R	1	nvm	17	smile
+R	1	loll	17	laughing_crying
+R	1	loll	17	rofl
+R	1	loll	17	squinting_laugh
+R	1	congratulations	17	celebration
+R	1	congratulations	17	congratulations
+R	1	congratulations	17	awesome
+R	1	lmaooooo	17	laughing_crying
+R	1	lmaooooo	17	rofl
+R	1	lmaooooo	17	squinting_laugh
+R	1	hiiiiiiiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiiiiiiiii	17	smiling_blush
+R	1	miss me	18	do you miss me
+R	1	what up	17	neutral
+R	1	crazy about you	18	crazy about you
+R	1	hellloooo	17	waving
+R	1	hellloooo	17	smile
+R	1	hellloooo	17	smiling_blush
+R	1	hahahahahah	17	laughing_crying
+R	1	hahahahahah	17	laugh
+R	1	hahahahahah	17	rofl
+R	1	zzzzzzzzz	17	sleepiness
+R	1	zzzzzzzzz	17	night
+R	1	zzzzzzzzz	17	moon
+R	1	hiiiiiiiiii	17	waving
+R	1	hiiiiiiiiii	17	smile
+R	1	hiiiiiiiiii	17	smiling_blush
+R	1	hiiiiiii	17	waving
+R	1	hiiiiiii	17	smile
+R	1	hiiiiiii	17	smiling_blush
+R	1	i hate the holidays	18	i hate the holidays
+R	1	whyyyy	17	thinking
+R	1	whyyyy	17	oh_no
+R	1	whyyyy	17	facepalm
+R	1	okee	17	okay
+R	1	okee	17	awesome
+R	1	okee	17	smile
+R	1	mmmmmm	17	yum
+R	1	mmmmmm	17	thinking
+R	1	mmmmmm	17	smirk
+R	1	breakfast in bed	18	breakfast in bed
+R	1	coool	17	cool
+R	1	coool	17	awesome
+R	1	coool	17	okay
+R	1	hahahahahahahahahahaha	17	laughing_crying
+R	1	hahahahahahahahahahaha	17	laugh
+R	1	hahahahahahahahahahaha	17	rofl
+R	1	yassssss	17	high_five
+R	1	yassssss	17	awesome
+R	1	yassssss	17	celebration
+R	1	yessssssss	17	high_five
+R	1	yessssssss	17	awesome
+R	1	yessssssss	17	celebration
+R	1	hiiiiiiiii	17	waving
+R	1	hiiiiiiiii	17	smile
+R	1	hiiiiiiiii	17	smiling_blush
+R	1	byeeeeeeeeeee	17	waving
+R	1	byeeeeeeeeeee	17	smiling_blush
+R	1	byeeeeeeeeeee	17	smile
+R	1	oooooh	17	oh_no
+R	1	oooooh	17	facepalm
+R	1	oooooh	17	sigh
+R	1	snoring	18	snoring
+R	1	goodbye forever	18	goodbye forever
+R	1	hahahahahha	17	laughing_crying
+R	1	hahahahahha	17	laugh
+R	1	hahahahahha	17	rofl
+R	1	cat bed	18	cat bed
+R	1	yesssssss	17	high_five
+R	1	yesssssss	17	awesome
+R	1	yesssssss	17	celebration
+R	1	so did i	18	me too
+R	1	so did i	19	me too
+R	1	byeeeeeeeee	17	waving
+R	1	byeeeeeeeee	17	smiling_blush
+R	1	byeeeeeeeee	17	smile
+R	1	soz	17	sigh
+R	1	soz	17	whatever
+R	1	soz	17	heart
+R	1	nooooooooooooooooo	17	oh_no
+R	1	nooooooooooooooooo	17	facepalm
+R	1	nooooooooooooooooo	17	sigh
+R	1	tears	19	tears
+R	1	tears	18	tears
+R	1	whyyyyyy	17	thinking
+R	1	whyyyyyy	17	oh_no
+R	1	whyyyyyy	17	facepalm
+R	1	are you awake	18	are you awake
+R	1	winter holiday	18	winter holiday
+R	1	everyone relax	18	everyone relax
+R	1	helloooooooo	17	waving
+R	1	helloooooooo	17	smile
+R	1	helloooooooo	17	smiling_blush
+R	1	ashley	17	neutral
+R	1	are you sure about that	18	are you sure about that
+R	1	whyyyyy	17	thinking
+R	1	whyyyyy	17	oh_no
+R	1	whyyyyy	17	facepalm
+R	1	i agree	17	perfect_score
+R	1	i agree	17	awesome
+R	1	i agree	17	smiling_blush
+R	1	mao	17	neutral
+R	1	byeee	17	waving
+R	1	byeee	17	smiling_blush
+R	1	byeee	17	smile
+R	1	omgggg	17	oh_no
+R	1	omgggg	17	facepalm
+R	1	omgggg	17	sigh
+R	1	hiiiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiiiii	17	smiling_blush
+R	1	emoji	17	neutral
+R	1	xoxoxoxoxo	17	hearty_blush
+R	1	xoxoxoxoxo	17	heart
+R	1	xoxoxoxoxo	17	heart_eyes
+R	1	helloooooooooo	17	waving
+R	1	helloooooooooo	17	smile
+R	1	helloooooooooo	17	smiling_blush
+R	1	i	17	neutral
+R	1	hahaaa	17	laughing_crying
+R	1	hahaaa	17	laugh
+R	1	hahaaa	17	rofl
+R	1	hot damn	18	hot damn
+R	1	sleeping cat	18	sleeping cat
+R	1	you were	17	neutral
+R	1	oof	17	grimace
+R	1	oof	17	scrunchy
+R	1	oof	17	downcast
+R	1	helllooo	17	waving
+R	1	helllooo	17	smile
+R	1	helllooo	17	smiling_blush
+R	1	i hate my birthday	18	i hate my birthday
+R	1	okk	17	okay
+R	1	okk	17	awesome
+R	1	okk	17	smile
+R	1	hiiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiiii	17	smiling_blush
+R	1	cake slice	18	cake slice
+R	1	too blessed	18	too blessed
+R	1	yay	17	high_five
+R	1	yay	17	awesome
+R	1	yay	17	celebration
+R	1	im hungry	18	hungry
+R	1	im hungry	19	im hungry
+R	1	whyy	17	thinking
+R	1	whyy	17	oh_no
+R	1	whyy	17	facepalm
+R	1	haha	17	laughing_crying
+R	1	haha	17	laugh
+R	1	haha	17	rofl
+R	1	ohhhhhh	17	oh_no
+R	1	ohhhhhh	17	facepalm
+R	1	ohhhhhh	17	sigh
+R	1	hmmmmm	17	thinking
+R	1	hmmmmm	17	smirk
+R	1	hmmmmm	17	eye
+R	1	christmas vacation	18	christmas vacation
+R	1	lolololololololololol	17	laughing_crying
+R	1	lolololololololololol	17	rofl
+R	1	lolololololololololol	17	squinting_laugh
+R	1	cooking supper	18	cooking supper
+R	1	noooooooooooo	17	oh_no
+R	1	noooooooooooo	17	facepalm
+R	1	noooooooooooo	17	sigh
+R	1	oops	17	grimace
+R	1	oops	17	shush
+R	1	christmas train	18	christmas train
+R	1	Whaats up	17	grinning
+R	1	Whaats up	17	smile
+R	1	thxs	17	smiling_blush
+R	1	thxs	17	awesome
+R	1	thxs	17	heart_eyes
+R	1	hot cocoa	18	hot cocoa
+R	1	everybody relax	18	everybody relax
+R	1	grrrrrrr	17	anger
+R	1	grrrrrrr	17	embarrassed
+R	1	grrrrrrr	17	grimace
+R	1	bear hugs	19	hugs
+R	1	bear hugs	18	bear hugs
+R	1	mmmmmmmmm	17	yum
+R	1	mmmmmmmmm	17	thinking
+R	1	mmmmmmmmm	17	smirk
+R	1	helllooooo	17	waving
+R	1	helllooooo	17	smile
+R	1	helllooooo	17	smiling_blush
+R	1	noooooo	17	oh_no
+R	1	noooooo	17	facepalm
+R	1	noooooo	17	sigh
+R	1	one hundred dollar bills	18	one hundred dollar bills
+R	1	okay	17	okay
+R	1	byeeeeeee	17	waving
+R	1	byeeeeeee	17	smiling_blush
+R	1	byeeeeeee	17	smile
+R	1	i hate it	17	anger
+R	1	i hate it	17	crying
+R	1	i hate it	17	annoyed
+R	1	okkkkkk	17	okay
+R	1	okkkkkk	17	awesome
+R	1	okkkkkk	17	smile
+R	1	cuteness	18	cuteness
+R	1	hiiiiii	17	waving
+R	1	hiiiiii	17	smile
+R	1	hiiiiii	17	smiling_blush
+R	1	yaaaaaaay	17	high_five
+R	1	yaaaaaaay	17	awesome
+R	1	yaaaaaaay	17	celebration
+R	1	lmaoooo	17	laughing_crying
+R	1	lmaoooo	17	rofl
+R	1	lmaoooo	17	squinting_laugh
+R	1	ohhhhhhhhh	17	oh_no
+R	1	ohhhhhhhhh	17	facepalm
+R	1	ohhhhhhhhh	17	sigh
+R	1	he has	17	neutral
+R	1	byee	17	waving
+R	1	byee	17	smiling_blush
+R	1	byee	17	smile
+R	1	hahahahahahahahahahahahaha	17	laughing_crying
+R	1	hahahahahahahahahahahahaha	17	laugh
+R	1	hahahahahahahahahahahahaha	17	rofl
+R	1	sad birthday	18	sad birthday
+R	1	wowww	17	oh_no
+R	1	wowww	17	facepalm
+R	1	wowww	17	heart_eyes
+R	1	grrr	17	anger
+R	1	grrr	17	embarrassed
+R	1	grrr	17	grimace
+R	1	milk tea bubble tea	18	milk tea bubble tea
+R	1	yessssss	17	high_five
+R	1	yessssss	17	awesome
+R	1	yessssss	17	celebration
+R	1	gm	17	sun
+R	1	gm	17	blow_kiss
+R	1	gm	18	good morning
+R	1	gm	19	good morning
+R	1	ooooh	17	oh_no
+R	1	ooooh	17	facepalm
+R	1	ooooh	17	sigh
+R	1	cake slam	18	cake slam
+R	1	darling	17	heart
+R	1	darling	17	kiss
+R	1	darling	17	lips
+R	1	heeheehee	17	laugh
+R	1	heeheehee	17	grinning
+R	1	heeheehee	17	smile
+R	1	byeeeeeeeeeeeee	17	waving
+R	1	byeeeeeeeeeeeee	17	smiling_blush
+R	1	byeeeeeeeeeeeee	17	smile
+R	1	okies	17	okay
+R	1	okies	17	awesome
+R	1	okies	17	smile
+R	1	brushing teeth with cat	18	brushing teeth with cat
+R	1	heyyyyy	17	waving
+R	1	heyyyyy	17	smile
+R	1	heyyyyy	17	smiling_blush
+R	1	hi	17	waving
+R	1	hi	17	smiling_blush
+R	1	byeeeeeeeeeeee	17	waving
+R	1	byeeeeeeeeeeee	17	smiling_blush
+R	1	byeeeeeeeeeeee	17	smile
+R	1	heyyyyyy	17	waving
+R	1	heyyyyyy	17	smile
+R	1	heyyyyyy	17	smiling_blush
+R	1	hii	17	waving
+R	1	hii	17	smile
+R	1	hii	17	smiling_blush
+R	1	okok	17	okay
+R	1	okok	17	awesome
+R	1	okok	17	smile
+R	1	ily	17	heart
+R	1	ily	17	hearty_blush
+R	1	ily	17	blow_kiss
+R	1	yassss	17	high_five
+R	1	yassss	17	awesome
+R	1	yassss	17	celebration
+R	1	vicky	17	neutral
+R	1	yoo	17	horns
+R	1	yoo	17	hug
+R	1	yoo	17	grinning
+R	1	ohhhh	17	oh_no
+R	1	ohhhh	17	facepalm
+R	1	ohhhh	17	sigh
+R	1	belated bday	18	belated bday
+R	1	belated bday	19	happy belated birthday
+R	1	zzzzzz	17	sleepiness
+R	1	zzzzzz	17	night
+R	1	zzzzzz	17	moon
+R	1	byeeeeeeeeeeeeeee	17	waving
+R	1	byeeeeeeeeeeeeeee	17	smiling_blush
+R	1	byeeeeeeeeeeeeeee	17	smile
+R	1	chocolate milkshake	18	chocolate milkshake
+R	1	how are things in your life	18	how are things in your life
+R	1	piece of cake	18	piece of cake
+R	1	thnks	17	smiling_blush
+R	1	thnks	17	awesome
+R	1	thnks	17	heart_eyes
+R	1	hellooooooooooo	17	waving
+R	1	hellooooooooooo	17	smile
+R	1	hellooooooooooo	17	smiling_blush
+R	1	woot	17	oh_no
+R	1	woot	17	facepalm
+R	1	woot	17	heart_eyes
+R	1	woohooo	17	high_five
+R	1	woohooo	17	awesome
+R	1	woohooo	17	celebration
+R	1	evil laugh	18	evil laugh
+R	1	mmm	17	yum
+R	1	mmm	17	thinking
+R	1	mmm	17	smirk
+R	1	carrots	17	neutral
+R	1	jessica	17	neutral
+R	1	plzzzzz	17	please
+R	1	plzzzzz	17	pleading_face
+R	1	plzzzzz	17	crying
+R	1	dance party	18	dance party
+R	1	haaaaa	17	laugh
+R	1	haaaaa	17	grinning
+R	1	haaaaa	17	smiling_blush
+R	1	hahahahha	17	laughing_crying
+R	1	hahahahha	17	laugh
+R	1	hahahahha	17	rofl
+R	1	hahha	17	laughing_crying
+R	1	hahha	17	laugh
+R	1	hahha	17	rofl
+R	1	pls	17	please
+R	1	pls	17	pleading_face
+R	1	im eating	18	eating
+R	1	im eating	19	im eating
+R	1	drinking water	18	drinking water
+R	1	lolololololol	17	laughing_crying
+R	1	lolololololol	17	rofl
+R	1	lolololololol	17	squinting_laugh
+R	1	hiiiiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiiiiii	17	smiling_blush
+R	1	go crazy	19	crazy
+R	1	go crazy	18	go crazy
+R	1	xo	17	blow_kiss
+R	1	xo	17	heart
+R	1	xo	17	hearty_blush
+R	1	she's	17	neutral
+R	1	yesssssssss	17	high_five
+R	1	yesssssssss	17	awesome
+R	1	yesssssssss	17	celebration
+R	1	hot dog	18	hot dog
+R	1	ohhh	17	oh_no
+R	1	ohhh	17	facepalm
+R	1	ohhh	17	sigh
+R	1	im the best	18	im the best
+R	1	ok be safe	19	be safe
+R	1	ok be safe	18	be safe
+R	1	hahahahahahahah	17	laughing_crying
+R	1	hahahahahahahah	17	laugh
+R	1	hahahahahahahah	17	rofl
+R	1	belated birthday	18	belated birthday
+R	1	belated birthday	19	happy belated birthday
+R	1	everybody chill	18	everybody chill
+R	1	hmmmmmm	17	thinking
+R	1	hmmmmmm	17	smirk
+R	1	hmmmmmm	17	eye
+R	1	bear hug	19	hugs
+R	1	bear hug	18	bear hug
+R	1	thanx	17	smiling_blush
+R	1	thanx	17	awesome
+R	1	thanx	17	heart_eyes
+R	1	awwwwwwww	17	hearty_blush
+R	1	awwwwwwww	17	heart
+R	1	awwwwwwww	17	sigh
+R	1	wooow	17	oh_no
+R	1	wooow	17	facepalm
+R	1	wooow	17	heart_eyes
+R	1	okayyyy	17	okay
+R	1	okayyyy	17	awesome
+R	1	okayyyy	17	smile
+R	1	hahahaa	17	laughing_crying
+R	1	hahahaa	17	laugh
+R	1	hahahaa	17	rofl
+R	1	oooops	17	grimace
+R	1	oooops	17	shush
+R	1	oooops	17	oh_no
+R	1	hahhahaha	17	laughing_crying
+R	1	hahhahaha	17	laugh
+R	1	hahhahaha	17	rofl
+R	1	enjoy the holidays	18	enjoy the holidays
+R	1	congrats	17	celebration
+R	1	congrats	17	congratulations
+R	1	congrats	17	awesome
+R	1	laughing on toilet	18	laughing on toilet
+R	1	have a beautiful day	18	have a good day
+R	1	have a beautiful day	19	have a good day
+R	1	goodnite	17	sleepiness
+R	1	goodnite	17	night
+R	1	goodnite	17	moon
+R	1	yooooo	17	horns
+R	1	yooooo	17	hug
+R	1	yooooo	17	grinning
+R	1	christmas lights	18	christmas lights
+R	1	i love myself	18	i love myself
+R	1	shhhhh	17	shush
+R	1	shhhhh	17	wink
+R	1	shhhhh	17	smile
+R	1	yo	17	horns
+R	1	yo	17	hug
+R	1	yo	17	grinning
+R	1	blessed	17	please
+R	1	blessed	17	angel
+R	1	shhh	17	shush
+R	1	shhh	17	wink
+R	1	shhh	17	smile
+R	1	christmas palm tree	18	christmas palm tree
+R	1	whyyyyyyy	17	thinking
+R	1	whyyyyyyy	17	oh_no
+R	1	whyyyyyyy	17	facepalm
+R	1	lolll	17	laughing_crying
+R	1	lolll	17	rofl
+R	1	lolll	17	squinting_laugh
+R	1	heartbroken	18	heartbroken
+R	1	be safe	19	be safe
+R	1	be safe	18	be safe
+R	1	milk tea	18	milk tea
+R	1	life is hard	18	life is hard
+R	1	back to work	18	back to work
+R	1	he's	17	neutral
+R	1	yaaaay	17	high_five
+R	1	yaaaay	17	awesome
+R	1	yaaaay	17	celebration
+R	1	hahahahahahahahaha	17	laughing_crying
+R	1	hahahahahahahahaha	17	laugh
+R	1	hahahahahahahahaha	17	rofl
+R	1	muahhh	17	lips
+R	1	muahhh	17	kiss
+R	1	muahhh	17	blow_kiss
+R	1	zzzzzzzz	17	sleepiness
+R	1	zzzzzzzz	17	night
+R	1	zzzzzzzz	17	moon
+R	1	lololololol	17	laughing_crying
+R	1	lololololol	17	rofl
+R	1	lololololol	17	squinting_laugh
+R	1	hahahhaha	17	laughing_crying
+R	1	hahahhaha	17	laugh
+R	1	hahahhaha	17	rofl
+R	1	yeahhhhh	17	high_five
+R	1	yeahhhhh	17	smiling_blush
+R	1	yeahhhhh	17	laughing_crying
+R	1	i'm eating	18	eating
+R	1	i'm eating	19	im eating
+R	1	awwwwwww	17	hearty_blush
+R	1	awwwwwww	17	heart
+R	1	awwwwwww	17	sigh
+R	1	i'm awake	19	im awake
+R	1	i'm awake	18	awake
+R	1	howdy	17	smile
+R	1	on holiday	18	on holiday
+R	1	lolololololololol	17	laughing_crying
+R	1	lolololololololol	17	rofl
+R	1	lolololololololol	17	squinting_laugh
+R	1	birthday week	18	birthday week
+R	1	helloooo	17	waving
+R	1	helloooo	17	smile
+R	1	helloooo	17	smiling_blush
+R	1	ugh	17	scrunchy
+R	1	ugh	17	ugh
+R	1	ugh	17	eye_roll
+R	1	lololololololol	17	laughing_crying
+R	1	lololololololol	17	rofl
+R	1	lololololololol	17	squinting_laugh
+R	1	get it sis	18	get it sis
+R	1	cheers to us	18	cheers to us
+R	1	xoxoxox	17	hearty_blush
+R	1	xoxoxox	17	heart
+R	1	xoxoxox	17	heart_eyes
+R	1	emojis	17	neutral
+R	1	sandy	17	neutral
+R	1	grrrr	17	anger
+R	1	grrrr	17	embarrassed
+R	1	grrrr	17	grimace
+R	1	hahhaha	17	laughing_crying
+R	1	hahhaha	17	laugh
+R	1	hahhaha	17	rofl
+R	1	bad christmas	18	bad christmas
+R	1	she was	17	neutral
+R	1	omgg	17	oh_no
+R	1	omgg	17	facepalm
+R	1	omgg	17	sigh
+R	1	ughhh	17	scrunchy
+R	1	ughhh	17	ugh
+R	1	ughhh	17	eye_roll
+R	1	blow kiss	18	blow kiss
+R	1	byeeeeeeeeeeeeee	17	waving
+R	1	byeeeeeeeeeeeeee	17	smiling_blush
+R	1	byeeeeeeeeeeeeee	17	smile
+R	1	she has	17	neutral
+R	1	bad mood	18	bad mood
+R	1	junk food	17	burger
+R	1	junk food	17	fries
+R	1	junk food	17	pizza
+R	1	happy birthday to me	18	happy birthday to me
+R	1	gudnyt	17	sleepiness
+R	1	gudnyt	17	night
+R	1	gudnyt	17	moon
+R	1	heyyyyyyyy	17	waving
+R	1	heyyyyyyyy	17	smile
+R	1	heyyyyyyyy	17	smiling_blush
+R	1	awwwwww	17	hearty_blush
+R	1	awwwwww	17	heart
+R	1	awwwwww	17	sigh
+R	1	whyyy	17	thinking
+R	1	whyyy	17	oh_no
+R	1	whyyy	17	facepalm
+R	1	nighty	17	sleepiness
+R	1	nighty	17	night
+R	1	nighty	17	moon
+R	1	okkkkk	17	okay
+R	1	okkkkk	17	awesome
+R	1	okkkkk	17	smile
+R	1	coffee mug	18	coffee mug
+R	1	cat cry	18	cat cry
+R	1	yayyy	17	high_five
+R	1	yayyy	17	awesome
+R	1	yayyy	17	celebration
+R	1	maybe	17	smirk
+R	1	maybe	17	laughing_crying
+R	1	christmas tree	18	christmas tree
+R	1	teddy hugs	19	hugs
+R	1	teddy hugs	18	teddy hugs
+R	1	afternoon	19	good afternoon
+R	1	afternoon	18	good afternoon
+R	1	birthday kisses	18	birthday kisses
+R	1	excited to try it out	17	grinning
+R	1	excited to try it out	17	smile
+R	1	lmaoo	17	laughing_crying
+R	1	lmaoo	17	rofl
+R	1	lmaoo	17	squinting_laugh
+R	1	woow	17	oh_no
+R	1	woow	17	facepalm
+R	1	woow	17	heart_eyes
+R	1	christmas pop up card	18	christmas pop up card
+R	1	appreciated	18	appreciated
+R	1	hey	17	waving
+R	1	hey	17	smiling_blush
+R	1	hahahahahahahahahahahaha	17	laughing_crying
+R	1	hahahahahahahahahahahaha	17	laugh
+R	1	hahahahahahahahahahahaha	17	rofl
+R	1	so crazy	19	crazy
+R	1	so crazy	18	so crazy
+R	1	byeeee	17	waving
+R	1	byeeee	17	smiling_blush
+R	1	byeeee	17	smile
+R	1	byeeeeee	17	waving
+R	1	byeeeeee	17	smiling_blush
+R	1	byeeeeee	17	smile
+R	1	hiiiiiiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiiiiiiii	17	smiling_blush
+R	1	thanks	17	please
+R	1	thanks	17	awesome
+R	1	nooooooooooo	17	oh_no
+R	1	nooooooooooo	17	facepalm
+R	1	nooooooooooo	17	sigh
+R	1	i'm the best	18	im the best
+R	1	hahahhahaha	17	laughing_crying
+R	1	hahahhahaha	17	laugh
+R	1	hahahhahaha	17	rofl
+R	1	christmas morning	18	christmas morning
+R	1	yum yum	19	yum
+R	1	yum yum	18	yum
+R	1	lmao	17	laughing_crying
+R	1	lmao	17	rofl
+R	1	lmao	17	squinting_laugh
+R	1	lmao	18	lmao
+R	1	lmao	19	lmao
+R	1	i woke up like this	18	i woke up like this
+R	1	cold sweat	18	cold sweat
+R	1	i have	17	neutral
+R	1	wowwww	17	oh_no
+R	1	wowwww	17	facepalm
+R	1	wowwww	17	heart_eyes
+R	1	okayy	17	okay
+R	1	okayy	17	awesome
+R	1	okayy	17	smile
+R	1	bird friends	18	bird friends
+R	1	noooooooooo	17	oh_no
+R	1	noooooooooo	17	facepalm
+R	1	noooooooooo	17	sigh
+R	1	yooo	17	horns
+R	1	yooo	17	hug
+R	1	yooo	17	grinning
+R	1	yum yum yum	19	yum
+R	1	yum yum yum	18	yum
+R	1	byeeeeeeeeee	17	waving
+R	1	byeeeeeeeeee	17	smiling_blush
+R	1	byeeeeeeeeee	17	smile
+R	1	nooooooooooooo	17	oh_no
+R	1	nooooooooooooo	17	facepalm
+R	1	nooooooooooooo	17	sigh
+R	1	are you dumb	18	are you dumb
+R	1	yesssss	17	high_five
+R	1	yesssss	17	awesome
+R	1	yesssss	17	celebration
+R	1	hiiiiiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiiiiiii	17	smiling_blush
+R	1	hiiiiiiii	17	waving
+R	1	hiiiiiiii	17	smile
+R	1	hiiiiiiii	17	smiling_blush
+R	1	really appreciate it and excited to try it out	17	grinning
+R	1	really appreciate it and excited to try it out	17	smile
+R	1	be right back	18	brb
+R	1	you have	17	neutral
+R	1	garlic bread	18	garlic bread
+R	1	me hungry	19	hungry
+R	1	me hungry	18	me hungry
+R	1	she is	17	neutral
+R	1	hiiii	17	waving
+R	1	hiiii	17	smile
+R	1	hiiii	17	smiling_blush
+R	1	heee	17	laugh
+R	1	heee	17	grinning
+R	1	heee	17	smile
+R	1	coolio	17	cool
+R	1	coolio	17	awesome
+R	1	coolio	17	smiling_blush
+R	1	lololololololololol	17	laughing_crying
+R	1	lololololololololol	17	rofl
+R	1	lololololololololol	17	squinting_laugh
+R	1	happen	17	neutral
+R	1	mmmm	17	yum
+R	1	mmmm	17	thinking
+R	1	mmmm	17	smirk
+R	1	nooooooooooooooooooo	17	oh_no
+R	1	nooooooooooooooooooo	17	facepalm
+R	1	nooooooooooooooooooo	17	sigh
+R	1	excited to try it	17	grinning
+R	1	excited to try it	17	smile
+R	1	haiiii	17	waving
+R	1	haiiii	17	smile
+R	1	haiiii	17	heart
+R	1	you are	17	neutral
+R	1	grocery shopping	18	grocery shopping
+R	1	thx	17	smiling_blush
+R	1	thx	17	awesome
+R	1	thx	17	heart_eyes
+R	1	he was	17	neutral
+R	1	best life	18	best life
+R	1	yes	17	high_five
+R	1	yes	17	awesome
+R	1	yes	17	celebration
+R	1	hmmmmmmmm	17	thinking
+R	1	hmmmmmmmm	17	smirk
+R	1	hmmmmmmmm	17	eye
+R	1	baby bottle	17	baby_bottle
+R	1	hmm	17	thinking
+R	1	hmm	17	smirk
+R	1	hmm	17	eye
+R	1	hmm	19	hmm
+R	1	hmm	18	hmm
+R	1	xoxoxoxox	17	hearty_blush
+R	1	xoxoxoxox	17	heart
+R	1	xoxoxoxox	17	heart_eyes
+R	1	i'm cold	18	cold
+R	1	i'm cold	19	im cold
+R	1	yayyyyyyy	17	high_five
+R	1	yayyyyyyy	17	awesome
+R	1	yayyyyyyy	17	celebration
+R	1	yikes	17	grimace
+R	1	yikes	17	laughing_crying
+R	1	yikes	17	oh_no
+R	1	rly	18	oh really
+R	1	rly	19	rly
+R	1	u my friend	18	u my friend
+R	1	kmsl	17	laughing_crying
+R	1	kmsl	17	rofl
+R	1	kmsl	17	squinting_laugh
+R	1	cake day	18	cake day
+R	1	im awake	19	im awake
+R	1	im awake	18	awake
+R	1	helloooooo	17	waving
+R	1	helloooooo	17	smile
+R	1	helloooooo	17	smiling_blush
+R	1	mwahahahaha	17	laugh
+R	1	mwahahahaha	17	grinning
+R	1	mwahahahaha	17	smiling_blush
+R	1	yasssss	17	high_five
+R	1	yasssss	17	awesome
+R	1	yasssss	17	celebration
+R	1	okayyy	17	okay
+R	1	okayyy	17	awesome
+R	1	okayyy	17	smile
+R	1	noooooooooooooooooo	17	oh_no
+R	1	noooooooooooooooooo	17	facepalm
+R	1	noooooooooooooooooo	17	sigh
+R	1	im	17	neutral
+R	1	hahahahhaha	17	laughing_crying
+R	1	hahahahhaha	17	laugh
+R	1	hahahahhaha	17	rofl
+R	1	hahahahahahahahah	17	laughing_crying
+R	1	hahahahahahahahah	17	laugh
+R	1	hahahahahahahahah	17	rofl
+R	1	hellooooooooo	17	waving
+R	1	hellooooooooo	17	smile
+R	1	hellooooooooo	17	smiling_blush
+R	1	i still luv u	18	i still luv u
+R	1	that's sick	19	thats sick
+R	1	hiiiii	17	waving
+R	1	hiiiii	17	smile
+R	1	hiiiii	17	smiling_blush
+R	1	she	17	neutral
+R	1	okie	17	okay
+R	1	okie	17	awesome
+R	1	okie	17	smile
+R	1	lol	17	laughing_crying
+R	1	lol	17	rofl
+R	1	lol	17	squinting_laugh
+R	1	lol	18	lol
+R	1	lol	19	lol
+R	1	hahahahahahahahahahahahahahaha	17	laughing_crying
+R	1	hahahahahahahahahahahahahahaha	17	laugh
+R	1	hahahahahahahahahahahahahahaha	17	rofl
+R	1	he is	17	neutral
+R	1	alive	17	please
+R	1	mmmmm	17	yum
+R	1	mmmmm	17	thinking
+R	1	mmmmm	17	smirk
+R	1	good idea	17	awesome
+R	1	good idea	17	wink
+R	1	thats sick	19	thats sick
+R	1	jajajaja	17	laughing_crying
+R	1	jajajaja	17	rofl
+R	1	jajajaja	17	squinting_laugh
+R	1	i have a great idea	18	i have a great idea
+R	1	cat lol	18	cat lol
+R	1	christmas present	18	christmas present
+R	1	sry	17	sigh
+R	1	sry	17	whatever
+R	1	sry	17	heart
+R	1	how about try	17	neutral
+R	1	ughhhh	17	scrunchy
+R	1	ughhhh	17	ugh
+R	1	ughhhh	17	eye_roll
+R	1	grrrrrr	17	anger
+R	1	grrrrrr	17	embarrassed
+R	1	grrrrrr	17	grimace
+R	1	hmmmmmmm	17	thinking
+R	1	hmmmmmmm	17	smirk
+R	1	hmmmmmmm	17	eye
+R	1	shhhh	17	shush
+R	1	shhhh	17	wink
+R	1	shhhh	17	smile
+R	1	hahahahaa	17	laughing_crying
+R	1	hahahahaa	17	laugh
+R	1	hahahahaa	17	rofl
+R	1	grrrrr	17	anger
+R	1	grrrrr	17	embarrassed
+R	1	grrrrr	17	grimace
+R	1	bday cake	18	bday cake
+R	1	hahahhaa	17	laughing_crying
+R	1	hahahhaa	17	laugh
+R	1	hahahhaa	17	rofl
+R	1	bffs	17	heart
+R	1	bffs	17	yellow_heart
+R	1	bffs	17	purple_heart
+R	1	ohhhhhhhh	17	oh_no
+R	1	ohhhhhhhh	17	facepalm
+R	1	ohhhhhhhh	17	sigh
+R	1	i hate homework	18	i hate homework
+R	1	jajajajaja	17	laughing_crying
+R	1	jajajajaja	17	rofl
+R	1	jajajajaja	17	squinting_laugh
+R	1	birthday alone	18	birthday alone
+R	1	i don't like it	17	displeasure
+R	1	i don't like it	17	crying
+R	1	i don't like it	17	annoyed
+R	1	thnx	17	smiling_blush
+R	1	thnx	17	awesome
+R	1	thnx	17	heart_eyes
+R	1	wowowow	17	oh_no
+R	1	wowowow	17	facepalm
+R	1	wowowow	17	heart_eyes
+R	1	nooooooooooooooo	17	oh_no
+R	1	nooooooooooooooo	17	facepalm
+R	1	nooooooooooooooo	17	sigh
+R	1	hug	17	hug
+R	1	hug	18	hug
+R	1	hug	19	hugs
+R	1	xoxoxoxoxoxoxo	17	hearty_blush
+R	1	xoxoxoxoxoxoxo	17	heart
+R	1	xoxoxoxoxoxoxo	17	heart_eyes
+R	1	noooooooooooooo	17	oh_no
+R	1	noooooooooooooo	17	facepalm
+R	1	noooooooooooooo	17	sigh
+R	1	cant hear you	18	cant hear you
+R	1	christmas beach	18	christmas beach
+R	1	okkkk	17	okay
+R	1	okkkk	17	awesome
+R	1	okkkk	17	smile
+R	1	holidays	18	holidays
+R	1	happy belated bday	19	happy belated bday
+R	1	happy belated bday	18	happy belated bday
+R	1	chocolate chip cookies	18	chocolate chip cookies
+R	1	xoxoxoxo	17	hearty_blush
+R	1	xoxoxoxo	17	heart
+R	1	xoxoxoxo	17	heart_eyes
+R	1	birthday cake	18	birthday cake
+R	1	really appreciate it and excited to try it	17	grinning
+R	1	really appreciate it and excited to try it	17	smile
+R	1	i cant hear you	18	i cant hear you
+R	1	bowling	18	bowling
+R	1	cu	17	waving
+R	1	cu	17	smiling_blush
+R	1	cu	17	smile
+R	1	hellooo	17	waving
+R	1	hellooo	17	smile
+R	1	hellooo	17	smiling_blush
+R	1	justin	17	neutral
+R	1	cup of tea	19	tea
+R	1	cup of tea	18	cup of tea
+R	1	awwwwwwwwwww	17	hearty_blush
+R	1	awwwwwwwwwww	17	heart
+R	1	awwwwwwwwwww	17	sigh
+R	1	plzz	17	please
+R	1	plzz	17	pleading_face
+R	1	plzz	17	crying
+R	1	so do i	18	me too
+R	1	so do i	19	me too
+R	1	im cold	18	cold
+R	1	im cold	19	im cold
+R	1	birthday sandwich	18	birthday sandwich
+R	1	stay in school	18	stay in school
+R	1	coo	17	cool
+R	1	coo	17	awesome
+R	1	coo	17	okay
+R	1	hellooooooo	17	waving
+R	1	hellooooooo	17	smile
+R	1	hellooooooo	17	smiling_blush
+R	1	i was	17	neutral
+R	1	heyyyy	17	waving
+R	1	heyyyy	17	smile
+R	1	heyyyy	17	smiling_blush
+R	1	gr8	17	awesome
+R	1	gr8	17	okay
+R	1	gr8	17	smiling_blush
+R	1	bf	17	neutral
+R	1	lolllll	17	laughing_crying
+R	1	lolllll	17	rofl
+R	1	lolllll	17	squinting_laugh
+R	1	duh	17	eye_roll
+R	1	mwahahaha	17	laugh
+R	1	mwahahaha	17	grinning
+R	1	mwahahaha	17	smiling_blush
+R	1	lawl	17	laughing_crying
+R	1	lawl	17	rofl
+R	1	lawl	17	squinting_laugh
+R	1	do it	19	do it
+R	1	do it	18	do it
+R	1	i'm	17	neutral
+R	1	baby	17	baby
+R	1	baby	17	heart
+R	1	baby	17	blow_kiss
+R	1	whats up	17	grinning
+R	1	whats up	17	smile
+R	1	cocktail glass	18	cocktail glass
+R	1	love from me	18	love from me
+R	1	karla	17	neutral
+R	1	hooray	17	celebration
+R	1	hooray	17	congratulations
+R	1	hooray	19	hooray
+R	1	hooray	18	hooray
+R	1	friend	17	heart
+R	1	friend	17	yellow_heart
+R	1	friend	17	purple_heart
+R	1	hahahahahahahahahah	17	laughing_crying
+R	1	hahahahahahahahahah	17	laugh
+R	1	hahahahahahahahahah	17	rofl
+R	1	plz	17	please
+R	1	plz	17	pleading_face
+R	1	plz	17	crying
+R	1	christmas on the beach	18	christmas on the beach
+R	1	gnight	19	gnight
+R	1	gnight	18	good night
+R	1	awwwwwwwww	17	hearty_blush
+R	1	awwwwwwwww	17	heart
+R	1	awwwwwwwww	17	sigh
+R	1	xoxoxoxoxoxo	17	hearty_blush
+R	1	xoxoxoxoxoxo	17	heart
+R	1	xoxoxoxoxoxo	17	heart_eyes
+R	1	spill the tea	18	spill the tea
+R	1	ok	17	okay
+R	1	rofl	17	rofl
+R	1	rofl	17	laughing_crying
+R	1	football	17	neutral
+R	1	have a magical birthday	18	have a magical birthday
+R	1	christmas star cookies	18	christmas star cookies
+R	1	byeeeeeeee	17	waving
+R	1	byeeeeeeee	17	smiling_blush
+R	1	byeeeeeeee	17	smile
+R	1	grrrrrrrr	17	anger
+R	1	grrrrrrrr	17	embarrassed
+R	1	grrrrrrrr	17	grimace
+R	1	lmaooo	17	laughing_crying
+R	1	lmaooo	17	rofl
+R	1	lmaooo	17	squinting_laugh
+R	1	bored at desk	18	bored at desk
+R	1	yasssssss	17	high_five
+R	1	yasssssss	17	awesome
+R	1	yasssssss	17	celebration
+R	1	i hate mondays	18	i hate mondays
+R	1	okkk	17	okay
+R	1	okkk	17	awesome
+R	1	okkk	17	smile
+R	1	zzzzz	17	sleepiness
+R	1	zzzzz	17	night
+R	1	zzzzz	17	moon
+R	1	plzzz	17	please
+R	1	plzzz	17	pleading_face
+R	1	plzzz	17	crying
+R	1	yeahhhh	17	high_five
+R	1	yeahhhh	17	smiling_blush
+R	1	yeahhhh	17	laughing_crying
+R	1	coffee cup	18	coffee cup
+R	1	sorry not sorry	18	sorry not sorry
+R	1	yayyyyyyyy	17	high_five
+R	1	yayyyyyyyy	17	awesome
+R	1	yayyyyyyyy	17	celebration
+R	1	laughing pigs	18	laughing pigs
+R	1	lets have lunch	18	lets have lunch
+R	1	call me	17	call_me
+R	1	call me	17	telephone
+R	1	hungry work	18	hungry work
+R	1	beer mug	18	beer mug
+R	1	yum	17	yum
+R	1	yum	19	yum
+R	1	yum	18	yum
+R	1	hot sauce	18	hot sauce
+R	1	dora	17	neutral
+R	1	i'm hungry	18	hungry
+R	1	i'm hungry	19	im hungry
+R	1	he	17	neutral
+R	1	tc	17	heart
+R	1	tc	17	blow_kiss
+R	1	tc	17	smiling_blush
+R	1	austin	17	neutral
+R	1	haaaa	17	laugh
+R	1	haaaa	17	grinning
+R	1	haaaa	17	smiling_blush
+R	1	haiii	17	waving
+R	1	haiii	17	smile
+R	1	haiii	17	heart
+R	1	xoxox	17	hearty_blush
+R	1	xoxox	17	heart
+R	1	xoxox	17	heart_eyes
+R	1	noooooooo	17	oh_no
+R	1	noooooooo	17	facepalm
+R	1	noooooooo	17	sigh
+R	1	mmmmmmmm	17	yum
+R	1	mmmmmmmm	17	thinking
+R	1	mmmmmmmm	17	smirk
+R	1	birthday card	18	birthday card
+R	1	yayyyy	17	high_five
+R	1	yayyyy	17	awesome
+R	1	yayyyy	17	celebration
+R	1	yoooo	17	horns
+R	1	yoooo	17	hug
+R	1	yoooo	17	grinning
+R	1	cooking food	18	cooking food
+R	1	you	17	neutral
+R	1	hiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiii	17	smiling_blush
+R	1	so hard	18	life is so hard
+R	1	cat mom	18	cat mom
+R	1	yayyyyyy	17	high_five
+R	1	yayyyyyy	17	awesome
+R	1	yayyyyyy	17	celebration
+R	1	omggg	17	oh_no
+R	1	omggg	17	facepalm
+R	1	omggg	17	sigh
+R	1	i look good	18	i look good
+R	1	are you still crazy about me	18	are you still crazy about me
+R	1	helloo	17	waving
+R	1	helloo	17	smile
+R	1	helloo	17	smiling_blush
+R	1	what i want for christmas	18	what i want for christmas
+R	1	strong heart	18	strong heart
+R	1	haii	17	waving
+R	1	haii	17	smile
+R	1	haii	17	heart
+R	1	whatevs	17	whatever
+R	1	whatevs	17	displeasure
+R	1	blue heart	18	blue heart
+R	1	sorry	18	sorry
+R	1	sorry	19	sorry
+R	1	hellooooo	17	waving
+R	1	hellooooo	17	smile
+R	1	hellooooo	17	smiling_blush
+R	1	tks	18	thanks
+R	1	tks	19	thanks
+R	1	i love you	17	heart
+R	1	i love you	17	couple
+R	1	i love you	17	blow_kiss
+R	1	me too love	18	me too
+R	1	me too love	19	me too
+R	1	brb	18	brb
+R	1	hola	17	waving
+R	1	hola	17	smile
+R	1	hola	17	grinning
+R	1	ohhhhh	17	oh_no
+R	1	ohhhhh	17	facepalm
+R	1	ohhhhh	17	sigh
+R	1	hahahahahahahahahahahahahaha	17	laughing_crying
+R	1	hahahahahahahahahahahahahaha	17	laugh
+R	1	hahahahahahahahahahahahahaha	17	rofl
+R	1	me too my love	18	me too
+R	1	me too my love	19	me too
+R	1	christmas wish	18	christmas wish
+R	1	cat heart eyes	18	cat heart eyes
+R	1	haa	17	laugh
+R	1	haa	17	grinning
+R	1	haa	17	smiling_blush
+R	1	nooooooo	17	oh_no
+R	1	nooooooo	17	facepalm
+R	1	nooooooo	17	sigh
+R	1	feast	18	feast
+R	1	lolololol	17	laughing_crying
+R	1	lolololol	17	rofl
+R	1	lolololol	17	squinting_laugh
+R	1	life is so hard	18	life is so hard
+R	1	what's up	17	grinning
+R	1	what's up	17	smile
+R	1	its tuesday	18	its tuesday
+R	1	i hate christmas	18	i hate christmas
+R	1	air hugs	18	air hugs
+R	1	roll safe	18	roll safe
+R	1	zzzz	17	sleepiness
+R	1	zzzz	17	night
+R	1	zzzz	17	moon
+R	1	mmmmmmmmmm	17	yum
+R	1	mmmmmmmmmm	17	thinking
+R	1	mmmmmmmmmm	17	smirk
+R	1	bella	17	neutral
+R	1	big hat	18	big hat
+R	1	crazy bout you	18	crazy bout you
+R	1	cooking lunch	18	cooking lunch
+R	1	big mood	18	big mood
+R	1	bad joke	18	bad joke
+R	1	cute	18	cute
+R	1	cute	19	cute
+R	1	helloooooooooooo	17	waving
+R	1	helloooooooooooo	17	smile
+R	1	helloooooooooooo	17	smiling_blush
+R	1	hahaa	17	laughing_crying
+R	1	hahaa	17	laugh
+R	1	hahaa	17	rofl
+R	1	zzzzzzz	17	sleepiness
+R	1	zzzzzzz	17	night
+R	1	zzzzzzz	17	moon
+R	1	plzzzz	17	please
+R	1	plzzzz	17	pleading_face
+R	1	plzzzz	17	crying
+R	1	haaa	17	laugh
+R	1	haaa	17	grinning
+R	1	haaa	17	smiling_blush
+R	1	cold hearted	18	cold hearted
+R	1	are you joking	18	are you joking
+R	1	opinion	17	neutral
+R	1	i am busy	18	im busy
+R	1	i am busy	19	im busy
+R	1	heyyyyyyy	17	waving
+R	1	heyyyyyyy	17	smile
+R	1	heyyyyyyy	17	smiling_blush
+R	1	hahahahahahah	17	laughing_crying
+R	1	hahahahahahah	17	laugh
+R	1	hahahahahahah	17	rofl
+R	1	christmas card	18	christmas card
+R	1	yayyyyy	17	high_five
+R	1	yayyyyy	17	awesome
+R	1	yayyyyy	17	celebration
+R	1	champagne	18	champagne
+R	1	ok be careful	18	be careful
+R	1	kool	17	cool
+R	1	kool	17	awesome
+R	1	kool	17	okay
+R	1	you can do it	18	you can do it
+R	1	you can do it	19	you can do it
+R	1	hahahahahahha	17	laughing_crying
+R	1	hahahahahahha	17	laugh
+R	1	hahahahahahha	17	rofl
+R	1	nooooooooo	17	oh_no
+R	1	nooooooooo	17	facepalm
+R	1	nooooooooo	17	sigh
+R	1	hiiiiiiiiiiiiiiiiii	17	waving
+R	1	hiiiiiiiiiiiiiiiiii	17	smile
+R	1	hiiiiiiiiiiiiiiiiii	17	smiling_blush
+R	1	fried rice	18	fried rice
+R	1	hundred dollar bills	18	hundred dollar bills
+R	1	awesome	17	awesome
+R	1	awesome	17	cool
+R	1	awesome	17	perfect_score
+R	1	byebye	17	waving
+R	1	byebye	17	smiling_blush
+R	1	byebye	17	smile
+R	1	gud	17	awesome
+R	1	gud	17	okay
+R	1	gud	17	smiling_blush
+R	1	i need new friends	18	i need new friends
+R	1	yeah	17	laughing_crying
+R	1	yeah	17	smiling_blush
+R	1	wash your hands	18	wash your hands
+R	1	how could this happen	18	how could this happen
+R	1	cocoa kisses	18	cocoa kisses
+R	1	cinderella	17	neutral
+R	1	yaaaaay	17	high_five
+R	1	yaaaaay	17	awesome
+R	1	yaaaaay	17	celebration
+R	1	muahhhh	17	lips
+R	1	muahhhh	17	kiss
+R	1	muahhhh	17	blow_kiss
+R	1	lollll	17	laughing_crying
+R	1	lollll	17	rofl
+R	1	lollll	17	squinting_laugh
+R	1	hmmm	17	thinking
+R	1	hmmm	17	smirk
+R	1	hmmm	17	eye
+R	1	kewl	17	cool
+R	1	kewl	17	awesome
+R	1	kewl	17	okay
+R	1	yaaaaaay	17	high_five
+R	1	yaaaaaay	17	awesome
+R	1	yaaaaaay	17	celebration
+R	1	bully	17	neutral
+R	1	hiii	17	waving
+R	1	hiii	17	smile
+R	1	hiii	17	smiling_blush
+R	1	bye forever	18	bye forever
+R	1	yaaay	17	high_five
+R	1	yaaay	17	awesome
+R	1	yaaay	17	celebration
+R	1	i don't think so	17	thinking
+R	1	i don't think so	17	displeasure
+R	1	i don't think so	17	whatever
+R	1	christmas stocking	18	christmas stocking
+R	1	noooooooooooooooo	17	oh_no
+R	1	noooooooooooooooo	17	facepalm
+R	1	noooooooooooooooo	17	sigh
+R	1	cool pic	18	cool pic
+R	1	woww	17	oh_no
+R	1	woww	17	facepalm
+R	1	woww	17	heart_eyes
+R	2	bull	17	ox
+R	2	pie	17	pie
+R	2	wolf	17	wolf
+R	2	drum	17	drum
+R	2	god	17	please
+R	2	movie	17	movie
+R	2	movie	17	popcorn
+R	2	fork	17	fork
+R	2	shamrock	17	shamrock
+R	2	dart	17	dart
+R	2	rabbit	17	rabbit
+R	2	coconut	17	coconut
+R	2	sprout	17	sprout
+R	2	demon	17	devil
+R	2	pancake	17	pancake
+R	2	cucumber	17	cucumber
+R	2	elephant	17	elephant
+R	2	goose	17	duck
+R	2	owl	17	owl
+R	2	fish	17	fish
+R	2	pear	17	pear
+R	2	sword	17	sword
+R	2	diamond	17	gem
+R	2	megaphone	17	megaphone
+R	2	iguana	17	lizard
+R	2	surfing	17	surfing
+R	2	dentist	17	tooth
+R	2	film	17	movie
+R	2	croissant	17	croissant
+R	2	chocolate	17	chocolate
+R	2	gem	17	gem
+R	2	peach	17	peach
+R	2	house	17	house
+R	2	basketball	17	basketball
+R	2	syringe	17	syringe
+R	2	saxophone	17	saxophone
+R	2	spaghetti	17	spaghetti
+R	2	car	17	car
+R	2	sandwich	17	sandwich
+R	2	lollipop	17	lollipop
+R	2	dagger	17	sword
+R	2	karaoke	17	microphone
+R	2	sun	17	sun
+R	2	candle	17	candle
+R	2	rat	17	mouse
+R	2	orange	17	orange
+R	2	bird	17	bird
+R	2	grape	17	grape
+R	2	home	17	house
+R	2	raccoon	17	raccoon
+R	2	trophy	17	trophy
+R	2	sax	17	saxophone
+R	2	eye	17	eye
+R	2	medal	17	medal
+R	2	cupcake	17	cupcake
+R	2	garbage	17	trash
+R	2	dinosaur	17	dinosaur
+R	2	piano	17	piano
+R	2	fireworks	17	fireworks
+R	2	egg	17	egg
+R	2	flowers	17	flower
+R	2	banana	17	banana
+R	2	reindeer	17	deer
+R	2	queen	17	crown
+R	2	duck	17	duck
+R	2	tornado	17	tornado
+R	2	strawberry	17	strawberry
+R	2	alien	17	alien
+R	2	jeans	17	pants
+R	2	potato	17	potato
+R	2	ramen	17	ramen
+R	2	pants	17	pants
+R	2	fries	17	fries
+R	2	painting	17	paint
+R	2	fire	17	fire
+R	2	hedgehog	17	hedgehog
+R	2	snack	17	pretzel
+R	2	jaguar	17	leopard
+R	2	spider	17	spider
+R	2	shower	17	shower
+R	2	caterpilla	17	caterpilla
+R	2	biscuit	17	cookie
+R	2	koala	17	koala
+R	2	maple	17	maple
+R	2	palms	17	palms
+R	2	earphones	17	headphones
+R	2	watermelon	17	watermelon
+R	2	turtle	17	turtle
+R	2	sunshine	17	sun
+R	2	ladybug	17	ladybug
+R	2	bacon	17	bacon
+R	2	downward	17	downward
+R	2	popcorn	17	popcorn
+R	2	candy	17	candy
+R	2	avocado	17	avocado
+R	2	bolt	17	lightning
+R	2	mango	17	mango
+R	2	bread	17	bread
+R	2	lightbulb	17	lightbulb
+R	2	makeup	17	lipstick
+R	2	cheetah	17	leopard
+R	2	flower	17	flower
+R	2	apple	17	apple
+R	2	ant	17	ant
+R	2	temperature	17	thermometer
+R	2	dragon	17	dragon
+R	2	hatch	17	hatch
+R	2	pigeon	17	bird
+R	2	deer	17	deer
+R	2	dove	17	dove
+R	2	cloud	17	cloud
+R	2	sushi	17	sushi
+R	2	parrot	17	bird
+R	2	bagel	17	bagel
+R	2	giraffe	17	giraffe
+R	2	trumpet	17	trumpet
+R	2	frog	17	frog
+R	2	squirrel	17	chipmunk
+R	2	bone	17	bone
+R	2	breakfast	17	croissant
+R	2	burrito	17	burrito
+R	2	lettuce	17	cabbage
+R	2	lipstick	17	lipstick
+R	2	ghost	17	ghost
+R	2	robot	17	robot
+R	2	penguin	17	penguin
+R	2	locked	17	lock
+R	2	unicorn	17	unicorn
+R	2	tangerine	17	orange
+R	2	dinner	17	bowl
+R	2	dinner	17	salad
+R	2	dinner	17	spaghetti
+R	2	moon	17	moon
+R	2	question mark	17	question_mark
+R	2	sunset	17	sunset
+R	2	hotdog	17	hotdog
+R	2	ring	17	ring
+R	2	frustrated	17	ugh
+R	2	frustrated	17	annoyed
+R	2	frustrated	17	scrunchy
+R	2	matcha	17	matcha
+R	2	foot	17	foot
+R	2	peacock	17	peacock
+R	2	baguette	17	baguette
+R	2	whisky	17	whisky
+R	2	siren	17	siren
+R	2	drumstick	17	drumstick
+R	2	spoon	17	spoon
+R	2	santa	17	santa
+R	2	motorcycle	17	motorcycle
+R	2	broccoli	17	broccoli
+R	2	star	17	star
+R	2	globe	17	earth
+R	2	kiwifruit	17	kiwi
+R	2	donkey	17	horse
+R	2	worm	17	caterpilla
+R	2	spicy	17	fire
+R	2	brush	17	paintbrush
+R	2	burger	17	burger
+R	2	pretzel	17	pretzel
+R	2	thermometer	17	thermometer
+R	2	shark	17	shark
+R	2	hockey	17	hockey
+R	2	meat	17	meat
+R	2	hammer	17	hammer
+R	2	money	17	money
+R	2	fox	17	fox
+R	2	squid	17	octopus
+R	2	chicken	17	chicken
+R	2	ice cream	17	icecream
+R	2	snowman	17	snowman
+R	2	pig	17	pig
+R	2	music	17	music
+R	2	cactus	17	cactus
+R	2	cheeseburger	17	burger
+R	2	lying	17	lying
+R	2	boxing	17	boxing
+R	2	mustang	17	mustang
+R	2	soup	17	soup
+R	2	kitty	17	cat
+R	2	peace	17	peace
+R	2	tree	17	christmas
+R	2	bath	17	bath
+R	2	guitar	17	guitar
+R	2	sheep	17	sheep
+R	2	crab	17	crab
+R	2	paintbrush	17	paintbrush
+R	2	thunderstorm	17	thunderstorm
+R	2	noodle	17	ramen
+R	2	cake	17	cake
+R	2	palm tree	17	palmtree
+R	2	weightlifting	17	weightlifting
+R	2	direct hit	17	dart
+R	2	ribbon	17	ribbon
+R	2	cheese	17	cheese
+R	2	lock	17	lock
+R	2	cookie	17	cookie
+R	2	cigarette	17	cigarette
+R	2	crocodile	17	crocodile
+R	2	thunder	17	lightning
+R	2	halloween	17	halloween
+R	2	lamb	17	sheep
+R	2	pointing	17	pointing
+R	2	frying	17	frying
+R	2	king	17	crown
+R	2	shaved ice	17	shaved_ice
+R	2	cobra	17	cobra
+R	2	alarm	17	siren
+R	2	corn	17	corn
+R	2	mouse	17	mouse
+R	2	bathing	17	bath
+R	2	ski	17	ski
+R	2	reptile	17	lizard
+R	2	paw	17	paw
+R	2	ox	17	ox
+R	2	bee	17	bee
+R	2	winter	17	snow
+R	2	upward	17	upward
+R	2	devil	17	devil
+R	2	raindrop	17	water
+R	2	microphone	17	microphone
+R	2	palette	17	paint
+R	2	lizard	17	lizard
+R	2	knife	17	knife
+R	2	melon	17	melon
+R	2	bunny	17	rabbit
+R	2	phone	17	phone
+R	2	cow	17	cow
+R	2	rainbow	17	rainbow
+R	2	kitten	17	cat
+R	2	swan	17	swan
+R	2	winner	17	trophy
+R	2	crown	17	crown
+R	2	chick	17	chick
+R	2	goat	17	goat
+R	2	pasta	17	spaghetti
+R	2	monkey	17	monkey
+R	2	eggplant	17	eggplant
+R	2	headphone	17	headphones
+R	2	snake	17	cobra
+R	2	bat	17	bat
+R	2	mosquito	17	mosquito
+R	2	lobster	17	lobster
+R	2	cat	17	cat
+R	2	cacti	17	cactus
+R	2	eagle	17	eagle
+R	2	cap	17	cap
+R	2	ear	17	ear
+R	2	snail	17	snail
+R	2	baseball	17	baseball
+R	2	lion	17	lion
+R	2	pickle	17	cucumber
+R	2	gas	17	gas
+R	2	carrot	17	carrot
+R	2	cherry	17	cherry
+R	2	dollar	17	money
+R	2	dog	17	dog
+R	2	eyes	17	eye
+R	2	coffee	17	coffee
+R	2	telephone	17	telephone
+R	2	donut	17	donut
+R	2	hippo	17	hippo
+R	2	softball	17	baseball
+R	2	whale	17	whale
+R	2	kangaroo	17	kangaroo
+R	2	pepperoni	17	pizza
+R	2	lord	17	please
+R	2	volleyball	17	volleyball
+R	2	soda	17	soda
+R	2	scissors	17	scissors
+R	2	snowstorm	17	snow
+R	2	pizza	17	pizza
+R	2	taco	17	taco
+R	2	cereal	17	bowl
+R	2	ocean	17	surfing
+R	2	lemon	17	lemon
+R	2	liar	17	lying
+R	2	alpaca	17	alpaca
+R	2	ogre	17	ogre
+R	2	headphones	17	headphones
+R	2	book	17	book
+R	2	waves	17	surfing
+R	2	paint	17	paint
+R	2	shoes	17	shoe
+R	2	mic	17	microphone
+R	2	listening	17	headphones
+R	2	beef	17	meat
+R	2	bed	17	bed
+R	2	lightning	17	lightning
+R	2	christmas	17	christmas
+R	2	christmas	17	snowman
+R	2	banned	17	banned
+R	2	camel	17	camel
+R	2	bear	17	bear
+R	2	honey	17	honey
+R	2	mountain	17	mountain
+R	2	alligator	17	crocodile
+R	2	pineapple	17	pineapple
+R	2	beach	17	beach
+R	2	bowl	17	bowl
+R	2	hot	17	fire
+R	2	cinema	17	movie
+R	2	chili	17	chili
+R	2	leaf	17	leaf
+R	2	snowflakes	17	snow
+R	2	salad	17	salad
+R	2	droplets	17	water
+R	2	paws	17	paw
+R	2	tennis	17	tennis
+R	2	prawn	17	prawn
+R	2	butterfly	17	butterfly
+R	2	shoe	17	shoe
+R	2	manicure	17	manicure
+R	2	volcano	17	volcano
+R	2	soccer	17	soccer
+R	2	shrimp	17	prawn
+R	2	tomato	17	tomato
+R	2	rocket	17	rocket
+R	2	leopard	17	leopard
+R	2	wheat	17	wheat
+R	2	wave	17	surfing
+R	2	done	17	done
+R	2	trash	17	trash
+R	2	footprints	17	foot
+R	2	beer	17	beer
+R	2	monster	17	ogre
+R	2	circle	17	circle
+R	2	steak	17	steak
+R	2	champion	17	trophy
+R	2	hamburger	17	burger
+R	2	airplane	17	airplane
+R	2	dolphin	17	dolphin
+R	2	island	17	island
+R	2	tiger	17	tiger
+R	2	cocktail	17	cocktail
+R	2	guacamole	17	avocado
+R	2	gorilla	17	gorilla
+R	2	citrus	17	orange
+R	2	umbrella	17	umbrella
+R	2	fishing	17	fishing
+R	2	wine	17	wine
+R	2	tooth	17	tooth
+R	2	water	17	water
+R	2	earth	17	earth
+R	2	cabbage	17	cabbage
+R	2	honeydew	17	melon
+R	2	horse	17	horse
+R	2	snowboard	17	snowboard
+R	2	railway	17	railway
+R	2	peaches	17	peach
+R	2	brain	17	brain
+R	2	listen	17	ear
+R	2	camera	17	camera
+R	2	cellphone	17	phone
+R	2	kiwi	17	kiwi
+R	2	rain	17	rain
+R	2	chipmunk	17	chipmunk
+R	2	bummer	17	disapproval
+R	2	tea	17	matcha
+R	2	panda	17	panda
+R	2	nose	17	nose
+R	2	spaceship	17	rocket
+R	2	hamster	17	hamster
+R	2	frustrating	17	ugh
+R	2	frustrating	17	annoyed
+R	2	frustrating	17	scrunchy
+R	2	jogging	17	shoe
+R	2	wind	17	wind
+R	2	rooster	17	chicken
+R	2	windy	17	wind
+R	2	cricket	17	cricket
+R	2	snow	17	snow
+R	2	pony	17	horse
+R	2	muffin	17	cupcake
+R	2	milk	17	milk
+R	2	flight	17	airplane
+R	2	pepper	17	chili
+R	2	peanut	17	peanut
+R	2	octopus	17	octopus
+R	2	fairy	17	fairy
