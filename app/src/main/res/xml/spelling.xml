@@ -1,0 +1,6 @@
+<spell-checker xmlns:android="http://schemas.android.com/apk/res/android"
+    android:label="@string/checker"
+    android:settingsActivity="io.jora.keyboard.HomeActivity">
+    <subtype android:label="@string/english" android:subtypeLocale="en_GB" android:languageTag="en-GB"/>
+    <subtype android:label="@string/bangla" android:subtypeLocale="bn_BD" android:languageTag="bn-BD"/>
+</spell-checker>

@@ -1,0 +1,11 @@
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="io.jora.keyboard.HomeActivity"
+    android:supportsSwitchingToNextInputMethod="true"
+    android:supportsInlineSuggestions="true">
+    <subtype android:label="@string/english" android:imeSubtypeLocale="en_GB"
+        android:languageTag="en-GB" android:imeSubtypeMode="keyboard"
+        android:subtypeId="101" android:isAsciiCapable="true"/>
+    <subtype android:label="@string/bangla" android:imeSubtypeLocale="bn_BD"
+        android:languageTag="bn-BD" android:imeSubtypeMode="keyboard"
+        android:subtypeId="102" android:isAsciiCapable="false"/>
+</input-method>

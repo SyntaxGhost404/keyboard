@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+*.iml
+local.properties
+build/
+.local/
+.packs/
+__pycache__/
+*.jks
+*.keystore
+.DS_Store

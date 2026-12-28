@@ -1,0 +1,171 @@
+package io.jora.keyboard;
+
+import android.app.Activity;
+import android.graphics.*;
+import android.inputmethodservice.InputMethodService;
+import android.os.*;
+import android.text.*;
+import android.view.*;
+import android.view.inputmethod.*;
+import android.widget.*;
+import java.util.*;
+import java.io.*;
+import java.util.concurrent.*;
+import org.junit.*;
+import org.junit.runner.RunWith;
+import org.robolectric.*;
+import org.robolectric.annotation.*;
+import org.robolectric.android.controller.ServiceController;
+import org.robolectric.util.ReflectionHelpers;
+import static org.junit.Assert.*;
+import static org.robolectric.Shadows.shadowOf;
+
+/** Uses the real Android composing-span and editable implementations with a synthetic editor. */
+@RunWith(RobolectricTestRunner.class)
+@org.robolectric.annotation.Config(sdk=30,qualifiers="w360dp-h752dp-xhdpi")
+@LooperMode(LooperMode.Mode.PAUSED)
+public final class EditorTest {
+    private ServiceController<JoraService> controller;
+    private JoraService ime;
+    private Board keys;
+    private Config cfg;
+    private EditText input;
+    private Connection connection;
+    private int checks;
+    private static final int PROSE=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_SENTENCES|InputType.TYPE_TEXT_FLAG_MULTI_LINE;
+    private static final int PASSWORD=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD;
+    private final class Connection extends BaseInputConnection {
+        int reads;
+        int submitted=-1;
+        Connection(EditText e){super(e,true);}
+        @Override public Editable getEditable(){return input.getText();}
+        @Override public CharSequence getTextBeforeCursor(int length,int flags){
+            reads++;return super.getTextBeforeCursor(length,flags);
+        }
+        @Override public boolean performEditorAction(int id){submitted=id;return true;}
+    }
+    @Before public void start() throws Exception {
+        cfg=new Config(RuntimeEnvironment.getApplication());
+        cfg.prefs.edit().clear().putBoolean("next",false).putBoolean("checkNeural",false).putBoolean("vibrate",false).apply();
+        controller=Robolectric.buildService(JoraService.class).create();ime=controller.get();
+        keys=(Board)ime.onCreateInputView();
+        input=new EditText(ime);connection=new Connection(input);
+        ReflectionHelpers.setField(ime,"mStartedInputConnection",connection);
+        ReflectionHelpers.setField(ime,"mInputConnection",connection);
+        ReflectionHelpers.setField(ime,"mInputStarted",true);
+        assertSame(connection,ime.getCurrentInputConnection());
+        await("words");
+    }
+    @After public void end(){
+        if(ime!=null){ime.onFinishInputView(true);ime.onFinishInput();controller.destroy();}
+        System.out.println("Editor assertions: "+checks);
+    }
+    private void await(String name)throws Exception{
+        ExecutorService executor=ReflectionHelpers.getField(ime,name);
+        executor.submit(()->{}).get(40,TimeUnit.SECONDS);
+        shadowOf(Looper.getMainLooper()).idle();
+    }
+    private void field(String text,int kind,int action){
+        input.setText(text);input.setSelection(text.length());
+        EditorInfo info=new EditorInfo();info.inputType=kind;info.packageName="org.example.test";
+        info.initialSelStart=info.initialSelEnd=text.length();info.imeOptions=action;
+        ReflectionHelpers.setField(ime,"mInputEditorInfo",info);
+        connection.reads=0;
+        ime.onStartInput(info,false);ime.onStartInputView(info,false);
+        layout();
+    }
+    private void field(String text,int kind){field(text,kind,EditorInfo.IME_ACTION_NONE);}
+    private void layout(){
+        keys.measure(View.MeasureSpec.makeMeasureSpec(720,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(1504,View.MeasureSpec.AT_MOST));
+        keys.layout(0,0,720,keys.getMeasuredHeight());
+    }
+    private void send(String cmd,String arg) {
+        int old=input.getSelectionStart();
+        ime.press(cmd,arg);
+        updateSelection(old);
+    }
+    private void updateSelection(int old){
+        Editable editable=input.getText();
+        ime.onUpdateSelection(old,old,input.getSelectionStart(),input.getSelectionEnd(),
+                BaseInputConnection.getComposingSpanStart(editable),BaseInputConnection.getComposingSpanEnd(editable));
+    }
+    private void key(String code){send(code,"");}
+    private void type(String s){
+        for(String c:Keys.chars(s))if(c.equals(" "))key("space");else send("type",c);
+    }
+    private void text(String expected){assertEquals(expected,input.getText().toString());checks++;}
+    private void yes(boolean condition){assertTrue(condition);checks++;}
+    private void tap(float x,float y){
+        int old=input.getSelectionStart();long now=SystemClock.uptimeMillis();
+        for(int a=0;a<2;a++){
+            MotionEvent event=MotionEvent.obtain(now,now+10*a,a,x,y,0);
+            keys.onTouchEvent(event);event.recycle();
+        }
+        updateSelection(old);layout();
+    }
+    @Test public void compositionAndCorrection()throws Exception{
+        field("",PROSE);yes(keys.upper);
+        type("teh");text("teh");yes(BaseInputConnection.getComposingSpanStart(input.getText())==0);
+        key("space");text("the ");key("del");text("teh");key("space");text("teh ");
+        type("tomorow ");text("teh tomorrow ");
+        type("world");key("space");key("space");text("teh tomorrow world. ");yes(keys.upper);
+        key("del");text("teh tomorrow world ");
+        field("Coffee ",PROSE);type("coluor");key("space");text("Coffee colour ");key("del");text("Coffee coluor");
+        field("",PROSE);type("hell");send("word","hello");text("hello ");type("!");text("hello!");
+        field("",PROSE);type("i ");text("I ");
+        field("",PROSE);type("abc");send("raw","abc");text("abc ");
+        field("Meet ",PROSE);type("teh");input.setSelection(0);updateSelection(8);
+        type("Z");text("ZMeet teh");
+        field("She go to school.",PROSE);shadowOf(Looper.getMainLooper()).idleFor(300,TimeUnit.MILLISECONDS);
+        await("proof");key("proof");text("She goes to school.");key("restore");text("She go to school.");
+        field("",PROSE,EditorInfo.IME_ACTION_SEARCH);type("search");key("enter");
+        yes(connection.submitted==EditorInfo.IME_ACTION_SEARCH);text("search");
+    }
+    @Test public void languageAndPrivacy()throws Exception{
+        field("",PROSE);key("lang");layout();yes(keys.bn&&!keys.upper);
+        type("বাংলাদশ ");text("বাংলাদেশ ");key("del");text("বাংলাদশ");
+        field("",PROSE);yes(keys.bn);type("আমি ");text("আমি ");
+        field("আপনি কেমন আছো?",PROSE);shadowOf(Looper.getMainLooper()).idleFor(300,TimeUnit.MILLISECONDS);
+        await("proof");key("proof");text("আপনি কেমন আছেন?");
+        field("",PASSWORD);yes(keys.secret&&keys.privateMode&&!keys.bn);type("teh ");text("teh ");yes(connection.reads==0);
+        field("",PROSE);yes(keys.bn&&!keys.secret);key("lang");layout();
+        field("",InputType.TYPE_CLASS_NUMBER);yes(keys.input==Board.NUMBER&&!keys.glideable);
+        field("",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        type("teh ");text("teh ");yes(!keys.upper&&keys.email);
+        field("",PROSE|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);type("teh ");text("teh ");
+        field("",PROSE,EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);yes(keys.noData);
+        cfg.set("mode/org.example.test",1);field("",PROSE);type("dont ");text("dont ");
+        cfg.set("mode/org.example.test",2);field("",PROSE);yes(keys.privateMode);type("teh ");text("teh ");
+    }
+    @Test public void physicalKeysAndDeletion()throws Exception{
+        field("",PROSE);
+        yes(keys.getHeight()==536);
+        tap(325,146);tap(182,146);tap(397,254);text("Teh");tap(400,468);text("The ");
+        tap(664,360);text("Teh");key("del");text("Te");
+        field("Thank you ",PROSE);send("scrub","1");text("Thank ");key("restore");text("Thank you ");
+        field("a👨‍👩‍👧‍👦",PROSE);key("del");text("a");
+        field("abc",PROSE);send("cursor","-1");type("x");text("abxc");
+        field("",PROSE);key("lang");layout();yes(keys.getHeight()==632);
+        tap(109,135);tap(324,401);tap(181,135);text("আমি");
+        field("",PROSE);
+        tap(38,222);tap(109,135);text("কা");
+        key("del");text("ক");key("del");text("");
+        cfg.set("number",true);keys.resize();layout();
+        yes(keys.getHeight()>632);
+        field("",PROSE);keys.open("gif");layout();yes(keys.panel().equals("gif"));
+        keys.open("stickers");layout();yes(keys.panel().equals("stickers"));
+    }
+    @Test public void personalWords(){
+        Personal data=new Personal(cfg);
+        data.save("Teh","");data.save("London","লন্ডন");data.save("On my way","omw");
+        yes(data.protects("teh")&&data.protects("লন্ডন"));
+        yes(data.hints("omw","",false).contains("On my way"));
+        yes(data.hints("লন্ডন","",true).contains("London"));
+        field("",PROSE);type("teh ");text("teh ");
+        cfg.set("learn",true);
+        data.learn("good","morning");data.learn("good","morning");
+        yes(data.hints("","Good",false).contains("morning"));
+        data.forget("morning");yes(!data.hints("","Good",false).contains("morning"));
+        data.forbid("abc","one");yes(data.forbidden("ABC","one"));
+    }
+}

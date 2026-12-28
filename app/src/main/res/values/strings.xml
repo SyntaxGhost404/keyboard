@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Jora</string>
+    <string name="checker">Jora spelling &amp; grammar</string>
+    <string name="english">English (UK) · QWERTY</string>
+    <string name="bangla">বাংলা (বাংলাদেশ) · বাংলা</string>
+    <style name="Studio" parent="@android:style/Theme.NoTitleBar">
+        <item name="android:windowBackground">#FBF8F2</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">#FBF8F2</item>
+        <item name="android:navigationBarColor">#FBF8F2</item>
+        <item name="android:colorAccent">#E94B29</item>
+    </style>
+</resources>
