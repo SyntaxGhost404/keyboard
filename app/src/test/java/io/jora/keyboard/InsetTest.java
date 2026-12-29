@@ -88,6 +88,11 @@ public class InsetTest implements InputType {
             frame.dispatchTouchEvent(e);e.recycle();
         }
     }
+    private void discord(boolean bn){
+        board.clearSession();cfg.set("bn",bn);
+        EditorInfo e=new EditorInfo();e.inputType=TYPE_CLASS_TEXT;e.packageName=DiscordApi.PACKAGE;
+        new Field(e,cfg).show(board,cfg);assertTrue(board.discordAllowed());
+    }
     @Test public void everyFieldAndPanel(){
         int[] fields={TYPE_CLASS_TEXT,TYPE_CLASS_TEXT|TYPE_TEXT_FLAG_MULTI_LINE,
             TYPE_CLASS_TEXT|TYPE_TEXT_VARIATION_EMAIL_ADDRESS,TYPE_CLASS_TEXT|TYPE_TEXT_VARIATION_URI,
@@ -107,6 +112,11 @@ public class InsetTest implements InputType {
                 verify(720,1600,0,0,94,false);
                 verify(720,1600,0,0,0,false);
             }
+            discord(bn);
+            for(String panel:new String[]{"emoji","gif","stickers","discord","discordFind"}){
+                board.open(panel);assertEquals(panel,board.panel());
+                for(int bottom:new int[]{96,32,0})verify(720,1600,0,0,bottom,false);
+            }
         }
         System.out.println("Field and panel inset cases: "+cases);
     }
@@ -122,6 +132,13 @@ public class InsetTest implements InputType {
                     verify(1600,720,0,96,0,true);
                     verify(1600,720,0,0,68,true);
                 }
+            }
+            discord(bn);
+            for(String panel:new String[]{"discord","discordFind"}){
+                board.open(panel);assertEquals(panel,board.panel());
+                verify(1600,720,96,0,0,false);
+                verify(1600,720,0,96,0,false);
+                verify(1600,720,0,0,68,false);
             }
         }
         System.out.println("Landscape inset cases: "+cases);

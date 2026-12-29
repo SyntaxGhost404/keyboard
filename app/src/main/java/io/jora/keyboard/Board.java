@@ -20,6 +20,7 @@ final class Board extends FrameLayout {
         void press(String command,String value);
         void glide(Glide.Trace path);
         default void surfaceChanged(){}
+        default boolean insertDiscord(DiscordApi.Face face){return false;}
         default String reactionContext(){return "";}
         default String[] mediaTypes(){return new String[0];}
         default boolean insertMedia(TenorPage.Result item,TenorImages.Attachment file){return false;}
@@ -103,6 +104,9 @@ final class Board extends FrameLayout {
     private ClipPanel clipboard;
     private TenorPanel media;
     private EmojiPanel picker;
+    private DiscordPanel discord;
+    private String discordTerm="";
+    boolean discordApp,discordText;
     private String mediaTerm="";
     private final LocalTranslation translation;
     private String translated="";
@@ -210,7 +214,7 @@ final class Board extends FrameLayout {
         cancelTranslation();
         pending=false;pendingLiteral="";firstTool=-1;
         choices=Collections.emptyList();replies=Collections.emptyList();closeClipboard();
-        closeMedia();mediaTerm="";
+        closeMedia();mediaTerm=discordTerm="";discordApp=discordText=false;
         faces=Collections.emptyList();inlineRow.removeAllViews();
         panel=search=message=voiceState=prefix="";layer=0;
         showTools=searchShift=misspelled=selection=false;
@@ -235,6 +239,8 @@ final class Board extends FrameLayout {
         if(clipboard!=null&&clipboard.back())return true;
         if(media!=null&&media.back())return true;
         if(picker!=null&&picker.back())return true;
+        if(discord!=null&&!discordTerm.isEmpty()){discordBrowse("");return true;}
+        if(panel.equals("discordFind")){open("discord");return true;}
         if(mediaFind()){open(panel.equals("gifFind")?"gif":"stickers");return true;}
         if(panel.equals("translation"))open("translate");
         else if(panel.equals("clipAdd"))open("clip");
@@ -247,13 +253,23 @@ final class Board extends FrameLayout {
     String panel(){return panel;}
     private boolean mediaFind(){return panel.equals("gifFind")||panel.equals("stickerFind");}
     boolean mediaEnabled(){return !secret&&!noData&&!cfg.yes("incognito")&&cfg.yes("tenor")&&!previewOnly;}
+    boolean discordTab(){return discordApp&&!previewOnly;}
+    boolean discordAllowed(){
+        return discordTab()&&discordText&&!secret&&!privateMode&&!cfg.yes("incognito")&&cfg.number("mode/"+DiscordApi.PACKAGE,0)!=2;
+    }
+    void discordBrowse(String term){
+        if(!discordAllowed())return;
+        discordTerm=term.trim();open("discord");
+    }
+    private ExpressionPanel expressions(){return discord!=null?discord:media!=null?media:picker;}
     int surfaceColor(){
-        ExpressionPanel expressions=media==null?picker:media;
+        ExpressionPanel expressions=expressions();
         return expressions!=null?expressions.c[0]:Board.palette(cfg)[0];
     }
     private void closeMedia(){
         if(media!=null){media.dispose();removeView(media);media=null;}
         if(picker!=null){removeView(picker);picker=null;}
+        if(discord!=null){discord.dispose();removeView(discord);discord=null;}
     }
     void mediaSearch(boolean stickers,String term){
         if(!mediaEnabled())return;
@@ -269,12 +285,15 @@ final class Board extends FrameLayout {
     void resetEmojiSearch(){search="";open("emoji");}
     void commitEmoticon(String value){send("glyph",value);}
     void open(String mode){
+        if(mode.equals("discord")&&!discordTab()||mode.equals("discordFind")&&!discordAllowed())return;
+        if(mode.equals("emoticons")&&discordTab())mode="discord";
         boolean browse=mode.equals("gif")||mode.equals("stickers");
         boolean typing=mode.equals("gifFind")||mode.equals("stickerFind");
         if((browse||typing)&&!mediaEnabled())return;
         if(noData&&(mode.equals("clip")||mode.equals("clipAdd")||mode.equals("translate")||mode.equals("reply")))return;
         if(!browse&&!typing)mediaTerm="";
-        boolean wasPicker=media!=null||picker!=null;
+        if(!mode.equals("discord")&&!mode.equals("discordFind"))discordTerm="";
+        boolean wasPicker=expressions()!=null;
         closeMedia();
         if(!mode.equals("translation")){
             cancelTranslation();
@@ -297,7 +316,12 @@ final class Board extends FrameLayout {
             picker=new EmojiPanel(this,cfg,art,emoji,mode.equals("emoticons"),search);
             addView(picker,new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT));
         }
-        if(host!=null&&wasPicker!=(media!=null||picker!=null))host.surfaceChanged();
+        if(mode.equals("discord")){
+            discord=new DiscordPanel(this,cfg,art,host,discordTerm);
+            addView(discord,new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT));
+        }
+        if(mode.equals("discordFind"))search=discordTerm;
+        if(host!=null&&wasPicker!=(expressions()!=null))host.surfaceChanged();
         if(typing)search=mediaTerm;
         if(mode.equals("reply")&&!noData)replies=Replies.forText(clips.read(false),bn);
         if(localInput()){searchShift=false;layer=ABC;}
@@ -306,7 +330,7 @@ final class Board extends FrameLayout {
     }
     void backToLetters(){layer=ABC;resize();}
     void afterSeparator(){if(layer!=ABC&&cfg.yes("autoSymbols"))backToLetters();}
-    private boolean localInput(){return mediaFind()||panel.equals("find")||panel.equals("clipAdd")||panel.equals("translate");}
+    private boolean localInput(){return mediaFind()||panel.equals("discordFind")||panel.equals("find")||panel.equals("clipAdd")||panel.equals("translate");}
     private boolean editing(){return panel.isEmpty()||localInput();}
     private boolean digits(){return input!=TEXT_INPUT&&!localInput();}
     private boolean capitals(){return localInput()?searchShift:upper;}
@@ -317,7 +341,7 @@ final class Board extends FrameLayout {
         if(w<=0)w=getResources().getDisplayMetrics().widthPixels;
         int screen=getResources().getDisplayMetrics().heightPixels;
         boolean landscape=getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
-        ExpressionPanel expressions=media==null?picker:media;
+        ExpressionPanel expressions=expressions();
         if(expressions!=null){
             int h=resolveSize(ExpressionPanel.preferredHeight(w,screen,dp,landscape),hSpec);
             build(w,h);
@@ -357,7 +381,7 @@ final class Board extends FrameLayout {
     }
     private void build(int w,int h){
         keys.clear();firstTool=-1;
-        if(media!=null||picker!=null){
+        if(expressions()!=null){
             inline.setVisibility(GONE);return;
         }
         if(row<=0)return;
@@ -542,7 +566,7 @@ final class Board extends FrameLayout {
         if(email||url)punct.alts(".com",".co.uk",".bd",".net",".org",".com.bd");
         else punct.alts("?", "!",",","।",".",":",";","…","@","'","\"","(",")","-","/","&");
         Key ret=key("enter","","",ENTER,8.5f,y,1.5f,baseRow).say("Enter");
-        if(panel.equals("find")||mediaFind())ret.icon("search").say("Show results");
+        if(panel.equals("find")||mediaFind()||panel.equals("discordFind"))ret.icon("search").say("Show results");
         else if(panel.equals("clipAdd"))ret.icon("check").say("Save clip");
         else if(panel.equals("translate"))ret.icon("translate").say("Translate on device");
         else if(!actionLabel.isEmpty()) {
@@ -687,7 +711,7 @@ final class Board extends FrameLayout {
         add(code,data,title,selected?ACTIVE:OPTION,left+dp*6,top+i*h,width-12*dp,h);
     }
     private void draftBar(){
-        if(mediaFind()){mediaDraft();return;}
+        if(mediaFind()||panel.equals("discordFind")){mediaDraft();return;}
         boolean translate=panel.equals("translate");
         float slot=Math.min(width/6,dp*42),w=width-slot*3;
         icon("draftBack","back","Cancel",TOOL,left,0,slot,barHeight);
@@ -701,17 +725,18 @@ final class Board extends FrameLayout {
                 left+slot*2+w,0,slot,barHeight).selected(!search.trim().isEmpty());
     }
     private void mediaDraft(){
-        boolean gif=panel.equals("gifFind");
+        boolean gif=panel.equals("gifFind"),local=panel.equals("discordFind");
         String hint=bengali()?(gif?"GIF খুঁজুন":"স্টিকার খুঁজুন"):(gif?"Search GIFs":"Search stickers");
+        if(local)hint=bengali()?"Discord ইমোজি খুঁজুন":"Search Discord emoji";
         float unit=Math.min(width/6,dp*42),w=width-3*unit;
-        icon("draftBack","back","Back to Tenor",TOOL,left,0,unit,barHeight);
+        icon("draftBack","back",local?"Back to Discord emoji":"Back to Tenor",TOOL,left,0,unit,barHeight);
         String value=search.isEmpty()?hint:search;
         if(value.codePointCount(0,value.length())>23)value="…"+value.substring(value.offsetByCodePoints(value.length(),-22));
         text(value+(search.isEmpty()?"":"│"),search.isEmpty()?SUB:HEAD,left+unit,0,w,barHeight).size(15);
         if(search.isEmpty())icon("draftPaste","paste","Paste into search",TOOL,left+unit+w,0,unit,barHeight);
         else icon("clearSearch","close","Clear search",TOOL,left+unit+w,0,unit,barHeight);
-        icon("enter","search","Search Tenor",ROUND,left+unit*2+w,0,unit,barHeight).selected(true);
-        if(top-barHeight<dp*27)return;
+        icon("enter","search",local?"Search Discord emoji":"Search Tenor",ROUND,left+unit*2+w,0,unit,barHeight).selected(true);
+        if(local||top-barHeight<dp*27)return;
         List<String> options=TenorHints.completions(search);
         float h=top-barHeight-dp*2;
         if(options.isEmpty()){
@@ -722,6 +747,7 @@ final class Board extends FrameLayout {
         }
     }
     private void finishDraft(){
+        if(panel.equals("discordFind")){discordBrowse(search);return;}
         if(mediaFind()){mediaBrowse(panel.equals("stickerFind"),search.trim());return;}
         if(search.trim().isEmpty())return;
         if(panel.equals("clipAdd")){clips.save(search);open("clip");}
@@ -1159,7 +1185,7 @@ final class Board extends FrameLayout {
         String command=k.action;
         held=true;
         if(localInput()&&(command.equals("space")||command.equals("lang")||command.equals("symbols")||command.equals("shift")||command.equals("enter"))){
-            if(!panel.equals("find")&&!mediaFind()&&command.equals("enter"))type("\n");
+            if(!panel.equals("find")&&!panel.equals("discordFind")&&!mediaFind()&&command.equals("enter"))type("\n");
             else held=false;
             return;
         }
@@ -1184,8 +1210,8 @@ final class Board extends FrameLayout {
     private void type(String text){
         if(localInput()){
             if(translating)cancelTranslation();
-            if(mediaFind())text=text.replaceAll("[\\p{Cc}\\s]+"," ");
-            int max=mediaFind()?120:panel.equals("find")?40:panel.equals("translate")?1500:Clips.MAX_SAVED;
+            if(mediaFind()||panel.equals("discordFind"))text=text.replaceAll("[\\p{Cc}\\s]+"," ");
+            int max=mediaFind()||panel.equals("discordFind")?120:panel.equals("find")?40:panel.equals("translate")?1500:Clips.MAX_SAVED;
             if(search.length()+text.length()<=max)search+=text;
             searchShift=false;getFaces();refresh();
         }else send("type",text);
@@ -1248,7 +1274,7 @@ final class Board extends FrameLayout {
 
     /** Virtual button tree keeps this custom canvas navigable via touch exploration. */
     private int focused=-1,hovered=-1;
-    @Override public AccessibilityNodeProvider getAccessibilityNodeProvider(){return previewOnly||clipboard!=null||media!=null||picker!=null?null:nodes;}
+    @Override public AccessibilityNodeProvider getAccessibilityNodeProvider(){return previewOnly||clipboard!=null||expressions()!=null?null:nodes;}
     private void virtualEvent(int id,int what){
         if(a11y==null||!a11y.isEnabled()||getParent()==null||id<0||id>=keys.size())return;
         AccessibilityEvent e=AccessibilityEvent.obtain(what);
@@ -1257,7 +1283,7 @@ final class Board extends FrameLayout {
         getParent().requestSendAccessibilityEvent(this,e);
     }
     @Override public boolean dispatchHoverEvent(MotionEvent e){
-        if(clipboard!=null||media!=null||picker!=null||a11y==null||!a11y.isTouchExplorationEnabled())return super.dispatchHoverEvent(e);
+        if(clipboard!=null||expressions()!=null||a11y==null||!a11y.isTouchExplorationEnabled())return super.dispatchHoverEvent(e);
         int id=e.getAction()==MotionEvent.ACTION_HOVER_EXIT?-1:keys.indexOf(hit(e.getX(),e.getY()));
         if(id!=hovered){
             virtualEvent(hovered,AccessibilityEvent.TYPE_VIEW_HOVER_EXIT);

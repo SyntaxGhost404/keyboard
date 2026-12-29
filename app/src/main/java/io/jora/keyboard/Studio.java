@@ -35,11 +35,17 @@ final class Studio {
     final class Icon extends View {
         final String symbol;final float size;final int color;
         private final Ink ink=new Ink();
+        private final Drawable discord;
         Icon(String s,float scale,int argb){
             super(c);size=d*scale;symbol=s;color=argb;setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            discord=s.equals("discord")?c.getDrawable(R.drawable.ime_discord).mutate():null;
+            if(discord!=null)discord.setTint(color);
         }
         @Override protected void onDraw(Canvas canvas){
-            ink.draw(canvas,symbol,getWidth()/2f,getHeight()/2f,size,color);
+            if(discord!=null){
+                int x=Math.round((getWidth()-size)/2),y=Math.round((getHeight()-size)/2);
+                discord.setBounds(x,y,x+Math.round(size),y+Math.round(size));discord.draw(canvas);
+            }else ink.draw(canvas,symbol,getWidth()/2f,getHeight()/2f,size,color);
         }
     }
     final class Toggle extends View {

@@ -70,9 +70,10 @@ public final class EditorTest {
         executor.submit(()->{}).get(40,TimeUnit.SECONDS);
         shadowOf(Looper.getMainLooper()).idle();
     }
-    private void field(String text,int kind,int action){
+    private void field(String text,int kind,int action){field(text,kind,action,"org.example.test");}
+    private void field(String text,int kind,int action,String app){
         input.setText(text);input.setSelection(text.length());
-        EditorInfo info=new EditorInfo();info.inputType=kind;info.packageName="org.example.test";
+        EditorInfo info=new EditorInfo();info.inputType=kind;info.packageName=app;
         info.initialSelStart=info.initialSelEnd=text.length();info.imeOptions=action;
         ReflectionHelpers.setField(ime,"mInputEditorInfo",info);
         connection.reads=0;
@@ -108,6 +109,27 @@ public final class EditorTest {
         }
         updateSelection(old);layout();
     }
+    @Test public void discordLinksArePlainDraftTextBoundToTheCurrentEditor(){
+        DiscordApi.Face trophy=new DiscordApi.Face("940712966213496842","PepeTrophy",true);
+        DiscordApi.Face still=new DiscordApi.Face("52","Waves",false);
+        String exact="https://cdn.discordapp.com/emojis/940712966213496842.webp?size=48&animated=true";
+        field("Nice ",PROSE,EditorInfo.IME_ACTION_SEND,"com.discord");type("sun");text("Nice sun");
+        keys.open("discord");yes(keys.discordAllowed());yes(ime.insertDiscord(trophy));text("Nice sun"+exact);
+        yes(connection.submitted==-1);yes(connection.lastMedia==null);
+        yes("discord".equals(keys.panel()));yes(ime.insertDiscord(still));text("Nice sun"+exact+" "+still.link());
+        ime.getCurrentInputEditorInfo().packageName="org.example.test";
+        yes(!ime.insertDiscord(trophy));text("Nice sun"+exact+" "+still.link());
+        field("Before HERE after",PROSE,EditorInfo.IME_ACTION_SEND,"com.discord");
+        input.setSelection(7,11);keys.open("discord");yes(ime.insertDiscord(still));text("Before "+still.link()+" after");
+        field("Same",PROSE|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,EditorInfo.IME_ACTION_SEND,"com.discord");
+        keys.open("discord");yes(ime.insertDiscord(still));text("Same"+still.link());
+        cfg.set("incognito",true);yes(!ime.insertDiscord(still));cfg.set("incognito",false);
+        field("Secret",PASSWORD,EditorInfo.IME_ACTION_DONE,"com.discord");
+        yes(!keys.discordAllowed());yes(!ime.insertDiscord(trophy));text("Secret");
+        field("Private",PROSE,EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING,"com.discord");
+        yes(!keys.discordAllowed());yes(!ime.insertDiscord(trophy));text("Private");
+        field("Other",PROSE);keys.open("discord");yes(keys.panel().isEmpty());yes(!ime.insertDiscord(still));text("Other");
+    }
     @Test public void richContentIsScopedToActiveField()throws Exception{
         field("Nice ",PROSE);type("sun");text("Nice sun");
         yes(ime.reactionContext().equals("Nice sun"));
@@ -135,6 +157,21 @@ public final class EditorTest {
         cfg.set("incognito",true);field("",PROSE);keys.open("stickers");yes(keys.panel().isEmpty());cfg.set("incognito",false);
         cfg.set("tenor",false);field("",PROSE);keys.open("gif");yes(keys.panel().isEmpty());yes(!ime.insertMedia(card,file));
         yes(connection.lastMedia==null);
+    }
+    @Test public void discordSearchDoesNotChangeTheDraftOrCarryOverToTenor(){
+        field("Draft",PROSE,EditorInfo.IME_ACTION_SEND,"com.discord");
+        keys.open("discord");keys.open("discordFind");layout();
+        tap(36,176);tap(684,176);text("Draft");
+        yes("qp".equals(ReflectionHelpers.getField(keys,"search")));
+        tap(662,keys.getHeight()-52);yes("discord".equals(keys.panel()));
+        yes("qp".equals(ReflectionHelpers.getField(keys,"discordTerm")));
+        yes("".equals(ReflectionHelpers.getField(keys,"mediaTerm")));
+        keys.open("discordFind");yes(keys.goBack());yes("discord".equals(keys.panel()));
+        yes("qp".equals(ReflectionHelpers.getField(keys,"discordTerm")));
+        yes(keys.goBack());yes("".equals(ReflectionHelpers.getField(keys,"discordTerm")));
+        text("Draft");yes(connection.submitted==-1);
+        keys.discordBrowse("শুভ");field("",PROSE);
+        yes("".equals(ReflectionHelpers.getField(keys,"discordTerm")));yes(!keys.discordTab());
     }
     @Test public void mediaSearchStaysInTheIme()throws Exception{
         field("Keep this",PROSE);

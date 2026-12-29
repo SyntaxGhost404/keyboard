@@ -36,6 +36,8 @@ final class Ink {
         c.translate(x,y);c.scale(size/24,size/24);c.translate(-12,-12);
         p.setColor(colour);p.setStrokeWidth(1.85f);p.setStrokeJoin(Paint.Join.ROUND);p.setStrokeCap(Paint.Cap.ROUND);stroke();
         switch(icon){
+            case "refresh":
+                arc(4,4,20,20,-8,310);poly(12.8f,8,19,8,19,1.8f);break;
             case "tools":case "all":
                 if(icon.equals("tools"))fill();
                 box(3,3,10,10,1.45f);box(14,3,21,10,1.45f);

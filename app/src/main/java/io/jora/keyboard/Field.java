@@ -6,6 +6,7 @@ import android.view.inputmethod.EditorInfo;
 /** Classify a field before reading any surrounding text or starting a worker. */
 final class Field implements InputType {
     final String app,action,actionLabel;
+    final boolean discord,discordText;
     final int type,layout,actionId,mode;
     final boolean secret,privateMode,personal,compose,standard,autocorrect,forceAscii,raw,
             email,url,multi,decimal,signed,capsChars,capsWords;
@@ -29,6 +30,9 @@ final class Field implements InputType {
         standard=cls==TYPE_CLASS_TEXT&&!secret&&!url&&!email;
         compose=standard&&!privateMode&&(type&TYPE_TEXT_FLAG_NO_SUGGESTIONS)==0;
         personal=compose&&(info.imeOptions&EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING)==0;
+        discord=DiscordApi.PACKAGE.equals(app);
+        // Some chat editors suppress spelling suggestions but still accept ordinary links.
+        discordText=discord&&standard&&!privateMode&&(info.imeOptions&EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING)==0;
         autocorrect=compose&&mode!=1&&(type&TYPE_TEXT_FLAG_AUTO_COMPLETE)==0&&var!=TYPE_TEXT_VARIATION_PERSON_NAME;
         capsChars=(type&TYPE_TEXT_FLAG_CAP_CHARACTERS)!=0;
         capsWords=(type&TYPE_TEXT_FLAG_CAP_WORDS)!=0;
@@ -48,6 +52,7 @@ final class Field implements InputType {
         }
     }
     void show(Board b,Config c){
+        b.discordApp=discord;b.discordText=discordText;
         b.bn=c.bn()&&!forceAscii;
         b.secret=secret;b.noData=privateMode||!personal;b.privateMode=privateMode;
         b.forcedAscii=forceAscii;b.input=layout;b.decimal=decimal;b.signed=signed;

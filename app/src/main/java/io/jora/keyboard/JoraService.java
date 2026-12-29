@@ -122,6 +122,7 @@ public final class JoraService extends InputMethodService implements Board.Host 
             personal.observe();auxiliary.execute(personal::refreshContacts);
         }else personal.close();
         clips.start(field.personal);
+        if(board.discordAllowed())DiscordLibrary.get(this).refresh(false);
         reload();update();
     }
     @Override public void onWindowShown(){super.onWindowShown();tintNavigation();}
@@ -742,6 +743,25 @@ public final class JoraService extends InputMethodService implements Board.Host 
             seal();Config.launch(this,"voice");return;
         }
         seal();voice.start(board.bn,cfg.yes("offlineVoice"));
+    }
+    private boolean discordEditor(){
+        EditorInfo info=getCurrentInputEditorInfo();
+        return live&&!destroyed&&board!=null&&board.discordAllowed()&&board.panel().equals("discord")
+                &&field!=null&&field.discordText&&info!=null&&DiscordApi.PACKAGE.equals(info.packageName)
+                &&new Field(info,cfg).discordText&&ic()!=null;
+    }
+    @Override public boolean insertDiscord(DiscordApi.Face face){
+        if(pendingGlide||!discordEditor())return false;
+        InputConnection target=ic();int ticket=session;
+        try{
+            seal();change=null;smartTail="";lastSpace=0;
+            if(ticket!=session||target!=ic()||!discordEditor())return false;
+            // Consecutive taps must remain separately clickable. A single link has no trailing space.
+            String link=DiscordApi.endsInLink(before)?" "+face.link():face.link();
+            boolean success=target.commitText(link,1);
+            if(ticket==session&&live){reload();update();}
+            return success;
+        }catch(RuntimeException rejected){return false;}
     }
     private boolean canUseMedia(){
         return live&&!destroyed&&board!=null&&!board.noData&&field!=null&&field.personal&&

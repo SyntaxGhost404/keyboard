@@ -1,8 +1,8 @@
-# The expression picker in Jora 1.3
+# The expression picker in Jora
 
 Hold the comma or open Emoji from the four-square menu. Drag vertically through the whole emoji list. A short drag moves the list under your finger, a flick keeps moving after release, and a category icon jumps to a section. Holding a supported emoji opens its variants. You can slide onto one or lift and tap.
 
-The footer switches between typing, emoji, GIFs, stickers and text emoticons. Tap the active tab to return to the top. Hold backspace to delete repeatedly. The emoji search works with English and বাংলা. Text faces have their own recent list and 14 groups.
+The footer switches between typing, emoji, GIFs, stickers and text emoticons. In the Android Discord app, the [Discord emoji tab](discord.md) replaces text emoticons. Tap the active tab to return to the top. Hold backspace to delete repeatedly. The emoji search works with English and বাংলা. Text faces have their own recent list and 14 groups.
 
 The media tabs show recent items first when you have used them. The clock opens the full recent list. Hold the clock for favourites. Hold a card to preview, save or insert a link. Recent and favourite items can load from the device while new results arrive from Tenor. [How Tenor works](tenor.md) covers the network, model, storage and editor handoff.
 

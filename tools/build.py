@@ -78,7 +78,7 @@ def assemble():
         </manifest>"""
     (out/'AndroidManifest.xml').write_text(manifest)
     run(tools/'aapt2','link','-o',out/'resources.apk','--manifest',out/'AndroidManifest.xml','-I',platform,
-        '--min-sdk-version','26','--target-sdk-version','36','--version-code','4','--version-name','1.3',
+        '--min-sdk-version','26','--target-sdk-version','36','--version-code','5','--version-name','1.4',
         '--java',out/'gen','-A',src/'assets','-0','lex','-0','ctx','-0','tflite',out/'res.zip')
     if '--resources' in sys.argv: return
     java=list((src/'java').rglob('*.java'))+list((out/'gen').rglob('*.java'))

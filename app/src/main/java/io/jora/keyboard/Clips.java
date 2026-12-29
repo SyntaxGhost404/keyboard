@@ -48,6 +48,22 @@ final class Clips {
         if(listening)clipboard.removePrimaryClipChangedListener(listener);
         listening=false;
     }
+    // Exclude a deliberately submitted private field value from automatic suggestions
+    // and history. Leave Android's clipboard and all explicitly pinned entries alone.
+    void excludePrivateValue(String input){
+        String value=input.trim();
+        if(value.isEmpty())return;
+        SharedPreferences.Editor edit=store.edit();
+        for(Map.Entry<String,?> entry:store.getAll().entrySet())
+            if(entry.getKey().startsWith("c")&&value.equals(entry.getValue().toString().trim()))edit.remove(entry.getKey());
+        edit.apply();
+    }
+    // Called only by a deliberate paste into the password field. Saving typed
+    // credentials must never inspect unrelated clipboard contents.
+    void excludePaste(){
+        long copied=timestamp();
+        if(copied>0)options.prefs.edit().putLong("privateClipStamp",copied).putLong("clipSeen",copied).apply();
+    }
     String read(boolean explicit){
         if(clipboard==null)return "";
         try{
@@ -55,6 +71,8 @@ final class Clips {
             if(clip==null||clip.getItemCount()==0)return "";
             PersistableBundle extras=clip.getDescription().getExtras();
             if(!explicit&&extras!=null&&extras.getBoolean("android.content.extra.IS_SENSITIVE",false))return "";
+            long stamp=clip.getDescription().getTimestamp();
+            if(!explicit&&stamp>0&&stamp==options.prefs.getLong("privateClipStamp",0))return "";
             CharSequence text=clip.getItemAt(0).getText();
             if(text==null||text.length()>1000000)return "";
             return text.toString();

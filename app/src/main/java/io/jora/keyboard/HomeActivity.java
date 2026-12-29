@@ -30,6 +30,7 @@ public final class HomeActivity extends Activity {
     private Board sample;
     private String page="home",typed="",returnTo="home",confirm="";
     private EditText trial;
+    private Runnable discordListener;
     private boolean enabled,active,started;
     private int homeScroll;
     private final Map<String,Integer> position=new HashMap<>();
@@ -43,6 +44,7 @@ public final class HomeActivity extends Activity {
         titles.put("privacy","Privacy & data");titles.put("dictionary","My dictionary");
         titles.put("voice","Voice typing");titles.put("apps","App preferences");
         titles.put("help","Using Jora");titles.put("setup","Keyboard setup");
+        titles.put("discord","Discord emoji");
         titles.put("about","About Jora");titles.put("practice","Typing pad");
         String target=getIntent().getStringExtra("page");
         if(saved!=null)target=saved.getString("page");
@@ -105,7 +107,15 @@ public final class HomeActivity extends Activity {
     private void redraw(){
         position.put(page,scroll.getScrollY());render(false);
     }
+    private void unwatchDiscord(){
+        if(discordListener==null)return;
+        DiscordLibrary.get(this).remove(discordListener);
+        discordListener=null;
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    }
+    @Override protected void onDestroy(){unwatchDiscord();super.onDestroy();}
     private void render(boolean animate){
+        unwatchDiscord();
         if(trial!=null)typed=trial.getText().toString();
         trial=null;sample=null;notice=null;status=null;
         sheet.removeAllViews();sheet.requestFocus();
@@ -121,6 +131,7 @@ public final class HomeActivity extends Activity {
             case "voice":voice();break;
             case "dictionary":dictionary();break;
             case "privacy":privacy();break;
+            case "discord":discord();break;
             case "apps":apps();break;
             case "help":help();break;
             case "about":about();break;
@@ -308,6 +319,7 @@ public final class HomeActivity extends Activity {
         }
         section("Personal");
         nav("dictionary","book",ICE,"Words, shortcuts and names");
+        nav("discord","discord",0xffdedffe,"Custom emoji from your servers");
         nav("privacy","privacy",MINT,"Learning, contacts and clipboard");
         nav("voice","mic",BUTTER,"Speech recognition");
         nav("apps","prefs",BLUSH,"Set typing preferences for each app");
@@ -346,7 +358,17 @@ public final class HomeActivity extends Activity {
         try{startActivity(i);}catch(ActivityNotFoundException e){start(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));}
     }
     private EditText field(String hint,int type,int lines){
-        EditText input=lines==9&&page.equals("practice")?new MediaPad(this):new EditText(this);
+        EditText input;
+        if(lines==9&&page.equals("practice"))input=new MediaPad(this);
+        else if(page.equals("discord"))input=new EditText(this){
+            @Override public boolean onTextContextMenuItem(int id){
+                boolean ok=super.onTextContextMenuItem(id);
+                if(ok&&(id==android.R.id.paste||id==android.R.id.pasteAsPlainText))
+                    new Clips(cfg,()->{}).excludePaste();
+                return ok;
+            }
+        };
+        else input=new EditText(this);
         input.setInputType(type);input.setHint(hint);
         input.setTextSize(TypedValue.COMPLEX_UNIT_SP,16);input.setTextColor(INK);input.setHintTextColor(MUTED);
         input.setTypeface(art.body);input.setHighlightColor(0x77ffad91);input.setLineSpacing(u(2),1.11f);
@@ -574,8 +596,102 @@ public final class HomeActivity extends Activity {
         });
         b.setTextColor(RUST);space(9);add(b);
     }
+    private void discord(){
+        DiscordLibrary library=DiscordLibrary.get(this);
+        LinearLayout card=line();card.setBackground(art.paper(0xffe7e7ff,19,0));pad(card,15,17,17);
+        Studio.Icon mark=art.new Icon("discord",27,0xfff8f8ff);
+        mark.setBackground(art.paper(0xff535cd9,16,0));
+        card.addView(mark,u(46),u(46));gap(card,13);
+        LinearLayout detail=column();
+        TextView title=type("",17,art.strong,INK),state=type("",13,art.body,0xff505178);
+        pad(state,0,3,0);detail.addView(title);detail.addView(state);grow(card,detail);add(card);
+        section("Discord account");
+        EditText token=field("Discord account token",InputType.TYPE_CLASS_TEXT|
+                InputType.TYPE_TEXT_VARIATION_PASSWORD|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,1);
+        token.setImeOptions(EditorInfo.IME_ACTION_DONE|EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        token.setTransformationMethod(android.text.method.PasswordTransformationMethod.getInstance());
+        if(Build.VERSION.SDK_INT>=29)token.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
+        token.setTextDirection(View.TEXT_DIRECTION_LTR);token.setLongClickable(true);
+        LinearLayout entry=line();pad(entry,0,10,0);grow(entry,token);gap(entry,8);
+        Studio.Icon paste=art.new Icon("paste",22,INK);
+        paste.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        paste.setContentDescription("Paste token");paste.setTooltipText("Paste token");
+        paste.setBackground(art.tactile(0xffefece4,0xffe3dfd5,15,0));
+        bind(paste,()->{
+            Clips clips=new Clips(cfg,()->{});
+            String text=clips.read(true);
+            if(text.isEmpty()){message("No text on the clipboard.");return;}
+            if(DiscordApi.authorization(text).isEmpty()){message("The clipboard doesn’t contain a valid token.");return;}
+            clips.excludePaste();clips.excludePrivateValue(text);
+            token.setText(text.trim());token.setSelection(token.length());notice.setVisibility(View.GONE);
+        });
+        entry.addView(paste,u(52),u(52));add(entry);
+        Runnable connect=()->{
+            String input=token.getText().toString();
+            if(!library.connect(input)){
+                message("Enter a valid Discord account token.");return;
+            }
+            new Clips(cfg,()->{}).excludePrivateValue(input);
+            token.getText().clear();hideKeyboard();token.clearFocus();confirm="";
+            notice.setVisibility(View.GONE);discordListener.run();
+        };
+        token.setOnEditorActionListener((v,id,key)->{
+            if(id==EditorInfo.IME_ACTION_DONE){connect.run();return true;}return false;
+        });
+        TextView save=action("Connect & sync",true,connect);
+        TextView sync=action("Refresh now",true,()->library.refresh(true));
+        space(10);add(save);add(sync);
+        TextView replace=action("Replace token",false,()->{
+            if(confirm.equals("replace")){
+                confirm="";token.getText().clear();hideKeyboard();
+            }else confirm="replace";
+            notice.setVisibility(View.GONE);discordListener.run();
+            if(confirm.equals("replace"))token.requestFocus();
+        });
+        space(10);add(replace);
+        messageArea();
+        section("In the keyboard");space(9);
+        intro("Open emoji in Discord and tap the Discord icon beside Stickers. Tap an emoji to insert its link into your draft.");
+        intro("Browse by server or search by name. Search stays on this device. Jora checks for updates every 12 hours while you use Discord.");
+        TextView storage=copy("The token is encrypted on this device using Android Keystore. Disconnect to remove it, the saved emoji and your recent picks.");
+        add(storage);
+        LinearLayout manage=column();add(manage);
+        TextView clear=action("Clear recently used",false,()->{
+            library.clearRecents();confirm="";message("Recent Discord emoji cleared.");
+        });
+        TextView disconnect=action("Disconnect",false,()->{
+            if(confirm.equals("disconnect")){
+                confirm="";library.disconnect();notice.setVisibility(View.GONE);
+            }else confirm="disconnect";
+            token.getText().clear();hideKeyboard();discordListener.run();
+        });
+        disconnect.setTextColor(RUST);
+        for(View control:new View[]{clear,disconnect}){
+            manage.addView(new Space(this),1,u(10));manage.addView(control,MATCH,WRAP);
+        }
+        discordListener=()->{
+            DiscordLibrary.State s=library.state();
+            boolean edit=confirm.equals("replace")||!s.connected()&&!s.busy;
+            title.setText(s.connected()?s.catalogue.summary():s.busy?"Connecting…":"Server emoji");
+            state.setText(s.status.isEmpty()?"Connect once to start browsing":s.status);
+            state.setTextColor(s.problem?RUST:0xff505178);
+            entry.setVisibility(edit?View.VISIBLE:View.GONE);save.setVisibility(edit?View.VISIBLE:View.GONE);
+            save.setText(s.connected()?"Save & sync":"Connect & sync");
+            if(edit)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            sync.setVisibility(edit?View.GONE:View.VISIBLE);
+            sync.setEnabled(!s.busy);sync.setAlpha(s.busy?.62f:1);
+            sync.setText(s.busy?"Syncing…":"Refresh now");
+            replace.setVisibility(s.connected()?View.VISIBLE:View.GONE);
+            replace.setText(edit?"Cancel":"Replace token");
+            manage.setVisibility(s.connected()&&!edit?View.VISIBLE:View.GONE);
+            disconnect.setText(confirm.equals("disconnect")?"Tap again to disconnect":"Disconnect");
+        };
+        library.observe(discordListener);
+        library.refresh(false);discordListener.run();
+    }
     private void privacy(){
-        intro("Typing models and dictionaries run on this device. Only the GIF and sticker picker connects to Tenor.");
+        intro("Typing models and dictionaries run on this device. The media pickers can connect to Tenor and Discord.");
         section("Where to personalise");
         toggle("incognito","Private typing","Turn off suggestions, learning, contacts, voice and clip history across apps.");
         toggle("learn","Learn from typing","Remember frequently accepted words and word pairs here on this device.");
@@ -592,6 +708,8 @@ public final class HomeActivity extends Activity {
             Context app=getApplicationContext();
             new Thread(()->{TenorClient.clear(app.getCacheDir());TenorProvider.clear(app);},"Jora-clear-media").start();
         });
+        section("Discord");
+        nav("discord","discord",0xffdedffe,"Manage your token and saved server emoji");
         section("Local data");
         clearOption("Clear learned words","learn",()->personal.learned.edit().clear().apply());
         clearOption("Clear clipboard and pins","clips",()->getSharedPreferences("clips",0).edit().clear().apply());
@@ -662,6 +780,7 @@ public final class HomeActivity extends Activity {
         hint("Translate","Type into the translate bar and tap the translation key. If Android has no on-device translation for this pair, you can choose to open Google Translate.");
         hint("Emoji and emoticons","Scroll through all categories or tap a symbol to jump. Search emoji in English or বাংলা. Hold an emoji to choose a skin tone. Tap the smile made of punctuation for text faces.");
         hint("GIFs and stickers","Tap to insert or hold to preview, save a favourite or insert a link. Tap the clock for recent items. Hold the clock for favourites.");
+        hint("Discord emoji","In Discord, the Discord icon replaces text faces. Tap an emoji to insert a link. Hold the refresh icon to open settings.");
         button("Open typing pad",true,()->go("practice"));
     }
     private void about(){
@@ -674,7 +793,7 @@ public final class HomeActivity extends Activity {
         section("On this device");
         hint("English (UK)","UK word index and on-device next-word model. The optional English grammar model supplements review rules.");
         hint("বাংলা (বাংলাদেশ)","Bangla word index, contextual word sequences, inflection support and local agreement rules. The বাংলা layout uses contextual vowel forms.");
-        hint("Local services","Android supplies speech recognition and autofill. Contact names require permission. Tenor supplies GIFs and stickers when you open the picker.");
+        hint("Local services","Android supplies speech recognition and autofill. Contact names require permission. Tenor supplies GIFs and stickers. Discord supplies custom emoji when connected.");
         hint("Type and symbols","DM Sans, Space Grotesk and Noto Sans Bengali. Emoji labels from Unicode CLDR. Device fonts display emoji.");
         button("Keyboard setup",false,()->go("setup"));
     }

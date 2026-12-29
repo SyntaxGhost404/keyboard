@@ -49,7 +49,7 @@ final class TenorClient implements AutoCloseable {
             HttpsURLConnection conn=(HttpsURLConnection)new URL(url).openConnection();
             conn.setInstanceFollowRedirects(false);conn.setUseCaches(false);
             conn.setConnectTimeout(7000);conn.setReadTimeout(10000);
-            conn.setRequestProperty("User-Agent","Jora/1.3 (Android; Tenor media picker)");
+            conn.setRequestProperty("User-Agent","Jora/1.4 (Android; Tenor media picker)");
             conn.setRequestProperty("Accept",media?"image/gif,image/webp,image/png":"text/html");
             conn.setRequestProperty("Accept-Language",locale);
             conn.setRequestProperty("Accept-Encoding","gzip");

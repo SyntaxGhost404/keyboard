@@ -53,14 +53,15 @@ abstract class ExpressionPanel extends FrameLayout {
         stack.addView(footer,new LinearLayout.LayoutParams(FILL,dp(48)));
         for(int i=0;i<ACTIONS.length;i++){
             if((i==2||i==3)&&!owner.mediaEnabled())continue;
-            String action=ACTIONS[i];
+            boolean discord=i==4&&owner.discordTab();
+            String action=discord?"discord":ACTIONS[i];
             boolean selected=mode.equals(action),end=i==0||i==5;
             FrameLayout slot=new FrameLayout(getContext());
             View cap=i==0?text(bn?"কখগ":"ABC",16,c[4],false)
-                    :new Icon(ICONS[i],c[selected?6:4],i==5?29:i==2?27:25);
+                    :new Icon(discord?"discord":ICONS[i],c[selected?6:4],i==5?29:i==2?27:discord?23:25);
             cap.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             slot.addView(cap,new LayoutParams(FILL,FILL,Gravity.CENTER));
-            button(slot,TITLES[i],Color.TRANSPARENT,16,()->{
+            button(slot,discord?"Discord emoji":TITLES[i],Color.TRANSPARENT,16,()->{
                 if(selected)toTop();
                 else if(action.equals("abc")){owner.backToLetters();owner.closePanel();}
                 else if(action.equals("del"))owner.mediaDelete();

@@ -57,6 +57,7 @@ final class KeyArt {
             case "category7":return R.drawable.ime_category_7;
             case "category8":return R.drawable.ime_category_8;
             case "category9":return R.drawable.ime_category_9;
+            case "discord":return R.drawable.ime_discord;
             case "emoticons":return R.drawable.ime_emoticons;
             default:return 0;
         }
